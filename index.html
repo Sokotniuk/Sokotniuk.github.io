@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikita Sokotniuk — AI engineer</title>
+<meta name="description" content="Nikita Sokotniuk — AI engineer. Python, JavaScript, Web, ML, LLM/VLM.">
+<script>
+  // apply saved theme before paint
+  try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root,[data-theme="dark"]{
+    --bg:#060709; --ink:#f3f1ea; --muted:#8b8d93; --dim:#5d5f65; --soft:#c9cad0; --sub:#cfd0d4;
+    --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.22);
+    --card:rgba(18,19,22,.72); --card-h:rgba(24,25,29,.85); --spot:rgba(255,255,255,.07); --row-h:rgba(255,255,255,.06);
+    --btn:#f1ede2; --btn-ink:#0b0b0b; --btn-h:#ffffff;
+    --chrome:linear-gradient(180deg,#ffffff 0%,#f4f2ec 30%,#a7a7a7 50%,#6f6f6f 54%,#dcdcdc 72%,#ffffff 100%);
+    --chrome-sh:drop-shadow(0 10px 22px rgba(0,0,0,.75));
+    --halo:rgba(0,0,0,.72); --halo2:rgba(0,0,0,.35); --vig:rgba(0,0,0,.55); --hdr:rgba(6,7,9,.55);
+    --pill:rgba(255,255,255,.06); --panel:rgba(11,12,15,.94);
+  }
+  [data-theme="light"]{
+    --bg:#f4f3ef; --ink:#121316; --muted:#5f626a; --dim:#8a8d94; --soft:#33353b; --sub:#2b2d33;
+    --line:rgba(0,0,0,.09); --line-strong:rgba(0,0,0,.25);
+    --card:rgba(255,255,255,.72); --card-h:rgba(255,255,255,.92); --spot:rgba(0,0,0,.05); --row-h:rgba(0,0,0,.045);
+    --btn:#121316; --btn-ink:#ffffff; --btn-h:#2a2c31;
+    --chrome:linear-gradient(180deg,#4a4a50 0%,#141416 38%,#77777e 51%,#1a1a1d 62%,#3c3c42 100%);
+    --chrome-sh:drop-shadow(0 8px 18px rgba(0,0,0,.12));
+    --halo:rgba(244,243,239,.85); --halo2:rgba(244,243,239,.45); --vig:rgba(0,0,0,.07); --hdr:rgba(244,243,239,.65);
+    --pill:rgba(255,255,255,.65); --panel:rgba(250,249,246,.96);
+  }
+  [data-theme="pink"]{
+    --bg:#ffdce8; --ink:#2b0d1b; --muted:#8c5169; --dim:#b17b91; --soft:#4f2236; --sub:#45192d;
+    --line:rgba(110,20,60,.12); --line-strong:rgba(110,20,60,.3);
+    --card:rgba(255,240,246,.62); --card-h:rgba(255,246,250,.88); --spot:rgba(255,255,255,.4); --row-h:rgba(255,255,255,.35);
+    --btn:#2b0d1b; --btn-ink:#ffe3ee; --btn-h:#4a1a30;
+    --chrome:linear-gradient(180deg,#a3285c 0%,#5e0f33 38%,#ff8fb8 51%,#7a1742 62%,#c13d75 100%);
+    --chrome-sh:drop-shadow(0 8px 20px rgba(160,30,90,.22));
+    --halo:rgba(255,220,232,.85); --halo2:rgba(255,220,232,.45); --vig:rgba(120,20,60,.08); --hdr:rgba(255,220,232,.65);
+    --pill:rgba(255,255,255,.5); --panel:rgba(255,236,243,.96);
+  }
+  :root{--ease:cubic-bezier(.2,.8,.2,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);transition:background-color .7s ease}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background-color .7s ease,color .5s ease}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--btn);color:var(--btn-ink)}
+
+  /* ---------- canvas ---------- */
+  #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 40%,transparent 40%,var(--vig) 100%)}
+  main,header,footer{position:relative;z-index:2}
+
+  /* ---------- header ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px clamp(18px,3vw,40px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+  header.scrolled{background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .logo{font-weight:700;font-size:14px;letter-spacing:-.01em;white-space:nowrap}
+  .logo span{color:var(--muted);font-weight:500}
+  nav{display:flex;align-items:center;gap:clamp(12px,2vw,30px)}
+  nav a.link{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);position:relative;white-space:nowrap}
+  nav a.link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+  nav a.link:hover::after{transform:scaleX(1);transform-origin:left}
+  .ctrls{display:flex;align-items:center;gap:10px}
+  .seg{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--pill);backdrop-filter:blur(8px)}
+  .seg button{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:5px 8px;border-radius:999px;color:var(--muted);transition:background .3s,color .3s}
+  .seg button.on{background:var(--btn);color:var(--btn-ink)}
+  .seg.themes button{width:24px;height:24px;padding:0;display:grid;place-items:center}
+  .seg.themes button i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid var(--line-strong);transition:transform .3s var(--ease)}
+  .seg.themes button.on{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .seg.themes button:hover i{transform:scale(1.2)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--btn);color:var(--btn-ink);white-space:nowrap;
+    font-weight:600;font-size:13px;padding:11px 20px;transition:transform .35s var(--ease),background .3s,box-shadow .3s;will-change:transform}
+  .btn:hover{background:var(--btn-h);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  @media (max-width:1100px){nav a.link{display:none}}
+  @media (max-width:560px){.logo span{display:none}.ctrls{gap:6px}header .btn{display:none}}
+
+  /* ---------- chrome headings ---------- */
+  .chrome, .chrome .ch{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.95;text-transform:lowercase;
+    background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .chrome{filter:var(--chrome-sh)}
+  .split .ch{display:inline-block;opacity:0;transform:translateY(45%) rotateX(-60deg);filter:blur(14px);
+    transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--i)*35ms)}
+  .split.in .ch{opacity:1;transform:none;filter:blur(0)}
+  .split .w{display:inline-block;white-space:nowrap}
+  .split .sp{display:inline;word-spacing:.05em}
+
+  .reveal{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  [data-i18n]{transition:opacity .25s ease}
+  .swapping [data-i18n]:not(.split){opacity:0}
+
+  /* ---------- hero ---------- */
+  .hero{height:100vh;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;position:relative}
+  .hero::before{content:"";position:absolute;left:50%;top:48%;width:min(1100px,110vw);height:480px;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;
+    background:radial-gradient(closest-side,var(--halo),var(--halo2) 60%,transparent)}
+  .hero h1{font-size:clamp(38px,6.6vw,118px);margin-top:-4vh}
+  .hero .role{margin-top:26px;color:var(--sub);font-size:clamp(14px,1.15vw,17px);line-height:1.6}
+  .hero .role b{color:var(--ink);font-weight:700}
+  .hero .edu{margin-top:6px;color:var(--muted);font-size:clamp(13px,1vw,15px)}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+  .chip{font-size:11.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--pill);color:var(--soft);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:7px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
+  .chip.live::before{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+  .scroll-btn{margin-top:28px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;transition:background .3s,color .3s}
+  .scroll-btn:hover{background:var(--btn);color:var(--btn-ink)}
+  .scroll-btn svg{animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(4px)}}
+
+  /* ---------- sections ---------- */
+  section.block{padding:clamp(80px,12vh,150px) clamp(18px,5vw,80px);max-width:1280px;margin:0 auto}
+  .h2{font-size:clamp(42px,7vw,104px);text-align:center;margin-bottom:clamp(40px,6vh,70px)}
+  .h2.left{text-align:left;margin-bottom:0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:clamp(30px,5vh,56px);flex-wrap:wrap}
+  .sec-head p{max-width:320px;color:var(--muted);font-size:13px;line-height:1.6}
+
+  /* ---------- project cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:900px){.cards{grid-template-columns:1fr}}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 22px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .4s,background .4s,transform .5s var(--ease);
+    transform:perspective(1000px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+  .card:hover{border-color:var(--line-strong);background:var(--card-h)}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 50%)}
+  .card:hover::before{opacity:1}
+  .fan{position:relative;height:230px;margin-bottom:22px}
+  .shot{position:absolute;left:50%;top:50%;width:min(48%,230px);aspect-ratio:4/3;border-radius:10px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.35);
+    transform:translate(-50%,-50%) translateX(var(--x)) translateY(var(--y,0)) rotate(var(--r)) scale(var(--s,1));
+    transition:transform .7s var(--ease),filter .5s;filter:brightness(.8)}
+  .shot:nth-child(1){--x:-42%;--r:-7deg;--s:.9}
+  .shot:nth-child(3){--x:42%;--r:7deg;--s:.9}
+  .shot:nth-child(2){--x:0%;--r:0deg;--s:1.04;z-index:2;filter:brightness(1)}
+  .card:hover .shot:nth-child(1){--x:-70%;--r:-13deg;--y:6px}
+  .card:hover .shot:nth-child(3){--x:70%;--r:13deg;--y:6px}
+  .card:hover .shot:nth-child(2){--s:1.16;--y:-8px}
+  .card:hover .shot{filter:brightness(1)}
+  .meta{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .card h3{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.03em;margin-bottom:10px}
+  .card p{font-size:13px;line-height:1.55;color:var(--muted);max-width:88%}
+  .repos{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .repos a{font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);transition:background .3s,color .3s,border-color .3s}
+  .repos a:hover{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+  .arrow{position:absolute;right:18px;bottom:20px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;transition:background .35s,color .35s,transform .5s var(--ease)}
+  .card:hover .arrow{background:var(--btn);color:var(--btn-ink);transform:rotate(-45deg)}
+
+  /* mini screens */
+  .scr{width:100%;height:100%;padding:9px;font-family:ui-monospace,Consolas,monospace;font-size:7.5px;line-height:1.45;color:#cfd3dc;position:relative}
+  .scr.ai{background:linear-gradient(160deg,#101a2e,#0a0d16)}
+  .scr.db{background:linear-gradient(160deg,#1b1208,#0e0b08)}
+  .scr.tst{background:#07110b;color:#7ee2a0}
+  .scr.c{background:#0b0b0b;color:#e6e6e6}
+  .scr.hw{background:linear-gradient(160deg,#0b1b1d,#060c0e);display:grid;place-items:center}
+  .bubble{background:rgba(255,255,255,.08);border-radius:6px;padding:4px 6px;margin-bottom:4px;font-family:Manrope,sans-serif;font-size:7px}
+  .bubble.me{background:#2c5ea8;color:#fff;margin-left:20%}
+  .tag{display:inline-block;background:rgba(159,196,255,.18);color:#9fc4ff;padding:0 4px;border-radius:3px}
+  .big{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.04em}
+  .scr.tg{background:linear-gradient(170deg,#17212b,#0e1621);font-family:Manrope,sans-serif}
+  .tgm{background:#182533;border-radius:7px;padding:5px 7px;margin-bottom:4px;font-size:7px;line-height:1.4;max-width:92%}
+  .tgm.warn{border-left:2px solid #ffd166}
+  .tgk{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px}
+  .tgk span{background:#2b5278;border-radius:4px;text-align:center;font-size:7px;padding:2px 0}
+  .maze{white-space:pre;color:#bfbfbf;font-size:8px;line-height:1.05}
+  .maze b{color:#ffd166;font-weight:700}
+
+  /* ---------- stack table ---------- */
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1.1fr 2.4fr 1fr .6fr;align-items:center;gap:20px;padding:20px 14px;border-bottom:1px solid var(--line);position:relative}
+  .row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--row-h),transparent);opacity:0;transition:opacity .35s;pointer-events:none}
+  .row:hover::before{opacity:1}
+  .row .nm{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(14px,1.3vw,18px);letter-spacing:-.02em;text-transform:lowercase;transition:transform .45s var(--ease)}
+  .row:hover .nm{transform:translateX(10px)}
+  .row .ds{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .row .tg{font-size:12px;color:var(--soft);white-space:nowrap}
+  .row .go{font-size:11px;color:var(--soft);text-align:right;white-space:nowrap}
+  .row:hover .go{color:var(--ink)}
+  @media (max-width:800px){.row{grid-template-columns:1fr auto}.row .ds{grid-column:1/-1;order:3}.row .tg{display:none}}
+
+  /* ---------- open to work ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px)}
+  @media (max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+  .step{padding-top:22px;position:relative}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+  .step::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+  .step.active::after{transform:scaleX(1)}
+  .step .num{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em;color:var(--ink);opacity:.85;
+    transition:transform .5s var(--ease),opacity .4s;transform-origin:left bottom;display:inline-block}
+  .step.active .num{transform:scale(1.22);opacity:1}
+  .step h4{font-size:14px;font-weight:700;margin:14px 0 8px}
+  .step p{font-size:12.5px;color:var(--muted);line-height:1.6;max-width:250px}
+  .step .tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .step .tools span{font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+  .bullets{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-size:11.5px;color:var(--muted)}
+  .bullets span::before{content:"●";margin-right:7px;color:var(--dim);font-size:8px;vertical-align:1px}
+
+  /* ---------- contact ---------- */
+  .contact{max-width:1280px;margin:0 auto;padding:40px clamp(18px,5vw,80px) 70px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  .contact .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .contact .mail{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(16px,2vw,24px);letter-spacing:-.03em}
+  .contact .actions{display:flex;gap:10px;flex-wrap:wrap}
+  footer{text-align:center;padding:24px 20px 30px;font-size:11px;color:var(--dim);border-top:1px solid var(--line)}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;background:var(--btn);color:var(--btn-ink);font-size:13px;font-weight:600;
+    padding:10px 18px;border-radius:999px;z-index:50;transition:all .4s var(--ease);pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .curtain{position:fixed;inset:0;background:var(--bg);z-index:100;pointer-events:none;transition:opacity 1.6s ease}
+  .curtain.off{opacity:0}
+
+  /* ---------- project modal ---------- */
+  .card[data-proj]{cursor:pointer}
+  .card .hint{position:absolute;right:66px;bottom:29px;font-size:11px;color:var(--muted);opacity:0;transform:translateX(8px);transition:opacity .4s,transform .5s var(--ease)}
+  .card:hover .hint{opacity:1;transform:none}
+  .pm{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s linear .85s}
+  .pm.open{visibility:visible;transition:none}
+  .pm-back{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .6s ease}
+  .pm.open .pm-back{opacity:1}
+  .pm-panel{position:absolute;inset:clamp(10px,3vh,30px) clamp(10px,3vw,46px);border-radius:28px;background:var(--panel);border:1px solid var(--line-strong);
+    overflow:hidden;transform-origin:0 0;opacity:0;box-shadow:0 60px 140px rgba(0,0,0,.45);transition:transform .85s var(--ease),opacity .55s ease}
+  .pm-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .pm-close,.pm-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--pill);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s,color .3s}
+  .pm-close{position:absolute;top:18px;right:18px;z-index:5}
+  .pm-close:hover{transform:rotate(90deg)}
+  .pm-close:hover,.pm-nav button:hover{background:var(--btn);color:var(--btn-ink)}
+  .pm-nav{position:absolute;bottom:18px;right:18px;z-index:5;display:flex;gap:8px}
+  .pm-count{position:absolute;top:30px;left:30px;z-index:5;font-size:11px;letter-spacing:.16em;color:var(--muted)}
+  .pm-stage{position:relative;height:min(64vh,600px);min-height:380px;overflow:hidden;perspective:1600px;border-bottom:1px solid var(--line);
+    background:radial-gradient(55% 70% at 50% 62%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 72%)}
+  .pm-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.015) 3px 4px)}
+  .fan2{position:absolute;inset:0;transition:transform .7s var(--ease);transform:rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-6deg))}
+  .sx{position:absolute;left:50%;top:54%;width:min(36vw,500px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;padding:18px;
+    border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.5);font:12.5px/1.55 ui-monospace,Consolas,monospace;color:#cfd3dc;
+    transform:translate(-50%,-50%) translateX(var(--x,0)) translateY(var(--y,40px)) rotate(var(--r,0)) scale(var(--s,.7));opacity:0;
+    transition:transform 1.2s var(--ease),opacity .9s ease,filter .5s;transition-delay:var(--dl,0s)}
+  .sx.l,.sx.r{z-index:1}.sx.c{z-index:2}
+  .pm.ready .sx{opacity:1;--y:0px}
+  .pm.ready .sx.c{--s:1}
+  .pm.ready .sx.l{--x:-68%;--r:-8deg;--s:.8;--dl:.12s;filter:brightness(.8)}
+  .pm.ready .sx.r{--x:68%;--r:8deg;--s:.8;--dl:.2s;filter:brightness(.8)}
+  .pm-stage:hover .sx.l,.pm-stage:hover .sx.r{filter:brightness(.95)}
+  .sx.db{background:linear-gradient(160deg,#1b1208,#0e0b08)}
+  .sx.ai{background:linear-gradient(160deg,#101a2e,#0a0d16)}
+  .sx.tst{background:#07110b;color:#7ee2a0}
+  .sx.term{background:#0b0b0b;color:#e6e6e6}
+  .sx.hw{background:linear-gradient(160deg,#0b1b1d,#060c0e)}
+  .sx.tg{background:linear-gradient(170deg,#17212b,#0e1621);font-family:Manrope,sans-serif}
+  .sx pre{font:inherit;white-space:pre-wrap;margin:0}
+  .sx .kw{color:#f0a35b}
+  .sx .mute{color:#6b6f78}
+  .sx .res{margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
+  .sx .rw{display:grid;grid-template-columns:1fr 1fr 1fr;animation:pop .35s var(--ease) both}
+  .sx .rw span:nth-child(2){color:#ff7b7b}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .xb{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 11px;margin-bottom:8px;font:13px/1.5 Manrope,sans-serif;max-width:92%;width:fit-content;animation:pop .4s var(--ease) both}
+  .xb.me{background:#2c5ea8;color:#fff;margin-left:auto}
+  .ev{display:inline-block;background:rgba(159,196,255,.18);color:#9fc4ff;padding:0 6px;border-radius:4px;font:11px ui-monospace,monospace;animation:evpop .6s var(--ease) both}
+  @keyframes evpop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+  .dots{display:inline-flex;gap:4px;padding:4px 0}.dots i{width:6px;height:6px;border-radius:50%;background:#9fb3d9;animation:blink 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes blink{50%{opacity:.2;transform:translateY(-3px)}}
+  .tl{position:absolute;left:18px;right:18px;bottom:32px;height:44px;border-top:1px solid rgba(255,255,255,.14)}
+  .tl-axis{display:flex;justify-content:space-between;font-size:10px;color:#6f86b0;margin-top:24px}
+  .tl-dot{position:absolute;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#ff5d6c;animation:ping 1.2s var(--ease) both}
+  @keyframes ping{0%{transform:scale(0);box-shadow:0 0 0 0 rgba(255,93,108,.8)}40%{transform:scale(1.4)}100%{transform:none;box-shadow:0 0 0 12px rgba(255,93,108,0)}}
+  .tl-lab{position:absolute;top:8px;font-size:10px;color:#ff9aa4;animation:pop .4s both;white-space:nowrap}
+  .brand{position:absolute;bottom:10px;left:18px;font-size:10px;color:#6f86b0;letter-spacing:.06em}
+  .sum{margin-top:12px;font-weight:700;font-size:16px}
+  .bar{height:6px;border-radius:3px;background:rgba(126,226,160,.15);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:#7ee2a0;width:0;transition:width .2s}
+  .hud{display:flex;justify-content:space-between;color:#9a9a9a;margin-bottom:12px;font-size:12px}
+  .mz{font-size:17px;line-height:1.1;color:#7d7d7d;white-space:pre;text-align:center}
+  .mz b{color:#ffd166;text-shadow:0 0 10px #ffd166}.mz em{color:#5dd39e;font-style:normal;text-shadow:0 0 8px #5dd39e}.mz i{color:rgba(255,209,102,.35);font-style:normal}
+  .win{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(0,0,0,.72);font:800 34px Unbounded,sans-serif;letter-spacing:-.03em;color:#ffd166;animation:pop .4s both}
+  .win small{display:block;font:12px ui-monospace,monospace;color:#999;margin-top:8px;letter-spacing:0}
+  .rb{font:800 24px Unbounded,sans-serif;letter-spacing:-.02em;text-align:center;margin:8px 0 18px}
+  .rb span{display:inline-block;animation:wavey 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.08s)}
+  @keyframes wavey{50%{transform:translateY(-4px)}}
+  .menu{max-width:70%;margin:0 auto}
+  .menu div{padding:5px 12px;border-radius:4px;margin:4px 0;transition:background .2s,color .2s}
+  .menu div.on{background:#e6e6e6;color:#0b0b0b}
+  .menu .ttl{color:#777;padding:0 12px}
+  .adv .cmd{color:#ffd166}
+  .lcd{background:#a9c95b;color:#1d2a0c;border-radius:8px;padding:14px 16px;font:600 25px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.06em;white-space:pre;
+    box-shadow:inset 0 0 0 3px #8aa748,inset 0 0 30px rgba(0,0,0,.18);transition:background .2s,color .2s}
+  .lcd.alarm{background:#e05656;color:#2a0505;box-shadow:inset 0 0 0 3px #b03b3b,0 0 40px #ff5d5d;animation:shake .1s linear infinite}
+  @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .hwlab{color:#6a9a94;font-size:11px;letter-spacing:.08em;margin-top:12px}
+  .big2{font:800 36px Unbounded,sans-serif;letter-spacing:-.04em;color:#7ee2d0}
+  .spark{display:block;width:100%;height:56px;margin-top:6px}
+  .led{width:74px;height:74px;border-radius:50%;margin:4px auto 14px;background:var(--lc,#49e3c9);box-shadow:0 0 40px var(--lc,#49e3c9),0 0 90px var(--lc,#49e3c9);transition:background .4s,box-shadow .4s}
+  .modes div{display:flex;justify-content:space-between;color:#3f5b58;font-size:11.5px;padding:2px 0;transition:color .3s}
+  .modes div.on{color:#e8fffb}
+  .joy{position:absolute;right:16px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid #2c4a47}
+  .joy i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#49e3c9;transition:transform .35s var(--ease)}
+  .tgx{background:#182533;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13px;line-height:1.45;max-width:90%;width:fit-content;animation:pop .4s var(--ease) both}
+  .tgx.me{background:#2b5278;margin-left:auto}
+  .tgx.warn{border-left:3px solid #ffd166}
+  .kb{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:-2px 0 8px;animation:pop .4s both}
+  .kb span{background:#2b5278;border-radius:6px;text-align:center;font-size:11.5px;padding:5px 0;transition:background .25s,transform .25s}
+  .kb span.on{background:#5fa0e8;transform:scale(1.1)}
+  .day .track{position:relative;height:34px;border-radius:8px;background:rgba(255,214,102,.14);overflow:hidden;margin-top:12px}
+  .day .off{position:absolute;top:0;bottom:0;background:#26313d}
+  .day .now{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 12px #fff}
+  .day .hrs{display:flex;justify-content:space-between;font-size:10px;color:#6c8299;margin-top:6px}
+  .bulb{font:800 26px Unbounded,sans-serif;margin-top:20px;transition:color .3s,text-shadow .3s}
+  .bulb.on{color:#ffd166;text-shadow:0 0 24px #ffd166}.bulb.dark{color:#45526a}
+  .log{font:12px/1.6 ui-monospace,Consolas,monospace}
+  .log div{animation:pop .35s both}
+  .log .ok{color:#7ee2a0}.log .fn{color:#9fc4ff}.log .u{color:#ffd166}
+  .pm-body{max-width:1120px;margin:0 auto;padding:clamp(30px,5vh,56px) clamp(20px,4vw,56px) 100px}
+  .pm-body>*{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .pm.ready .pm-body>*{opacity:1;transform:none}
+  .pm.ready .pm-body>:nth-child(2){transition-delay:.06s}.pm.ready .pm-body>:nth-child(3){transition-delay:.12s}
+  .pm.ready .pm-body>:nth-child(4){transition-delay:.18s}.pm.ready .pm-body>:nth-child(5){transition-delay:.24s}
+  .pm-meta{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .pm-title{font-size:clamp(40px,6vw,92px);margin:12px 0 18px;text-transform:none}
+  .pm-lead{font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:var(--sub);max-width:820px}
+  .pm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 46px}
+  .st{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+  .st b{font:800 clamp(28px,3vw,44px) Unbounded,sans-serif;letter-spacing:-.04em}
+  .st i{font-style:normal;font-weight:700;color:var(--muted);margin-left:3px}
+  .st span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .pm-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,60px)}
+  .pm-cols h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .pm-cols h4~h4{margin-top:30px}
+  .pm-list{list-style:none}
+  .pm-list li{padding:13px 0 13px 28px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--soft);position:relative}
+  .pm-list li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+  .pm-how{font-size:14px;line-height:1.65;color:var(--soft)}
+  .pm-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .pm-tags span{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--pill)}
+  .pm-links{display:flex;flex-wrap:wrap;gap:8px}
+  @media (max-width:860px){.pm-stats{grid-template-columns:1fr 1fr}.pm-cols{grid-template-columns:1fr}}
+  @media (max-width:760px){.sx.l,.sx.r{display:none}.sx{width:88vw;aspect-ratio:4/5;font-size:11.5px}.pm-stage{height:60vh;min-height:340px}.pm-count{display:none}}
+
+  @media (prefers-reduced-motion:reduce){
+    .split .ch,.reveal{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="curtain" id="curtain"></div>
+<canvas id="field"></canvas>
+<div class="vignette"></div>
+
+<header id="top">
+  <a href="#hero" class="logo" data-scroll>nikita sokotniuk <span>/ ai engineer</span></a>
+  <nav>
+    <a href="#projects" class="link" data-scroll data-i18n="nav.projects">Projects</a>
+    <a href="#stack" class="link" data-scroll data-i18n="nav.stack">Skills</a>
+    <a href="#open" class="link" data-scroll data-i18n="nav.open">Open to work</a>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Language">
+        <button data-lang="en">EN</button><button data-lang="sk">SK</button>
+      </div>
+      <div class="seg themes" role="group" aria-label="Theme">
+        <button data-theme-btn="dark" aria-label="Dark"><i style="background:#0b0c0f"></i></button>
+        <button data-theme-btn="light" aria-label="Light"><i style="background:#ffffff"></i></button>
+        <button data-theme-btn="pink" aria-label="Pink"><i style="background:#ff9ec0"></i></button>
+      </div>
+    </div>
+    <a href="#contact" class="btn magnetic" data-scroll data-i18n="nav.contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <h1 class="chrome split" data-split>nikita sokotniuk</h1>
+    <p class="role reveal" style="--d:.9s"><b>AI engineer</b> · Python · JavaScript · Web</p>
+    <p class="edu reveal" style="--d:1s" data-i18n="hero.edu">2nd-year student at TUKE · Intelligent Systems (INTS)</p>
+    <div class="chips reveal" style="--d:1.1s">
+      <span class="chip">AI engineer</span>
+      <span class="chip">MAGNA Hackathon Košice 2026</span>
+      <span class="chip live" data-i18n="chip.open">open to freelance &amp; internships</span>
+    </div>
+    <a href="#projects" class="scroll-btn reveal magnetic" style="--d:1.25s" data-scroll aria-label="Scroll down">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </a>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="block" id="projects">
+    <h2 class="h2 chrome split" data-split data-i18n="projects.title">my projects</h2>
+    <div class="cards">
+      <article class="card reveal" data-proj="p1" tabindex="0">
+        <div class="fan">
+          <div class="shot"><div class="scr db">
+            <div style="color:#f0a35b">SELECT</div> station, err_code,<br>&nbsp;count(*) AS n<br><div style="color:#f0a35b">FROM</div> trace.measurements<br><div style="color:#f0a35b">WHERE</div> station='ST1003'<br><span style="color:#777">-- synthetic demo data</span>
+          </div></div>
+          <div class="shot"><div class="scr ai">
+            <div class="bubble me">What happened at station ST1003?</div>
+            <div class="bubble">The same error repeats on <b>6 stations</b> in 2 waves. Check calibration first <span class="tag">EV‑214</span></div>
+            <div style="position:absolute;bottom:8px;left:9px;font-size:6.5px;color:#6f86b0">MAGNA TRACE · evidence‑driven</div>
+          </div></div>
+          <div class="shot"><div class="scr tst">
+            $ pytest -q<br>........................<br>........................<br>........<br><br><b>355 passed</b> in 4.12s
+          </div></div>
+        </div>
+        <div class="meta" data-i18n="p1.meta">2 repositories · MAGNA Hackathon Košice 2026</div>
+        <h3 data-i18n="p1.title">AI &amp; backend</h3>
+        <p data-i18n="p1.text">A diagnostic AI assistant for production technicians: every number has an evidence ID, nothing is made up.</p>
+        <div class="repos">
+          <a href="https://github.com/Sokotniuk/magna-trace" target="_blank" rel="noopener">magna-trace ↗</a>
+          <a href="https://github.com/Sokotniuk/trace-demo-db" target="_blank" rel="noopener">trace-demo-db ↗</a>
+        </div>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+
+      <article class="card reveal" data-proj="p2" tabindex="0" style="--d:.12s">
+        <div class="fan">
+          <div class="shot"><div class="scr c">
+            &gt; look<br>A dark corridor. A <b style="color:#ffd166">key</b> lies on the floor.<br>&gt; take key<br>Taken.<br>&gt; go north<br><span style="color:#ff6b6b">A monster blocks the way…</span>
+          </div></div>
+          <div class="shot"><div class="scr c" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div style="display:flex;justify-content:space-between;color:#9a9a9a"><span>LVL 3</span><span>STEPS 42</span><span>00:37</span></div>
+<div class="maze">█████████████
+█<b>@</b>  █     █ █
+█ █ █ ███ █ █
+█ █   █   █ █
+█ ███████ █ █
+█       █  ⚑█
+█████████████</div>
+          </div></div>
+          <div class="shot"><div class="scr c" style="display:grid;place-items:center;text-align:center">
+            <div><div class="big" style="font-size:16px">YOU WIN</div><div style="color:#888;margin-top:4px">[ ENTER ] — next</div></div>
+          </div></div>
+        </div>
+        <div class="meta" data-i18n="p2.meta">2 repositories · C · ncurses</div>
+        <h3 data-i18n="p2.title">Games in C</h3>
+        <p data-i18n="p2.text">A maze with menus, level select, HUD and timer, plus a text adventure with game logic and state management.</p>
+        <div class="repos">
+          <a href="https://github.com/Sokotniuk/ncurses-maze-game" target="_blank" rel="noopener">ncurses-maze-game ↗</a>
+          <a href="https://github.com/Sokotniuk/Text-Adventure-Game" target="_blank" rel="noopener">Text-Adventure-Game ↗</a>
+        </div>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+
+      <article class="card reveal" data-proj="p3" tabindex="0" style="--d:.24s">
+        <div class="fan">
+          <div class="shot"><div class="scr hw"><div style="text-align:center"><div class="big" style="font-size:12px;color:#7ee2d0">22.4°C</div><div style="color:#6a9a94">humidity 41%</div></div></div></div>
+          <div class="shot"><div class="scr hw"><div style="text-align:center"><div class="big" style="font-size:24px;color:#e8fffb;text-shadow:0 0 12px #49e3c9">07:30</div><div style="color:#6a9a94;margin-top:2px">ALARM · RTC</div></div></div></div>
+          <div class="shot"><div class="scr hw"><div style="display:flex;gap:5px"><span style="width:14px;height:14px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 10px #ff5d5d"></span><span style="width:14px;height:14px;border-radius:50%;background:#ffd166;box-shadow:0 0 10px #ffd166"></span><span style="width:14px;height:14px;border-radius:50%;background:#5dd39e;box-shadow:0 0 10px #5dd39e"></span></div></div></div>
+        </div>
+        <div class="meta" data-i18n="p3.meta">1 repository · coursework 100/100</div>
+        <h3 data-i18n="p3.title">Hardware</h3>
+        <p data-i18n="p3.text">Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.</p>
+        <div class="repos">
+          <a href="https://github.com/Sokotniuk/arduino-alarm-clock-uno" target="_blank" rel="noopener">arduino-alarm-clock-uno ↗</a>
+        </div>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="card reveal" data-proj="p4" tabindex="0" style="--d:.36s">
+        <div class="fan">
+          <div class="shot"><div class="scr tg">
+            <div class="tgm">Яка у вас черга?</div>
+            <div class="tgk"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <div class="tgm" style="margin-top:5px">Дякую! Ви обрали 3 чергу</div>
+          </div></div>
+          <div class="shot"><div class="scr tg">
+            <div class="tgm warn">⚡ В 3 черзі незабаром вимкнуть світло<br><b>14:00 – 18:00</b></div>
+            <div class="tgm">Графік на сьогодні:<br>08:00 - 10:00 = 2год<br>14:00 - 18:00 = 4год</div>
+            <div style="position:absolute;bottom:7px;left:9px;font-size:6.5px;color:#6c8299">Electricity Bot · Telegram</div>
+          </div></div>
+          <div class="shot"><div class="scr tg">
+            <div class="tgm">Графік на завтра:<br>06:00 - 09:00 = 3год<br>12:00 - 15:00 = 3год<br>21:00 - 23:00 = 2год</div>
+          </div></div>
+        </div>
+        <div class="meta" data-i18n="p4.meta">1 repository · Python · Telegram</div>
+        <h3 data-i18n="p4.title">Electricity bot</h3>
+        <p data-i18n="p4.text">A Telegram bot for power outage schedules: pick your queue, get today's and tomorrow's schedule and a warning before the lights go out.</p>
+        <div class="repos">
+          <a href="https://github.com/Sokotniuk/Electricity_bot" target="_blank" rel="noopener">Electricity_bot ↗</a>
+        </div>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="block" id="stack">
+    <div class="sec-head">
+      <h2 class="h2 left chrome split" data-split data-i18n="stack.title">what i can do</h2>
+      <p class="reveal" data-i18n="stack.lead">Main focus: AI systems and the web. Low-level C/C++ helps me understand what happens under the hood.</p>
+    </div>
+    <div class="rows">
+      <div class="row reveal"><div class="nm">ai / llm</div><div class="ds" data-i18n="s.ai">Agents with tool-calling that cite their sources: every number comes from the data.</div><div class="tg">LLM · VLM · RAG</div><a class="go" href="https://github.com/Sokotniuk/magna-trace" target="_blank" rel="noopener" data-i18n="go.project">project ↗</a></div>
+      <div class="row reveal"><div class="nm">python</div><div class="ds" data-i18n="s.py">Backend with FastAPI, scripts, automation, data processing and tests.</div><div class="tg">FastAPI · pytest</div><a class="go" href="https://github.com/Sokotniuk/magna-trace" target="_blank" rel="noopener" data-i18n="go.project">project ↗</a></div>
+      <div class="row reveal"><div class="nm">javascript</div><div class="ds" data-i18n="s.js">Interfaces in JS/TypeScript and React: fast, responsive, accessible.</div><div class="tg">JS · TS · React</div><a class="go" href="https://github.com/Sokotniuk" target="_blank" rel="noopener">github ↗</a></div>
+      <div class="row reveal"><div class="nm">web</div><div class="ds" data-i18n="s.web">Layout, animation, WebGL. This website, for example.</div><div class="tg">HTML · CSS · WebGL</div><a class="go" href="#hero" data-scroll data-i18n="go.top">to top ↑</a></div>
+      <div class="row reveal"><div class="nm">sql / oracle</div><div class="ds" data-i18n="s.sql">Queries, schemas, ready-to-run demo databases with synthetic data.</div><div class="tg">Oracle · SQL</div><a class="go" href="https://github.com/Sokotniuk/trace-demo-db" target="_blank" rel="noopener" data-i18n="go.project">project ↗</a></div>
+      <div class="row reveal"><div class="nm">c / c++</div><div class="ds" data-i18n="s.c">Algorithms, data structures, console games, Arduino.</div><div class="tg">C · C++ · ncurses</div><a class="go" href="https://github.com/Sokotniuk/ncurses-maze-game" target="_blank" rel="noopener" data-i18n="go.project">project ↗</a></div>
+    </div>
+  </section>
+
+  <!-- OPEN TO WORK -->
+  <section class="block" id="open">
+    <div class="sec-head" style="margin-bottom:50px">
+      <h2 class="h2 left chrome split" data-split data-i18n="open.title">open to work</h2>
+      <p class="reveal" data-i18n="open.lead">Freelance projects, internships and part-time or full-time roles in these areas:</p>
+    </div>
+    <div class="steps">
+      <div class="step active reveal"><span class="num">01</span><h4>Python</h4><p data-i18n="o.py">Backend, APIs, scripts and automation, data processing.</p><div class="tools"><span>FastAPI</span><span>pytest</span><span>pandas</span></div></div>
+      <div class="step reveal" style="--d:.1s"><span class="num">02</span><h4>Web development</h4><p data-i18n="o.web">Front-end and full-stack: responsive interfaces, animation, integrations.</p><div class="tools"><span>JS / TS</span><span>React</span><span>HTML · CSS</span></div></div>
+      <div class="step reveal" style="--d:.2s"><span class="num">03</span><h4>Machine learning</h4><p data-i18n="o.ml">Data preparation, training and evaluating models, turning them into working tools.</p><div class="tools"><span>ML</span><span>scikit-learn</span><span>PyTorch</span></div></div>
+      <div class="step reveal" style="--d:.3s"><span class="num">04</span><h4>LLM / VLM</h4><p data-i18n="o.llm">Agents with tool-calling, RAG, working with language and vision-language models.</p><div class="tools"><span>LLM</span><span>VLM</span><span>RAG</span></div></div>
+    </div>
+    <div class="bullets reveal"><span data-i18n="b.free">freelance</span><span data-i18n="b.intern">internships</span><span data-i18n="b.time">part-time / full-time</span><span data-i18n="b.remote">remote or Košice</span></div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact" style="position:relative;z-index:2">
+  <div>
+    <div class="lbl" data-i18n="c.label">Contact</div>
+    <a class="mail" href="mailto:pavlushenko8585@gmail.com">pavlushenko8585@gmail.com</a>
+  </div>
+  <div class="actions">
+    <a class="btn magnetic" href="mailto:pavlushenko8585@gmail.com" id="mail" data-i18n="c.mail">Send an email</a>
+    <a class="btn magnetic" href="https://t.me/neki905" target="_blank" rel="noopener">Telegram ↗</a>
+    <a class="btn magnetic" href="https://github.com/Sokotniuk" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</section>
+<footer>© 2026 Nikita Sokotniuk</footer>
+<div class="toast" id="toast" data-i18n="toast">Email copied</div>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-back" data-close></div>
+  <div class="pm-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="pm-scroll" data-lenis-prevent>
+      <div class="pm-stage" id="pmStage"></div>
+      <div class="pm-body" id="pmBody"></div>
+    </div>
+    <div class="pm-count" id="pmCount"></div>
+    <button class="pm-close" data-close aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pm-nav">
+      <button data-step="-1" aria-label="Previous project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+      <button data-step="1" aria-label="Next project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ================= translations ================= */
+const I18N={
+  en:{
+    'nav.projects':'Projects','nav.stack':'Skills','nav.open':'Open to work','nav.contact':'Contact',
+    'hero.edu':'2nd-year student at TUKE · Intelligent Systems (INTS)',
+    'chip.open':'open to freelance &amp; internships',
+    'projects.title':'my projects',
+    'p1.meta':'2 repositories · MAGNA Hackathon Košice 2026','p1.title':'AI &amp; backend',
+    'p1.text':'A diagnostic AI assistant for production technicians: every number has an evidence ID, nothing is made up.',
+    'p2.meta':'2 repositories · C · ncurses','p2.title':'Games in C',
+    'p2.text':'A maze with menus, level select, HUD and timer, plus a text adventure with game logic and state management.',
+    'p3.meta':'1 repository · coursework 100/100','p3.title':'Hardware',
+    'p3.text':'Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.',
+    'p4.meta':'1 repository · Python · Telegram','p4.title':'Electricity bot',
+    'p4.text':'A Telegram bot for power outage schedules: pick your queue, get today\'s and tomorrow\'s schedule and a warning before the lights go out.',
+    'stack.title':'what i can do',
+    'stack.lead':'Main focus: AI systems and the web. Low-level C/C++ helps me understand what happens under the hood.',
+    's.ai':'Agents with tool-calling that cite their sources: every number comes from the data.',
+    's.py':'Backend with FastAPI, scripts, automation, data processing and tests.',
+    's.js':'Interfaces in JS/TypeScript and React: fast, responsive, accessible.',
+    's.web':'Layout, animation, WebGL. This website, for example.',
+    's.sql':'Queries, schemas, ready-to-run demo databases with synthetic data.',
+    's.c':'Algorithms, data structures, console games, Arduino.',
+    'go.project':'project ↗','go.top':'to top ↑',
+    'open.title':'open to work',
+    'open.lead':'Freelance projects, internships and part-time or full-time roles in these areas:',
+    'o.py':'Backend, APIs, scripts and automation, data processing.',
+    'o.web':'Front-end and full-stack: responsive interfaces, animation, integrations.',
+    'o.ml':'Data preparation, training and evaluating models, turning them into working tools.',
+    'o.llm':'Agents with tool-calling, RAG, working with language and vision-language models.',
+    'b.free':'freelance','b.intern':'internships','b.time':'part-time / full-time','b.remote':'remote or Košice',
+    'c.label':'Contact','c.mail':'Send an email','toast':'Email copied','open.hint':'open project'
+  },
+  sk:{
+    'nav.projects':'Projekty','nav.stack':'Zručnosti','nav.open':'Spolupráca','nav.contact':'Kontakt',
+    'hero.edu':'Študent 2. ročníka TUKE · odbor Inteligentné systémy (INTS)',
+    'chip.open':'otvorený freelancu a stážam',
+    'projects.title':'moje projekty',
+    'p1.meta':'2 repozitáre · MAGNA Hackathon Košice 2026','p1.title':'AI a backend',
+    'p1.text':'Diagnostický AI asistent pre technikov vo výrobe: každé číslo má ID dôkazu, nič nie je vymyslené.',
+    'p2.meta':'2 repozitáre · C · ncurses','p2.title':'Hry v C',
+    'p2.text':'Bludisko s menu, výberom úrovne, HUD a časovačom a textová adventúra s hernou logikou a stavmi.',
+    'p3.meta':'1 repozitár · semestrálna práca 100/100','p3.title':'Hardvér',
+    'p3.text':'Budík na Arduino Uno: hodiny reálneho času, displej, joystick, farebné režimy, teplota a vlhkosť.',
+    'p4.meta':'1 repozitár · Python · Telegram','p4.title':'Electricity bot',
+    'p4.text':'Telegram bot s rozpisom odstávok elektriny: vyberieš si skupinu, dostaneš rozpis na dnes a zajtra a upozornenie pred vypnutím prúdu.',
+    'stack.title':'čo viem',
+    'stack.lead':'Hlavné zameranie: AI systémy a web. Nízkoúrovňové C/C++ mi pomáha chápať, čo sa deje pod kapotou.',
+    's.ai':'Agenti s tool-callingom, ktorí citujú zdroje: každé číslo pochádza z dát.',
+    's.py':'Backend vo FastAPI, skripty, automatizácia, spracovanie dát a testy.',
+    's.js':'Rozhrania v JS/TypeScripte a Reacte: rýchle, responzívne, prístupné.',
+    's.web':'Layout, animácie, WebGL. Napríklad táto stránka.',
+    's.sql':'Dopyty, schémy, demo databázy so syntetickými dátami pripravené na spustenie.',
+    's.c':'Algoritmy, dátové štruktúry, konzolové hry, Arduino.',
+    'go.project':'projekt ↗','go.top':'hore ↑',
+    'open.title':'otvorený spolupráci',
+    'open.lead':'Freelance projekty, stáže a práca na čiastočný alebo plný úväzok v týchto oblastiach:',
+    'o.py':'Backend, API, skripty a automatizácia, spracovanie dát.',
+    'o.web':'Front-end a full-stack: responzívne rozhrania, animácie, integrácie.',
+    'o.ml':'Príprava dát, trénovanie a vyhodnocovanie modelov, ich nasadenie do praxe.',
+    'o.llm':'Agenti s tool-callingom, RAG, práca s jazykovými a vizuálno-jazykovými modelmi.',
+    'b.free':'freelance','b.intern':'stáže','b.time':'čiastočný / plný úväzok','b.remote':'na diaľku alebo Košice',
+    'c.label':'Kontakt','c.mail':'Napísať e-mail','toast':'E-mail skopírovaný','open.hint':'otvoriť projekt'
+  }
+};
+
+/* ================= split headings into letters ================= */
+function split(el){
+  const text=el.textContent; el.textContent=''; el.setAttribute('aria-label',text);
+  let i=0;
+  text.split(' ').forEach((word,wi)=>{
+    if(wi){const sp=document.createElement('span');sp.className='sp';sp.innerHTML=' ';el.appendChild(sp);}
+    const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+    for(const c of word){const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--i',i++);w.appendChild(s);}
+    el.appendChild(w);
+  });
+}
+
+function setLang(lang,animate){
+  if(!I18N[lang]) lang='en';
+  const dict=I18N[lang];
+  const apply=()=>{
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const v=dict[el.dataset.i18n]; if(v==null) return;
+      if(el.hasAttribute('data-split')){
+        const wasIn=el.classList.contains('in');
+        el.innerHTML=v; split(el);
+        if(wasIn){el.classList.remove('in');void el.offsetWidth;requestAnimationFrame(()=>el.classList.add('in'));}
+      } else el.innerHTML=v;
+    });
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+    try{localStorage.setItem('lang',lang);}catch(e){}
+    document.dispatchEvent(new CustomEvent('langchange',{detail:lang}));
+  };
+  if(animate){document.body.classList.add('swapping');setTimeout(()=>{apply();document.body.classList.remove('swapping');},250);}
+  else apply();
+}
+
+document.querySelectorAll('[data-split]').forEach(el=>{ if(!el.hasAttribute('data-i18n')) split(el); });
+let lang0='en';
+try{
+  const saved=localStorage.getItem('lang');
+  const nav=(navigator.language||'en').slice(0,2);
+  lang0=saved||(nav==='sk'||nav==='cs'?'sk':'en');
+}catch(e){}
+setLang(lang0,false);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+
+/* ================= reveal on scroll ================= */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal,[data-split]').forEach(el=>{ if(!el.closest('.hero')) io.observe(el); });
+
+/* ================= smooth scroll ================= */
+let lenis=null;
+if(window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) lenis=new Lenis({lerp:.085});
+document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href'); if(!id.startsWith('#'))return;
+  e.preventDefault(); const t=document.querySelector(id);
+  lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:'smooth'});
+}));
+const header=document.getElementById('top');
+
+/* ================= card tilt + spotlight ================= */
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--ry',((x-.5)*6)+'deg');c.style.setProperty('--rx',((.5-y)*6)+'deg');
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+  });
+  c.addEventListener('mouseleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+});
+
+/* ================= magnetic buttons ================= */
+document.querySelectorAll('.magnetic').forEach(b=>{
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+    b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});
+  b.addEventListener('mouseleave',()=>b.style.transform='');
+});
+
+/* ================= steps ================= */
+const steps=[...document.querySelectorAll('.step')];
+steps.forEach(s=>s.addEventListener('mouseenter',()=>{steps.forEach(x=>x.classList.remove('active'));s.classList.add('active');}));
+
+/* ================= copy email ================= */
+document.getElementById('mail').addEventListener('click',()=>{
+  navigator.clipboard?.writeText('pavlushenko8585@gmail.com').then(()=>{
+    const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);
+  }).catch(()=>{});
+});
+
+/* ================= project details ================= */
+const PROJ={
+  p1:{acc:'#5b8cff',repos:['magna-trace','trace-demo-db'],
+    stack:['Python 3.12','FastAPI','React + TypeScript','Oracle','LLM tool-calling','Docker','pytest'],
+    en:{meta:'MAGNA Hackathon Košice 2026 · built in 24 hours · team Codex’sFanClub',title:'MAGNA TRACE',
+      lead:'An evidence-driven diagnostic assistant for production test and maintenance technicians. A technician asks in plain words, and gets facts straight from Oracle, where every number carries an evidence ID.',
+      stats:[[24,'h','to build it'],[355,'','tests passing'],[6,'','stations, one incident'],[1524,'','rows of demo data']],
+      features:['Facts straight from Oracle: value, limits and deviation, computed with exact Decimal arithmetic and shown unchanged',
+        'An evidence ID for every number: click it to see the source row and the calculation rule',
+        'Cross-station analysis: finds the same error on several stations, detects waves and points to a shared cause',
+        'One clarifying question at a time; the technician’s answer is stored as separate evidence',
+        'Handover for the next shift: findings, open questions and the next check'],
+      how:'The model never retypes numbers. It calls tools that query Oracle, and the backend builds the answer from the captured rows. The demo database recreates the hackathon incident with fully synthetic data: 23 stations on 4 lines, and one error hitting 6 stations in two waves.'},
+    sk:{meta:'MAGNA Hackathon Košice 2026 · za 24 hodín · tím Codex’sFanClub',title:'MAGNA TRACE',
+      lead:'Diagnostický asistent pre technikov testovania a údržby vo výrobe. Technik sa pýta bežnými slovami a dostane fakty priamo z Oracle, pričom každé číslo má ID dôkazu.',
+      stats:[[24,'h','na vývoj'],[355,'','úspešných testov'],[6,'','staníc, jeden incident'],[1524,'','riadkov demo dát']],
+      features:['Fakty priamo z Oracle: hodnota, limity a odchýlka, vypočítané presnou aritmetikou Decimal a zobrazené bez zmeny',
+        'ID dôkazu pri každom čísle: po kliknutí uvidíš zdrojový riadok a pravidlo výpočtu',
+        'Analýza naprieč stanicami: nájde rovnakú chybu na viacerých staniciach, odhalí vlny a ukáže spoločnú príčinu',
+        'Vždy len jedna doplňujúca otázka; odpoveď technika sa uloží ako samostatný dôkaz',
+        'Odovzdanie ďalšej zmene: zistenia, otvorené otázky a ďalšia kontrola'],
+      how:'Model nikdy neprepisuje čísla. Volá nástroje, ktoré sa pýtajú Oracle, a backend skladá odpoveď zo zachytených riadkov. Demo databáza napodobňuje incident z hackathonu úplne syntetickými dátami: 23 staníc na 4 linkách a jedna chyba na 6 staniciach v dvoch vlnách.'}},
+  p2:{acc:'#ffd166',repos:['ncurses-maze-game','Text-Adventure-Game'],
+    stack:['C99','ncurses','POSIX regex','Make','GCC'],
+    en:{meta:'University projects · TUKE · Intelligent Systems',title:'Games in C',
+      lead:'Two console games in plain C: an ASCII maze rendered with ncurses, and a text adventure with a regex command parser and save/load.',
+      stats:[[3,'','maze levels'],[120,'s','per level'],[15,'','rooms to explore'],[4,'','game states']],
+      features:['Main menu and level select, navigated with the arrow keys',
+        'Three levels (Easy, Hard, Ultra Hard) against a 120-second timer',
+        'Live HUD with level, steps, warnings and time left; non-blocking input keeps the game loop running',
+        'Text adventure: 15 connected rooms, items with bitflag properties and a backpack with limited capacity',
+        'Commands parsed with POSIX regular expressions: full words or one-letter aliases',
+        'Save and load replay the command history to rebuild the world'],
+      how:'Both games are state machines in modular C, built with Make. The maze redraws every frame with ncurses colour pairs while the timer runs; the adventure moves between PLAYING, SOLVED, GAMEOVER and RESTART.'},
+    sk:{meta:'Univerzitné projekty · TUKE · Inteligentné systémy',title:'Hry v C',
+      lead:'Dve konzolové hry v čistom C: ASCII bludisko vykresľované cez ncurses a textová adventúra s parserom príkazov na regulárnych výrazoch a ukladaním hry.',
+      stats:[[3,'','úrovne bludiska'],[120,'s','na úroveň'],[15,'','miestností'],[4,'','herné stavy']],
+      features:['Hlavné menu a výber úrovne ovládané šípkami',
+        'Tri úrovne (Easy, Hard, Ultra Hard) s časovačom 120 sekúnd',
+        'Živý HUD: úroveň, kroky, varovania a zostávajúci čas; neblokujúci vstup udržiava herný cyklus v chode',
+        'Adventúra: 15 prepojených miestností, predmety s bitovými vlastnosťami a batoh s obmedzenou kapacitou',
+        'Príkazy cez POSIX regulárne výrazy: celé slová alebo jednopísmenové skratky',
+        'Uloženie a načítanie prehrá históriu príkazov a obnoví svet'],
+      how:'Obe hry sú stavové automaty v modulárnom C zostavené cez Make. Bludisko sa prekresľuje každý snímok s farebnými pármi ncurses, kým beží časovač; adventúra prechádza stavmi PLAYING, SOLVED, GAMEOVER a RESTART.'}},
+  p3:{acc:'#49e3c9',repos:['arduino-alarm-clock-uno'],
+    stack:['C++','Arduino','PlatformIO','DS1302 RTC','DHT11','I2C LCD','EEPROM'],
+    en:{meta:'Coursework · scored 100/100 · Arduino Uno Kit 3.0',title:'Arduino alarm clock',
+      lead:'A multifunctional alarm clock on Arduino Uno: live time and date on an I2C display, room temperature and humidity, and an alarm that survives a power cut.',
+      stats:[[100,'/100','coursework score'],[6,'','screens'],[2,'s','sensor refresh'],[4,'','buttons + joystick']],
+      features:['Live clock with seconds and full date from a DS1302 real-time clock',
+        'Temperature and humidity from a DHT11 sensor, refreshed every 2 seconds',
+        'Alarm saved to EEPROM, with a magic-byte check to detect the first boot',
+        'Buzzer pulses and RGB and status LEDs flash until any button is pressed',
+        'RGB colour shows the current mode at a glance',
+        'Custom debounce logic for all four buttons'],
+      how:'The firmware is a state machine with six screens: clock, sensors, set time, set date, set alarm and alarming. The buttons and the joystick both move through menus and change values.'},
+    sk:{meta:'Semestrálna práca · hodnotenie 100/100 · Arduino Uno Kit 3.0',title:'Budík na Arduine',
+      lead:'Multifunkčný budík na Arduino Uno: živý čas a dátum na I2C displeji, teplota a vlhkosť v miestnosti a budík, ktorý prežije výpadok napájania.',
+      stats:[[100,'/100','hodnotenie'],[6,'','obrazoviek'],[2,'s','obnova senzora'],[4,'','tlačidlá + joystick']],
+      features:['Živé hodiny so sekundami a dátumom z modulu reálneho času DS1302',
+        'Teplota a vlhkosť zo senzora DHT11, obnovované každé 2 sekundy',
+        'Budík uložený v EEPROM s kontrolou „magic byte“ pri prvom štarte',
+        'Bzučiak pípa a RGB a stavové LED blikajú, kým nestlačíš tlačidlo',
+        'Farba RGB LED na prvý pohľad ukazuje aktuálny režim',
+        'Vlastné ošetrenie zákmitov pre všetky štyri tlačidlá'],
+      how:'Firmvér je stavový automat so šiestimi obrazovkami: hodiny, senzory, nastavenie času, dátumu a budíka a zvonenie. Tlačidlá aj joystick slúžia na pohyb v menu a zmenu hodnôt.'}},
+  p4:{acc:'#ffb020',repos:['Electricity_bot'],
+    stack:['Python 3.13','pyTelegramBotAPI','SQLite','asyncio · aiohttp','LLM tool-calling','Groq API','pytest'],
+    en:{meta:'Python · Telegram · AI',title:'Electricity bot',
+      lead:'A Telegram bot for power outage schedules in every region of Ukraine. Write your city or address: an AI assistant finds your queue, then the bot warns you before the lights go out and before they come back.',
+      stats:[[20,'+','power operators'],[22,'','tests'],[60,'min','max warning lead'],[2,'','languages it understands']],
+      features:['AI search by city or address with LLM tool-calling; the model never invents a queue and every id is checked',
+        'All regions through ukraine-energy-monitor: oblenergos, DTEK and YASNO',
+        'Warnings 5 to 60 minutes before power-off and before power-on',
+        'Alerts only to users whose schedule changed; quiet mode from 23:00 to 07:00',
+        'Works without AI too: region, operator and queue buttons and a step-by-step address search',
+        'Understands Ukrainian and Russian'],
+      how:'A background worker polls every operator in use at its own allowed interval, keeps schedules in SQLite and checks warnings every minute, never sending the same one twice. The assistant runs on a free OpenAI-compatible API with a per-user rate limit.'},
+    sk:{meta:'Python · Telegram · AI',title:'Electricity bot',
+      lead:'Telegram bot s rozpismi odstávok elektriny pre všetky regióny Ukrajiny. Napíšeš mesto alebo adresu, AI asistent nájde tvoju skupinu a bot ťa upozorní pred vypnutím aj pred zapnutím prúdu.',
+      stats:[[20,'+','distribútorov'],[22,'','testov'],[60,'min','max. predstih'],[2,'','jazyky, ktorým rozumie']],
+      features:['AI vyhľadávanie podľa mesta alebo adresy cez LLM tool-calling; model si skupinu nevymyslí a každé ID sa overí',
+        'Všetky regióny cez ukraine-energy-monitor: oblenergo, DTEK aj YASNO',
+        'Upozornenia 5 až 60 minút pred vypnutím aj pred zapnutím',
+        'Správy len tým, ktorým sa rozpis zmenil; tichý režim od 23:00 do 07:00',
+        'Funguje aj bez AI: tlačidlá regiónu, distribútora a skupiny a vyhľadanie adresy krok za krokom',
+        'Rozumie ukrajinsky aj rusky'],
+      how:'Úloha na pozadí sa pýta každého používaného distribútora v jeho povolenom intervale, ukladá rozpisy do SQLite a každú minútu kontroluje upozornenia, pričom žiadne nepošle dvakrát. Asistent beží na bezplatnom API kompatibilnom s OpenAI s limitom na používateľa.'}}
+};
+const UI={en:{f:'What it does',h:'How it works',s:'Stack',c:'Code'},sk:{f:'Čo robí',h:'Ako to funguje',s:'Technológie',c:'Kód'}};
+const ORDER=Object.keys(PROJ);
+const pm=document.getElementById('pm'), panel=pm.querySelector('.pm-panel'), stage=document.getElementById('pmStage'),
+      pmBody=document.getElementById('pmBody'), pmScroll=pm.querySelector('.pm-scroll'), pmCount=document.getElementById('pmCount');
+const curLang=()=>document.documentElement.lang==='sk'?'sk':'en';
+let cur=null, srcCard=null, liveScene=null, busy=false;
+
+function renderBody(id){
+  const p=PROJ[id], t=p[curLang()], u=UI[curLang()];
+  pmBody.innerHTML=`
+    <div class="pm-meta">${t.meta}</div>
+    <h2 class="pm-title chrome" id="pmTitle">${t.title}</h2>
+    <p class="pm-lead">${t.lead}</p>
+    <div class="pm-stats">${t.stats.map(([n,suf,l])=>`<div class="st"><b data-to="${n}">0</b><i>${suf}</i><span>${l}</span></div>`).join('')}</div>
+    <div class="pm-cols">
+      <div><h4>${u.f}</h4><ul class="pm-list">${t.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+      <div><h4>${u.h}</h4><p class="pm-how">${t.how}</p>
+        <h4>${u.s}</h4><div class="pm-tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
+        <h4>${u.c}</h4><div class="pm-links">${p.repos.map(r=>`<a class="btn" href="https://github.com/Sokotniuk/${r}" target="_blank" rel="noopener">${r} ↗</a>`).join('')}</div></div>
+    </div>`;
+  pmCount.textContent=`0${ORDER.indexOf(id)+1} / 0${ORDER.length}`;
+  panel.style.setProperty('--acc',p.acc);
+}
+function countUp(){
+  pmBody.querySelectorAll('[data-to]').forEach(b=>{
+    const to=+b.dataset.to, t0=performance.now(), d=1400;
+    const step=now=>{const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); b.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  });
+}
+function cardRectTransform(){
+  const f=panel.getBoundingClientRect(), r=srcCard.getBoundingClientRect();
+  return `translate(${r.left-f.left}px,${r.top-f.top}px) scale(${r.width/f.width},${r.height/f.height})`;
+}
+function openProject(id,card){
+  if(busy||cur) return;
+  cur=id; srcCard=card; busy=true;
+  renderBody(id); startScene(id); pmScroll.scrollTop=0;
+  pm.classList.add('open'); pm.setAttribute('aria-hidden','false');
+  lenis?.stop(); document.documentElement.style.overflow='hidden';
+  panel.style.transition='none'; panel.style.transform=cardRectTransform(); panel.style.opacity='0';
+  void panel.offsetWidth;
+  panel.style.transition=''; panel.style.transform='none'; panel.style.opacity='1';
+  setTimeout(()=>{pm.classList.add('ready');countUp();busy=false;},380);
+  panel.querySelector('.pm-close').focus({preventScroll:true});
+}
+function closeProject(){
+  if(!cur||busy) return;
+  busy=true; pm.classList.remove('ready');
+  panel.style.transform=cardRectTransform(); panel.style.opacity='0';
+  pm.classList.remove('open'); pm.setAttribute('aria-hidden','true');
+  lenis?.start(); document.documentElement.style.overflow='';
+  setTimeout(()=>{stopScene();panel.style.transition='none';panel.style.transform='';panel.style.opacity='';void panel.offsetWidth;panel.style.transition='';
+    srcCard.focus({preventScroll:true});cur=null;busy=false;},850);
+}
+function stepProject(d){
+  if(!cur||busy) return;
+  busy=true; const id=ORDER[(ORDER.indexOf(cur)+d+ORDER.length)%ORDER.length];
+  pm.classList.remove('ready');
+  setTimeout(()=>{cur=id;srcCard=document.querySelector(`.card[data-proj="${id}"]`);renderBody(id);startScene(id);pmScroll.scrollTop=0;
+    requestAnimationFrame(()=>{pm.classList.add('ready');countUp();busy=false;});},450);
+}
+document.querySelectorAll('.card[data-proj]').forEach(c=>{
+  c.addEventListener('click',e=>{ if(!e.target.closest('.repos a')) openProject(c.dataset.proj,c); });
+  c.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target===c) openProject(c.dataset.proj,c); });
+});
+pm.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeProject));
+pm.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>stepProject(+b.dataset.step)));
+addEventListener('keydown',e=>{ if(!cur) return;
+  if(e.key==='Escape') closeProject(); else if(e.key==='ArrowRight') stepProject(1); else if(e.key==='ArrowLeft') stepProject(-1); });
+document.addEventListener('langchange',()=>{ if(cur){renderBody(cur);countUp();} });
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
+  stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));});
+stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--px',0);stage.style.setProperty('--py',0);});
+
+/* ---------- animated scenes: three screens per project, all looping ---------- */
+const wait=(ms,tok)=>new Promise((res,rej)=>setTimeout(()=>tok.dead?rej('stop'):res(),ms));
+const el=(tag,cls,html='')=>{const e=document.createElement(tag); if(cls) e.className=cls; e.innerHTML=html; return e;};
+async function typeIn(node,text,tok,speed=26){ for(const ch of text){ node.textContent+=ch; await wait(speed,tok); } }
+function startScene(id){
+  stopScene(); const tok={dead:false}; liveScene=tok;
+  stage.innerHTML='<div class="fan2"><div class="sx l"></div><div class="sx r"></div><div class="sx c"></div></div>';
+  const [l,r,c]=stage.querySelectorAll('.sx');
+  SCENES[id](l,c,r,tok).catch(()=>{});
+}
+function stopScene(){ if(liveScene) liveScene.dead=true; liveScene=null; }
+const loop=(tok,fn)=>(async()=>{ while(!tok.dead) await fn(); })();
+
+const SCENES={
+  /* MAGNA TRACE: SQL query, evidence-driven chat with an incident timeline, test run */
+  p1:(a,b,c,tok)=>{
+    a.classList.add('db'); b.classList.add('ai'); c.classList.add('tst');
+    const sql=loop(tok,async()=>{
+      a.innerHTML='<pre></pre><div class="res"></div>'; const pre=a.firstChild, res=a.lastChild;
+      for(const [k,t] of [['kw','SELECT '],['','station, fail_code, MIN(ts)\n'],['kw','FROM '],['','sno_measurement_data\n'],
+                          ['kw','WHERE '],['','fail_code = 1001\n'],['kw','GROUP BY '],['','station '],['kw','ORDER BY '],['','3;\n'],['mute','-- synthetic demo data']]){
+        const s=el('span',k); pre.appendChild(s); await typeIn(s,t,tok,22); }
+      await wait(350,tok);
+      for(const [st,tm] of [['ST3003','10:55'],['ST2003','11:09'],['ST1004','11:28'],['ST1003','11:54'],['ST4004','14:10'],['ST4003','14:34']]){
+        res.appendChild(el('div','rw',`<span>${st}</span><span>1001</span><span>${tm}</span>`)); await wait(240,tok); }
+      await wait(6500,tok);
+    });
+    const chat=loop(tok,async()=>{
+      b.innerHTML='<div class="chat"></div><div class="tl"><div class="tl-axis"><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span></div></div><div class="brand">MAGNA TRACE · evidence-driven</div>';
+      const box=b.firstChild, tl=b.querySelector('.tl');
+      const q=el('div','xb me'); box.appendChild(q); await wait(500,tok);
+      await typeIn(q,'Station ST1003 shows errors. What happened?',tok,30);
+      const think=el('div','xb','<span class="dots"><i></i><i></i><i></i></span>'); box.appendChild(think); await wait(1300,tok);
+      const ans=el('div','xb'); think.replaceWith(ans);
+      for(const part of ['Weld Time ','<b>1286.156 ms</b>',' above 1050–1250 ','<span class="ev">EV‑214</span>',' The same error hit ',
+                         '<b>6 stations</b>',' on 4 lines in ','<b>two waves</b>','. Check one shared cause first.']){
+        if(part.startsWith('<')){ ans.insertAdjacentHTML('beforeend',part); await wait(260,tok); }
+        else for(const w of part.split(/(?<= )/)){ ans.insertAdjacentText('beforeend',w); await wait(55,tok); }
+      }
+      for(const [m,lab] of [[55,'wave 1'],[69],[88],[114],[250,'wave 2'],[274]]){
+        const d=el('i','tl-dot'); d.style.left=(m/300*100)+'%'; tl.appendChild(d);
+        if(lab){ const t=el('span','tl-lab',lab); t.style.left=(m/300*100)+'%'; tl.appendChild(t); }
+        await wait(330,tok);
+      }
+      await wait(5000,tok);
+    });
+    const tests=loop(tok,async()=>{
+      c.innerHTML='<div>$ pytest -q</div><pre class="out"></pre><div class="bar"><i></i></div><div class="sum"></div>';
+      const out=c.querySelector('.out'), bar=c.querySelector('.bar i'), sum=c.querySelector('.sum');
+      await wait(900,tok);
+      for(let i=1;i<=355;i+=5){ out.textContent+='.....'+(i%45===41?'\n':''); bar.style.width=(i/355*100)+'%'; await wait(35,tok); }
+      bar.style.width='100%'; sum.textContent='355 passed ✓'; await wait(7000,tok);
+    });
+    return Promise.all([sql,chat,tests]);
+  },
+  /* games: text adventure, a maze solved live, the menu */
+  p2:(a,b,c,tok)=>{
+    a.classList.add('term','adv'); b.classList.add('term'); c.classList.add('term');
+    const adv=loop(tok,async()=>{
+      a.innerHTML='';
+      for(const [cmd,ans] of [['rozhliadni sa','Si v dedine. Cesta vedie na sever.'],['sever','Si na ceste pri lese.'],
+                              ['vezmi kluc','Vzal si hrdzavý kľúč.'],['vychod','Si v jaskyni. Je tu truhlica.'],['pouzi kluc','Truhlica sa otvorila: kráľovský meč!']]){
+        const line=el('div','','&gt; <span class="cmd"></span>'); a.appendChild(line);
+        await typeIn(line.lastChild,cmd,tok,55); await wait(250,tok);
+        a.appendChild(el('div','',ans)); a.appendChild(el('div','','&nbsp;')); await wait(700,tok);
+      }
+      await wait(3500,tok);
+    });
+    const MAZE=['███████████████','█S    █       █','█ ███ █ █████ █','█   █   █   █ █','███ █████ █ █ █',
+                '█   █     █ █ █','█ ███ █████ █ █','█         █  E█','███████████████'];
+    const solve=g=>{ let s,e; g.forEach((row,y)=>[...row].forEach((ch,x)=>{ if(ch==='S') s=[x,y]; if(ch==='E') e=[x,y]; }));
+      const prev=new Map([[s+'',null]]), q=[s];
+      while(q.length){ const [x,y]=q.shift(); if(x===e[0]&&y===e[1]) break;
+        for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy, k=[nx,ny]+'';
+          if(g[ny][nx]!=='█'&&!prev.has(k)){ prev.set(k,[x,y]); q.push([nx,ny]); } } }
+      const path=[]; for(let p=e; p; p=prev.get(p+'')) path.unshift(p); return path; };
+    let level=1;
+    const maze=loop(tok,async()=>{
+      const g=level%2?MAZE:MAZE.map(r=>[...r].reverse().join('').replace('S','#').replace('E','S').replace('#','E'));
+      const path=solve(g), seen=new Set();
+      b.innerHTML='<div class="hud"></div><div class="mz"></div>'; const hud=b.firstChild, mz=b.lastChild;
+      for(let i=0;i<path.length;i++){
+        const [px,py]=path[i]; seen.add(path[i]+'');
+        mz.innerHTML=g.map((row,y)=>[...row].map((ch,x)=>x===px&&y===py?'<b>@</b>':ch==='E'?'<em>E</em>':seen.has([x,y]+'')?'<i>·</i>':ch==='S'?' ':ch).join('')).join('\n');
+        hud.innerHTML=`<span>LVL ${level}</span><span>STEPS ${i}</span><span>TIME 01:${String(59-Math.floor(i/2)).padStart(2,'0')}</span>`;
+        await wait(150,tok);
+      }
+      b.appendChild(el('div','win','YOU WIN<small>[ ENTER ] — next level</small>')); await wait(1900,tok);
+      level=level%3+1;
+    });
+    const menu=loop(tok,async()=>{
+      const title='LABYRINTH', cols=['#ff5d5d','#ff9f43','#ffd166','#5dd39e','#49c6e3','#6c8cff','#b07cff','#ff7ac6','#ff5d5d'];
+      const draw=(items,on,label)=>{ c.innerHTML=`<div class="rb">${[...title].map((ch,i)=>`<span style="--i:${i};color:${cols[i]}">${ch}</span>`).join('')}</div>
+        <div class="menu">${label?`<div class="ttl">${label}</div>`:''}${items.map((t,i)=>`<div class="${i===on?'on':''}">${i===on?'▸ ':'&nbsp; '}${t}</div>`).join('')}</div>`; };
+      for(const on of [0,1,0]){ draw(['Play Game','Exit'],on); await wait(800,tok); }
+      for(const on of [0,1,2,1,0,3]){ draw(['Easy','Hard','Ultra Hard','Back'],on,'SELECT LEVEL'); await wait(700,tok); }
+    });
+    return Promise.all([adv,maze,menu]);
+  },
+  /* Arduino: sensors with a sparkline, the LCD clock with alarm, RGB mode LED */
+  p3:(a,b,c,tok)=>{
+    a.classList.add('hw'); b.classList.add('hw'); c.classList.add('hw');
+    const shared={alarm:false};
+    a.innerHTML='<div class="hwlab">TEMPERATURE</div><div class="big2" id="tv"></div><svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#49e3c9" stroke-width="1.6"/></svg>'+
+                '<div class="hwlab">HUMIDITY</div><div class="big2" style="font-size:26px;color:#9fd8ff" id="hv"></div><div class="hwlab">DHT11 · every 2 s</div>';
+    const temps=Array.from({length:24},(_,i)=>22.2+Math.sin(i/3)*.3); let t=22.4, h=41;
+    const sens=loop(tok,async()=>{
+      t=Math.min(24,Math.max(21,t+(Math.random()-.5)*.4)); h=Math.min(48,Math.max(36,h+Math.round((Math.random()-.5)*2)));
+      temps.push(t); temps.shift();
+      a.querySelector('#tv').textContent=t.toFixed(1)+'°C'; a.querySelector('#hv').textContent=h+' %';
+      const lo=Math.min(...temps)-.2, hi=Math.max(...temps)+.2;
+      a.querySelector('polyline').setAttribute('points',temps.map((v,i)=>`${i/23*100},${40-(v-lo)/(hi-lo)*36-2}`).join(' '));
+      await wait(2000,tok);
+    });
+    b.innerHTML='<div class="hwlab" style="margin:0 0 10px">I2C LCD 16×2 · DS1302 RTC</div><div class="lcd"></div><div class="hwlab">⏰ ALARM 07:30 · saved in EEPROM</div>';
+    const lcd=b.querySelector('.lcd'); let tick=0;
+    const clock=loop(tok,async()=>{
+      const d=new Date(), p=n=>String(n).padStart(2,'0');
+      shared.alarm=tick%14>=10; lcd.classList.toggle('alarm',shared.alarm);
+      lcd.textContent=shared.alarm?(tick%2?'   ALARM!!!   \n PRESS BUTTON ':'              \n PRESS BUTTON ')
+        :` ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}  ⏰\n ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()}`;
+      tick++; await wait(shared.alarm?500:1000,tok);
+    });
+    const MODES=[['CLOCK','#49e3c9'],['SENSORS','#5dd39e'],['SET TIME','#ffd166'],['SET DATE','#ff9f43'],['SET ALARM','#b07cff'],['ALARMING','#ff5d5d']];
+    c.innerHTML='<div class="hwlab" style="margin:0 0 6px">RGB · STATUS LED</div><div class="led"></div><div class="modes"></div><div class="joy"><i></i></div>';
+    let m=0;
+    const modes=loop(tok,async()=>{
+      const cur=shared.alarm?5:m%5, [name,color]=MODES[cur];
+      c.querySelector('.led').style.setProperty('--lc',shared.alarm&&m%2?'#3a0b0b':color);
+      c.querySelector('.modes').innerHTML=MODES.map(([n],i)=>`<div class="${i===cur?'on':''}"><span>${i===cur?'▸ ':''}${n}</span><span>${i===cur?'●':''}</span></div>`).join('');
+      const dirs=[[0,-14],[14,0],[0,14],[-14,0],[0,0]], [jx,jy]=dirs[m%5];
+      c.querySelector('.joy i').style.transform=`translate(${jx}px,${jy}px)`;
+      m++; await wait(shared.alarm?300:1500,tok);
+    });
+    return Promise.all([sens,clock,modes]);
+  },
+  /* Electricity bot: today's schedule with a moving "now", the Telegram chat, the AI tool calls */
+  p4:(a,b,c,tok)=>{
+    a.classList.add('tg'); b.classList.add('tg'); c.classList.add('tg');
+    const OFF=[[6,8.5],[14,17],[21,23]];
+    a.innerHTML=`<div style="font-weight:700">Сьогодні · черга 3.2</div><div class="day"><div class="track">${OFF.map(([s,e])=>`<div class="off" style="left:${s/24*100}%;width:${(e-s)/24*100}%"></div>`).join('')}<div class="now"></div></div>
+      <div class="hrs"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div><div class="bulb"></div><div class="hwlab" style="color:#6c8299" id="nx"></div>`;
+    let hr=5;
+    const day=loop(tok,async()=>{
+      hr=(hr+.1)%24; const off=OFF.some(([s,e])=>hr>=s&&hr<e), nextCh=OFF.flat().find(x=>x>hr)??24;
+      a.querySelector('.now').style.left=(hr/24*100)+'%';
+      const bulb=a.querySelector('.bulb'); bulb.className='bulb '+(off?'dark':'on'); bulb.textContent=off?'🌑 світла немає':'💡 світло є';
+      const hh=Math.floor(nextCh), mm=Math.round((nextCh-hh)*60);
+      a.querySelector('#nx').textContent=`${off?'увімкнуть':'вимкнуть'} о ${String(hh%24).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+      await wait(90,tok);
+    });
+    const chat=loop(tok,async()=>{
+      b.innerHTML=''; await wait(500,tok);
+      const me=el('div','tgx me'); b.appendChild(me); await typeIn(me,'Мукачево',tok,80); await wait(400,tok);
+      const think=el('div','tgx','<span class="dots"><i></i><i></i><i></i></span>'); b.appendChild(think); await wait(1500,tok);
+      think.replaceWith(el('div','tgx','Закарпаттяобленерго. Оберіть вашу чергу:'));
+      const kb=el('div','kb',['1.1','1.2','2.1','2.2','3.1','3.2','4.1','4.2','5.1','5.2','6.1','6.2'].map(g=>`<span>${g}</span>`).join('')); b.appendChild(kb);
+      await wait(1300,tok); kb.children[5].classList.add('on'); await wait(700,tok);
+      b.appendChild(el('div','tgx','✅ Готово! Черга 3.2')); await wait(1100,tok);
+      b.appendChild(el('div','tgx warn','⚡ Через 30 хв вимкнуть світло<br><b>14:00 – 17:00</b> · 3 год')); await wait(6000,tok);
+    });
+    const ai=loop(tok,async()=>{
+      c.innerHTML='<div class="hwlab" style="margin:0 0 10px;color:#6c8299">AI ASSISTANT · TOOL CALLS</div><div class="log"></div><div class="brand" style="color:#6c8299">Groq · gpt-oss-120b · free tier</div>';
+      const log=c.querySelector('.log'); await wait(1500,tok);
+      for(const [cls,txt,ms] of [['u','user: Мукачево',900],['fn','→ region_operators("zakarpatska")',700],['ok','  ✓ Закарпаттяобленерго, 12 черг',900],
+                                 ['fn','→ propose_subscription(',300],['fn','    "zakarpattia-oe")',700],['ok','  ✓ кнопки черг показано',1200],
+                                 ['u','user: Львів, Шевченка 9',900],['fn','→ search_address(…) ×3',800],['fn','→ resolve_address(…)',700],['ok','  ✓ група 4.1',900]]){
+        log.appendChild(el('div',cls,txt)); await wait(ms,tok); }
+      await wait(5000,tok);
+    });
+    return Promise.all([day,chat,ai]);
+  }
+};
+
+/* ================= WebGL flower field ================= */
+const PALETTES={
+  dark: {bg:[.02,.024,.031], base:[.93,.94,.96], t1:[.72,.95,.92], t2:[.86,.8,1.0], t3:[.72,.84,1.0], core:[1,.95,.82], leaf:[.07,.2,.15], shade:[.62,.62,.62], star:[.54,.56,.6]},
+  light:{bg:[.957,.953,.937], base:[.80,.82,.87], t1:[.97,.64,.76], t2:[.72,.64,.96], t3:[.56,.73,.98], core:[1,.82,.35], leaf:[.5,.68,.55], shade:[.72,.72,.78], star:[.6,.6,.62]},
+  pink: {bg:[1.0,.863,.91], base:[1,1,1], t1:[.98,.46,.66], t2:[.88,.6,.96], t3:[1,.72,.82], core:[1,.9,.62], leaf:[.52,.74,.56], shade:[.96,.74,.84], star:[.85,.5,.65]}
+};
+const canvas=document.getElementById('field');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+const DPR=Math.min(devicePixelRatio,2);
+renderer.setPixelRatio(DPR);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(55,1,.1,200);
+
+const isMobile=innerWidth<700;
+const COUNT=isMobile?9000:22000;
+const pos=new Float32Array(COUNT*3), rnd=new Float32Array(COUNT*4);
+for(let i=0;i<COUNT;i++){
+  pos[i*3]=(Math.random()-.5)*130; pos[i*3+1]=0; pos[i*3+2]=-Math.pow(Math.random(),1.25)*85+12;
+  rnd[i*4]=Math.random(); rnd[i*4+1]=Math.random(); rnd[i*4+2]=Math.random(); rnd[i*4+3]=Math.random();
+}
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+geo.setAttribute('aRand',new THREE.BufferAttribute(rnd,4));
+
+const startTheme=document.documentElement.dataset.theme in PALETTES?document.documentElement.dataset.theme:'dark';
+const col={}; for(const k in PALETTES.dark) col[k]=new THREE.Vector3(...PALETTES[startTheme][k]);
+const target={}; for(const k in col) target[k]=col[k].clone();
+
+const uniforms={
+  uTime:{value:0}, uGrow:{value:0}, uMouse:{value:new THREE.Vector3(999,0,999)},
+  uPR:{value:DPR}, uLift:{value:0}, uSize:{value:isMobile?240:340},
+  uBg:{value:col.bg}, uBase:{value:col.base}, uT1:{value:col.t1}, uT2:{value:col.t2}, uT3:{value:col.t3},
+  uCore:{value:col.core}, uLeaf:{value:col.leaf}, uShade:{value:col.shade}
+};
+const mat=new THREE.ShaderMaterial({
+  uniforms, transparent:true, depthWrite:true,
+  vertexShader:`
+    attribute vec4 aRand;
+    uniform float uTime,uGrow,uPR,uLift,uSize; uniform vec3 uMouse;
+    varying float vRot,vFade,vType,vTint,vGlow;
+    float wave(vec2 p){ return sin(p.x*.11+uTime*.45)*1.0 + cos(p.y*.17+uTime*.35)*.7 + sin((p.x+p.y)*.05+uTime*.25)*1.6; }
+    void main(){
+      vec3 p=position; p.y=wave(p.xz);
+      vec2 d=p.xz-uMouse.xz; float dist=length(d); float f=smoothstep(6.0,0.0,dist);
+      p.y+=f*2.2; p.xz+=normalize(d+1e-4)*f*1.6; vGlow=f;
+      p.y+=uLift*(aRand.z*aRand.z)*22.0*(1.0+aRand.y);
+      p.x+=uLift*sin(aRand.y*30.0)*6.0;
+      float delay=aRand.y*.35+clamp(-position.z/85.0,0.,1.)*.55;
+      float g=clamp((uGrow-delay)/.35,0.,1.); g=g*g*(3.-2.*g);
+      p.y-=(1.-g)*1.5;
+      vec4 mv=modelViewMatrix*vec4(p,1.);
+      gl_Position=projectionMatrix*mv;
+      float sz=(aRand.x*.7+.45)*(1.0+f*.6);
+      gl_PointSize=min(sz*g*uSize*uPR/-mv.z, 46.0*uPR);
+      vRot=aRand.y*6.2831+uTime*(aRand.y-.5)*.5;
+      vFade=smoothstep(90.,12.,-mv.z);
+      vType=aRand.w; vTint=aRand.z;
+    }`,
+  fragmentShader:`
+    uniform vec3 uBg,uBase,uT1,uT2,uT3,uCore,uLeaf,uShade;
+    varying float vRot,vFade,vType,vTint,vGlow;
+    void main(){
+      vec2 uv=gl_PointCoord*2.-1.;
+      float c=cos(vRot),s=sin(vRot); uv=mat2(c,-s,s,c)*uv;
+      float r=length(uv), a=atan(uv.y,uv.x);
+      vec3 col; float shape;
+      if(vType>.9){
+        shape=1.-smoothstep(.85,.95,length(uv*vec2(1.,2.8)));
+        col=uLeaf*(1.2-r*.5);
+      }else{
+        float petal=.52+.48*pow(abs(cos(a*2.5)),.8);
+        shape=1.-smoothstep(petal-.06,petal,r);
+        col=uBase;
+        if(vTint>.86) col=uT1; else if(vTint>.76) col=uT2; else if(vTint>.70) col=uT3;
+        col*=mix(uShade,vec3(1.),smoothstep(1.,.15,r/petal));
+        col=mix(col,uCore,smoothstep(.22,.0,r)*.7);
+        col=mix(col,vec3(1.),vGlow*.2);
+      }
+      if(shape<.5) discard;
+      gl_FragColor=vec4(mix(uBg,col,vFade),1.);
+    }`
+});
+scene.add(new THREE.Points(geo,mat));
+
+const SC=900, sp=new Float32Array(SC*3);
+for(let i=0;i<SC;i++){sp[i*3]=(Math.random()-.5)*220;sp[i*3+1]=8+Math.random()*70;sp[i*3+2]=-60-Math.random()*60;}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const starMat=new THREE.PointsMaterial({size:.35,sizeAttenuation:true,transparent:true,opacity:.55});
+scene.add(new THREE.Points(sg,starMat));
+
+const clearCol=new THREE.Color();
+function setTheme(name){
+  if(!PALETTES[name]) name='dark';
+  document.documentElement.dataset.theme=name;
+  for(const k in target) target[k].set(...PALETTES[name][k]);
+  document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('on',b.dataset.themeBtn===name));
+  try{localStorage.setItem('theme',name);}catch(e){}
+}
+setTheme(startTheme);
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeBtn)));
+
+function resize(){ renderer.setSize(innerWidth,innerHeight,false); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), plane=new THREE.Plane(new THREE.Vector3(0,1,0),-.5), hit=new THREE.Vector3();
+const mouseTarget=new THREE.Vector3(999,0,999);
+let mx=0,my=0;
+addEventListener('pointermove',e=>{
+  mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5;
+  ndc.set(mx*2,-my*2); ray.setFromCamera(ndc,camera);
+  if(ray.ray.intersectPlane(plane,hit)) mouseTarget.copy(hit);
+});
+document.addEventListener('pointerleave',()=>mouseTarget.set(999,0,999));
+
+const curtain=document.getElementById('curtain');
+const t0=performance.now();
+requestAnimationFrame(()=>{
+  curtain.classList.add('off');
+  setTimeout(()=>document.querySelectorAll('.hero [data-split], .hero .reveal').forEach(el=>el.classList.add('in')),500);
+});
+
+const lookAt=new THREE.Vector3();
+let smoothP=0, camX=0, camY=0;
+const clock=new THREE.Clock();
+function frame(now){
+  lenis?.raf(now);
+  const dt=Math.min(clock.getDelta(),.05);
+  uniforms.uTime.value+=dt;
+  uniforms.uGrow.value=Math.min(1.4,(now-t0)/1000/3.2*1.4);
+
+  // smooth theme colour transition
+  const k=1-Math.pow(.02,dt);
+  for(const n in col) col[n].lerp(target[n],k);
+  clearCol.setRGB(col.bg.x,col.bg.y,col.bg.z,THREE.SRGBColorSpace); renderer.setClearColor(clearCol,1);
+  starMat.color.setRGB(col.star.x,col.star.y,col.star.z,THREE.SRGBColorSpace);
+
+  const sy=lenis?lenis.scroll:scrollY;
+  header.classList.toggle('scrolled',sy>40);
+  smoothP+=(sy/innerHeight-smoothP)*.08;
+  const p=Math.min(smoothP,1.6);
+  const dim=Math.min(Math.max((smoothP-.45)/.6,0),1);
+
+  camX+=(mx*3-camX)*.04; camY+=(-my*1.2-camY)*.04;
+  camera.position.set(camX, 6.2-p*2.2+camY, 16-p*4);
+  lookAt.set(camX*.3, -1+p*7, -12);
+  camera.lookAt(lookAt);
+  uniforms.uLift.value=Math.max(0,p-.15)*.9;
+  uniforms.uMouse.value.lerp(mouseTarget,.08);
+  canvas.style.opacity=String(1-dim*.78);
+
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
