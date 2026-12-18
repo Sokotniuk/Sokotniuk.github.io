@@ -79,6 +79,9 @@
   .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--btn);color:var(--btn-ink);white-space:nowrap;
     font-weight:600;font-size:13px;padding:11px 20px;transition:transform .35s var(--ease),background .3s,box-shadow .3s;will-change:transform}
   .btn:hover{background:var(--btn-h);box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+  .btn.ghost:hover{background:var(--btn);color:var(--btn-ink);box-shadow:inset 0 0 0 1px var(--btn)}
+  .btn svg{flex:none}
   @media (max-width:1100px){nav a.link{display:none}}
   @media (max-width:560px){.logo span{display:none}.ctrls{gap:6px}header .btn{display:none}}
 
@@ -116,6 +119,47 @@
   .scroll-btn svg{animation:bob 2s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(4px)}}
 
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+  .about-lead{font-size:clamp(20px,2vw,29px);line-height:1.38;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+  .about-lead .w{opacity:.16;transition:opacity .35s ease}
+  .about-lead .w.on{opacity:1}
+  .about-lead .w.hl{background:linear-gradient(180deg,var(--ink) 35%,var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .plan-link{margin-top:clamp(22px,3.5vh,34px);font-size:14px;color:var(--muted)}
+  .plan-link a{color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:border-color .3s}
+  .plan-link a:hover{border-color:var(--ink)}
+  .plan{display:block;margin-top:clamp(26px,4vh,40px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);transition:border-color .3s,transform .6s var(--ease)}
+  .plan img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
+  .plan:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+  .plan:hover img{transform:scale(1.03)}
+  .plan .cap{display:flex;flex-direction:column;gap:3px;padding:12px 16px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.45;position:relative;background:var(--card)}
+  .plan .cap b{color:var(--ink);font-size:13.5px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 17px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:border-color .3s,background .3s,transform .5s var(--ease)}
+  .fact:hover{border-color:var(--line-strong);background:var(--card-h);transform:translateY(-3px)}
+  .fact.wide{grid-column:1/-1}
+  .fact .k{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .fact .v{font-weight:700;font-size:15px;line-height:1.3}
+  .fact .s{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:3px}
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd27a;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(47,210,122,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,210,122,0)}100%{box-shadow:0 0 0 0 rgba(47,210,122,0)}}
+  .langs{display:grid;gap:10px}
+  .lg{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px;font-weight:600}
+  .lg i{font-style:normal;color:var(--muted);font-size:11.5px;font-weight:700}
+  .lg .bar{grid-column:1/-1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+  .lg .bar s{display:block;height:100%;width:0;background:var(--ink);border-radius:3px;transition:width 1.4s var(--ease);transition-delay:var(--d,0s)}
+  .facts.in .lg .bar s{width:var(--w)}
+  .traits{display:flex;flex-wrap:wrap;gap:6px}
+  .about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--line)}
+  .about-stats div{padding:22px 14px 0 0}
+  .about-stats b{display:block;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,50px);letter-spacing:-.04em;line-height:1}
+  .about-stats span{display:block;margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.45;max-width:220px}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr}.about-stats{grid-template-columns:1fr 1fr;row-gap:10px}}
+  @media (max-width:420px){.facts{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.about-lead .w{opacity:1}.live-dot{animation:none}}
+
   /* ---------- sections ---------- */
   section.block{padding:clamp(80px,12vh,150px) clamp(18px,5vw,80px);max-width:1280px;margin:0 auto}
   .h2{font-size:clamp(42px,7vw,104px);text-align:center;margin-bottom:clamp(40px,6vh,70px)}
@@ -125,6 +169,11 @@
 
   /* ---------- project cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;column-gap:34px;align-content:center}
+  .card.wide .fan{grid-row:1/5;margin-bottom:0;height:250px}
+  .card.wide .meta{align-self:end;margin-top:10px}
+  .card.wide p{max-width:100%;padding-bottom:40px}
+  @media (max-width:900px){.card.wide{display:block}.card.wide .fan{height:230px;margin-bottom:22px}.card.wide p{padding-bottom:0}}
   @media (max-width:900px){.cards{grid-template-columns:1fr}}
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 22px;
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .4s,background .4s,transform .5s var(--ease);
@@ -162,6 +211,25 @@
   .scr.tst{background:#07110b;color:#7ee2a0}
   .scr.c{background:#0b0b0b;color:#e6e6e6}
   .scr.hw{background:linear-gradient(160deg,#0b1b1d,#060c0e);display:grid;place-items:center}
+  .scr.nb{background:linear-gradient(160deg,#1c0d14,#0d0709);color:#f1d6de}
+  .scr.ex{background:linear-gradient(160deg,#0b1d16,#07100c);color:#d6f5e6;font-family:Manrope,sans-serif}
+  .exin{background:rgba(255,255,255,.08);border-radius:6px;padding:5px 7px;font-size:7.5px}
+  .exrow{display:flex;justify-content:space-between;margin:7px 2px 0;font-size:7.5px;color:#9cc9b4}
+  .excat{display:inline-block;margin-top:7px;background:rgba(61,220,151,.2);color:#3ddc97;border-radius:20px;padding:2px 8px;font-size:7.5px;font-weight:700}
+  .exh{font-size:7px;color:#9cc9b4}
+  .exdonut{width:46%;display:block;margin:4px auto 0;transform:rotate(-90deg)}
+  .exleg{font-size:6.3px;color:#9cc9b4;text-align:center;margin-top:3px}.exleg i{display:inline-block;width:5px;height:5px;border-radius:50%;margin:0 2px 0 5px}
+  .exbars{position:absolute;left:12px;right:12px;bottom:12px;top:26px;display:flex;align-items:flex-end;gap:6px}
+  .exbars i{flex:1;background:linear-gradient(#3ddc97,#1f8f60);border-radius:3px 3px 0 0}
+  .nbp{color:#ff6b8a}.nbo{color:#9aa0ad;margin:0 0 2px 14px}
+  .roc svg{position:absolute;left:12%;right:8%;top:22%;bottom:14%;width:80%;height:64%;overflow:visible}
+  .roc .diag{stroke:rgba(255,255,255,.18);stroke-dasharray:3 3;fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+  .roc .curve{stroke:#ff6b8a;fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+  .rocl{font-size:7px;color:#c9a5b1}.auc{position:absolute;right:10px;bottom:9px;font-family:Unbounded,sans-serif;font-weight:700;font-size:9px;color:#ff6b8a}
+  .cmt{font-size:7px;color:#c9a5b1}
+  .cm{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:5px}
+  .cm span{background:rgba(255,255,255,.07);border-radius:4px;text-align:center;padding:7px 0;font-family:Unbounded,sans-serif;font-weight:700;font-size:10px}
+  .cm .ok{background:rgba(255,107,138,.28);color:#fff}.cm .bad{color:#9aa0ad}
   .bubble{background:rgba(255,255,255,.08);border-radius:6px;padding:4px 6px;margin-bottom:4px;font-family:Manrope,sans-serif;font-size:7px}
   .bubble.me{background:#2c5ea8;color:#fff;margin-left:20%}
   .tag{display:inline-block;background:rgba(159,196,255,.18);color:#9fc4ff;padding:0 4px;border-radius:3px}
@@ -255,6 +323,40 @@
   .sx.term{background:#0b0b0b;color:#e6e6e6}
   .sx.hw{background:linear-gradient(160deg,#0b1b1d,#060c0e)}
   .sx.tg{background:linear-gradient(170deg,#17212b,#0e1621);font-family:Manrope,sans-serif}
+  .sx.nb{background:linear-gradient(160deg,#1c0d14,#0d0709);color:#f1d6de}
+  .sx.ex{background:linear-gradient(160deg,#0b1d16,#07100c);color:#d6f5e6;font-family:Manrope,sans-serif}
+  .exi{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:14px;min-height:2.6em}
+  .exf{margin-top:12px;display:grid;gap:7px}
+  .exl{display:flex;align-items:center;gap:10px;font-size:13px;animation:exin .4s ease}
+  .exl span{color:#9cc9b4;width:70px}.exl b{font-weight:700}
+  .exl.ml b{background:rgba(61,220,151,.2);color:#3ddc97;border-radius:20px;padding:2px 10px}
+  .exl em{font-style:normal;font-size:10px;color:#9cc9b4;border:1px solid rgba(156,201,180,.3);border-radius:20px;padding:1px 7px}
+  @keyframes exin{from{opacity:0;transform:translateY(6px)}}
+  .exd{width:42%;display:block;margin:10px auto 0;transform:rotate(-90deg)}
+  .exlg{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin-top:10px;font-size:11.5px}
+  .exlg div{display:flex;align-items:center;gap:6px}.exlg i{width:8px;height:8px;border-radius:50%}.exlg b{margin-left:auto;color:#9cc9b4;font-weight:600}
+  .exb{position:absolute;left:18px;right:18px;top:48px;bottom:16px;display:flex;align-items:flex-end;gap:12px}
+  .exb div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+  .exb i{width:100%;height:0;background:linear-gradient(#3ddc97,#1f8f60);border-radius:6px 6px 0 0;transition:height 1.2s var(--ease)}
+  .exb b{font-size:11px;font-weight:700}.exb span{font-size:11px;color:#9cc9b4}
+  .nbc{margin-bottom:7px}.nbc .in{color:#f1d6de}.nbc .in b{color:#ff6b8a;font-weight:400}.nbc .out{color:#9aa0ad;padding-left:22px;min-height:1em}
+  .rocw{position:absolute;left:12%;right:10%;top:24%;bottom:30%}
+  .rocw svg{width:100%;height:100%;overflow:visible}
+  .rocw .ax{stroke:rgba(255,255,255,.25);fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+  .rocw .dg{stroke:rgba(255,255,255,.2);stroke-dasharray:4 4;fill:none;vector-effect:non-scaling-stroke}
+  .rocw .cv{stroke:#ff6b8a;fill:none;stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease)}
+  .rocw .cv.on{stroke-dashoffset:0}
+  .rocw .pt{fill:#fff;transition:cx 1.6s var(--ease),cy 1.6s var(--ease)}
+  .roct{display:flex;justify-content:space-between;font-size:12px;color:#c9a5b1}
+  .rocauc{position:absolute;right:18px;top:38px;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(13px,1.4vw,20px);color:#ff6b8a}
+  .thr{position:absolute;left:18px;right:18px;bottom:16px;font-size:12px;color:#c9a5b1}
+  .thr .bar{height:4px;background:rgba(255,255,255,.12);border-radius:4px;margin-top:6px;position:relative}
+  .thr .bar i{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#ff6b8a;transform:translateX(-50%);transition:left 1.6s var(--ease)}
+  .cmx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;margin-top:8px;font-size:11px;color:#c9a5b1}
+  .cmx b{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(16px,2vw,28px);text-align:center;padding:12px 0;border-radius:10px;background:rgba(255,255,255,.06);color:#f1d6de;transition:background .5s,color .5s,transform .5s var(--ease)}
+  .cmx b.ok{background:rgba(255,107,138,.3);color:#fff}
+  .cmx b.hot{background:#ff6b8a;color:#1c0d14;transform:scale(1.08)}
+  .cmn{margin-top:10px;font-size:12px;color:#c9a5b1;min-height:1.5em}
   .sx pre{font:inherit;white-space:pre-wrap;margin:0}
   .sx .kw{color:#f0a35b}
   .sx .mute{color:#6b6f78}
@@ -356,6 +458,7 @@
 <header id="top">
   <a href="#hero" class="logo" data-scroll>nikita sokotniuk <span>/ ai engineer</span></a>
   <nav>
+    <a href="#about" class="link" data-scroll data-i18n="nav.about">About</a>
     <a href="#projects" class="link" data-scroll data-i18n="nav.projects">Projects</a>
     <a href="#stack" class="link" data-scroll data-i18n="nav.stack">Skills</a>
     <a href="#open" class="link" data-scroll data-i18n="nav.open">Open to work</a>
@@ -369,6 +472,7 @@
         <button data-theme-btn="pink" aria-label="Pink"><i style="background:#ff9ec0"></i></button>
       </div>
     </div>
+    <a href="cv/Nikita_Sokotniuk_CV_EN.pdf" class="btn ghost magnetic cv-link" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span>CV</span></a>
     <a href="#contact" class="btn magnetic" data-scroll data-i18n="nav.contact">Contact</a>
   </nav>
 </header>
@@ -384,16 +488,66 @@
       <span class="chip">MAGNA Hackathon Košice 2026</span>
       <span class="chip live" data-i18n="chip.open">open to freelance &amp; internships</span>
     </div>
-    <a href="#projects" class="scroll-btn reveal magnetic" style="--d:1.25s" data-scroll aria-label="Scroll down">
+    <a href="#about" class="scroll-btn reveal magnetic" style="--d:1.25s" data-scroll aria-label="Scroll down">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block" id="about">
+    <div class="sec-head">
+      <h2 class="h2 left chrome split" data-split data-i18n="about.title">about me</h2>
+      <p class="reveal" data-i18n="about.side">A short version of who I am, before the projects.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-lead" id="aboutLead"></p>
+        <p class="plan-link reveal"><span data-i18n="about.plan.t">I plan every AI project in Figma first.</span> <a href="assets/figma-board.jpg" target="_blank" rel="noopener" data-i18n="about.plan.s">See an example board ↗</a></p>
+      </div>
+      <div class="facts reveal" id="facts">
+        <div class="fact wide">
+          <div class="k" data-i18n="about.k.status">Status</div>
+          <div class="v"><span class="live-dot"></span><span data-i18n="about.avail">Available now · part-time</span></div>
+          <div class="s" data-i18n="about.hours">Up to 4 h on study days, full 8-hour days at weekends.</div>
+        </div>
+        <div class="fact">
+          <div class="k" data-i18n="about.k.study">Studying</div>
+          <div class="v">TUKE · INTS</div>
+          <div class="s" data-i18n="about.study">Intelligent Systems, 2nd year, since 2025</div>
+        </div>
+        <div class="fact">
+          <div class="k" data-i18n="about.k.based">Based in</div>
+          <div class="v" data-i18n="about.city">Košice, Slovakia</div>
+          <div class="s" data-i18n="about.where">remote or on site</div>
+        </div>
+        <div class="fact wide">
+          <div class="k" data-i18n="about.k.lang">Languages</div>
+          <div class="langs">
+            <div class="lg"><span data-i18n="l.uk">Ukrainian</span><i data-i18n="l.native">native</i><div class="bar"><s style="--w:100%"></s></div></div>
+            <div class="lg"><span data-i18n="l.ru">Russian</span><i data-i18n="l.native">native</i><div class="bar"><s style="--w:100%;--d:.1s"></s></div></div>
+            <div class="lg"><span data-i18n="l.sk">Slovak</span><i>B2</i><div class="bar"><s style="--w:72%;--d:.2s"></s></div></div>
+            <div class="lg"><span data-i18n="l.en">English</span><i>A2</i><div class="bar"><s style="--w:35%;--d:.3s"></s></div></div>
+          </div>
+        </div>
+        <div class="fact wide">
+          <div class="k" data-i18n="about.k.me">What I'm like</div>
+          <div class="traits"><span class="chip" data-i18n="t.punct">punctual</span><span class="chip" data-i18n="t.goal">goal-driven</span><span class="chip" data-i18n="t.hard">hard-working</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats reveal" id="aboutStats">
+      <div><b data-to="24" data-suf=" h">0</b><span data-i18n="as.1">hackathon: AI agent, integration and frontend</span></div>
+      <div><b data-to="0.969" data-dec="3">0</b><span data-i18n="as.2">recall of my heart-disease ML model on unseen patients</span></div>
+      <div><b data-to="20" data-suf="+">0</b><span data-i18n="as.3">power operators my Telegram bot works with</span></div>
+      <div><b data-to="100" data-suf="/100">0</b><span data-i18n="as.4">score for my Arduino coursework</span></div>
+    </div>
   </section>
 
   <!-- PROJECTS -->
   <section class="block" id="projects">
     <h2 class="h2 chrome split" data-split data-i18n="projects.title">my projects</h2>
     <div class="cards">
-      <article class="card reveal" data-proj="p1" tabindex="0">
+      <article class="card reveal" data-proj="p1" tabindex="0" style="--d:0s">
         <div class="fan">
           <div class="shot"><div class="scr db">
             <div style="color:#f0a35b">SELECT</div> station, err_code,<br>&nbsp;count(*) AS n<br><div style="color:#f0a35b">FROM</div> trace.measurements<br><div style="color:#f0a35b">WHERE</div> station='ST1003'<br><span style="color:#777">-- synthetic demo data</span>
@@ -417,8 +571,84 @@
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
-
-      <article class="card reveal" data-proj="p2" tabindex="0" style="--d:.12s">
+      <article class="card reveal" data-proj="p4" tabindex="0" style="--d:.12s">
+        <div class="fan">
+          <div class="shot"><div class="scr tg">
+            <div class="tgm">Яка у вас черга?</div>
+            <div class="tgk"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <div class="tgm" style="margin-top:5px">Дякую! Ви обрали 3 чергу</div>
+          </div></div>
+          <div class="shot"><div class="scr tg">
+            <div class="tgm warn">⚡ В 3 черзі незабаром вимкнуть світло<br><b>14:00 – 18:00</b></div>
+            <div class="tgm">Графік на сьогодні:<br>08:00 - 10:00 = 2год<br>14:00 - 18:00 = 4год</div>
+            <div style="position:absolute;bottom:7px;left:9px;font-size:6.5px;color:#6c8299">Electricity Bot · Telegram</div>
+          </div></div>
+          <div class="shot"><div class="scr tg">
+            <div class="tgm">Графік на завтра:<br>06:00 - 09:00 = 3год<br>12:00 - 15:00 = 3год<br>21:00 - 23:00 = 2год</div>
+          </div></div>
+        </div>
+        <div class="meta" data-i18n="p4.meta">1 repository · Python · Telegram</div>
+        <h3 data-i18n="p4.title">Electricity bot</h3>
+        <p data-i18n="p4.text">A Telegram bot for power outage schedules: pick your queue, get today's and tomorrow's schedule and a warning before the lights go out.</p>
+        <div class="repos">
+          <a href="https://github.com/Sokotniuk/Electricity_bot" target="_blank" rel="noopener">Electricity_bot ↗</a>
+        </div>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="card reveal" data-proj="p5" tabindex="0">
+        <div class="fan">
+          <div class="shot"><div class="scr nb">
+            <div><span class="nbp">[1]</span> df = pd.read_csv('heart.csv')</div>
+            <div><span class="nbp">[2]</span> df.shape</div><div class="nbo">(918, 12)</div>
+            <div><span class="nbp">[3]</span> (df.Cholesterol == 0).sum()</div><div class="nbo">172</div>
+            <div><span class="nbp">[4]</span> GridSearchCV(forest, cv=5)</div>
+          </div></div>
+          <div class="shot"><div class="scr nb roc">
+            <div class="rocl">ROC · random forest</div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L100 0" class="diag"/><path d="M0 100 C 4 40, 18 12, 100 0" class="curve"/></svg>
+            <div class="auc">AUC 0.923</div>
+          </div></div>
+          <div class="shot"><div class="scr nb">
+            <div class="cmt">confusion matrix · test</div>
+            <div class="cm"><span>67</span><span class="bad">36</span><span class="bad">4</span><span class="ok">123</span></div>
+            <div class="cmt" style="margin-top:6px">recall <b style="color:#ff6b8a">0.969</b></div>
+          </div></div>
+        </div>
+        <div class="meta" data-i18n="p5.meta">Coursework · Artificial Intelligence · maximum score</div>
+        <h3 data-i18n="p5.title">Heart disease ML</h3>
+        <p data-i18n="p5.text">A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.</p>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="card reveal" data-proj="p6" tabindex="0" style="--d:.12s">
+        <div class="fan">
+          <div class="shot"><div class="scr ex">
+            <div class="exin">minul som 15€ na taxi včera</div>
+            <div class="exrow"><span>15.00 EUR</span><span>včera</span></div>
+            <div class="excat">Doprava · ML</div>
+          </div></div>
+          <div class="shot"><div class="scr ex">
+            <div class="exh">December · by category</div>
+            <svg class="exdonut" viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+              <circle r="15.9" cx="21" cy="21" fill="none" stroke="#3ddc97" stroke-width="6" stroke-dasharray="38 62" stroke-dashoffset="25"/>
+              <circle r="15.9" cx="21" cy="21" fill="none" stroke="#5b8cff" stroke-width="6" stroke-dasharray="24 76" stroke-dashoffset="-13"/>
+              <circle r="15.9" cx="21" cy="21" fill="none" stroke="#ffb020" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-37"/>
+              <circle r="15.9" cx="21" cy="21" fill="none" stroke="#ff6b8a" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="-55"/></svg>
+            <div class="exleg"><i style="background:#3ddc97"></i>Potraviny <i style="background:#5b8cff"></i>Doprava <i style="background:#ffb020"></i>Benzín</div>
+          </div></div>
+          <div class="shot"><div class="scr ex">
+            <div class="exh">by week</div>
+            <div class="exbars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:88%"></i><i style="height:60%"></i></div>
+          </div></div>
+        </div>
+        <div class="meta" data-i18n="p6.meta">My first ML model · Python · React Native</div>
+        <h3 data-i18n="p6.title">Expense Analyzer</h3>
+        <p data-i18n="p6.text">An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.</p>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="card reveal" data-proj="p2" tabindex="0" style="--d:0s">
         <div class="fan">
           <div class="shot"><div class="scr c">
             &gt; look<br>A dark corridor. A <b style="color:#ffd166">key</b> lies on the floor.<br>&gt; take key<br>Taken.<br>&gt; go north<br><span style="color:#ff6b6b">A monster blocks the way…</span>
@@ -447,8 +677,7 @@
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
-
-      <article class="card reveal" data-proj="p3" tabindex="0" style="--d:.24s">
+      <article class="card reveal" data-proj="p3" tabindex="0" style="--d:.12s">
         <div class="fan">
           <div class="shot"><div class="scr hw"><div style="text-align:center"><div class="big" style="font-size:12px;color:#7ee2d0">22.4°C</div><div style="color:#6a9a94">humidity 41%</div></div></div></div>
           <div class="shot"><div class="scr hw"><div style="text-align:center"><div class="big" style="font-size:24px;color:#e8fffb;text-shadow:0 0 12px #49e3c9">07:30</div><div style="color:#6a9a94;margin-top:2px">ALARM · RTC</div></div></div></div>
@@ -459,31 +688,6 @@
         <p data-i18n="p3.text">Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.</p>
         <div class="repos">
           <a href="https://github.com/Sokotniuk/arduino-alarm-clock-uno" target="_blank" rel="noopener">arduino-alarm-clock-uno ↗</a>
-        </div>
-        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-      </article>
-      <article class="card reveal" data-proj="p4" tabindex="0" style="--d:.36s">
-        <div class="fan">
-          <div class="shot"><div class="scr tg">
-            <div class="tgm">Яка у вас черга?</div>
-            <div class="tgk"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-            <div class="tgm" style="margin-top:5px">Дякую! Ви обрали 3 чергу</div>
-          </div></div>
-          <div class="shot"><div class="scr tg">
-            <div class="tgm warn">⚡ В 3 черзі незабаром вимкнуть світло<br><b>14:00 – 18:00</b></div>
-            <div class="tgm">Графік на сьогодні:<br>08:00 - 10:00 = 2год<br>14:00 - 18:00 = 4год</div>
-            <div style="position:absolute;bottom:7px;left:9px;font-size:6.5px;color:#6c8299">Electricity Bot · Telegram</div>
-          </div></div>
-          <div class="shot"><div class="scr tg">
-            <div class="tgm">Графік на завтра:<br>06:00 - 09:00 = 3год<br>12:00 - 15:00 = 3год<br>21:00 - 23:00 = 2год</div>
-          </div></div>
-        </div>
-        <div class="meta" data-i18n="p4.meta">1 repository · Python · Telegram</div>
-        <h3 data-i18n="p4.title">Electricity bot</h3>
-        <p data-i18n="p4.text">A Telegram bot for power outage schedules: pick your queue, get today's and tomorrow's schedule and a warning before the lights go out.</p>
-        <div class="repos">
-          <a href="https://github.com/Sokotniuk/Electricity_bot" target="_blank" rel="noopener">Electricity_bot ↗</a>
         </div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
@@ -533,6 +737,7 @@
     <a class="btn magnetic" href="mailto:pavlushenko8585@gmail.com" id="mail" data-i18n="c.mail">Send an email</a>
     <a class="btn magnetic" href="https://t.me/neki905" target="_blank" rel="noopener">Telegram ↗</a>
     <a class="btn magnetic" href="https://github.com/Sokotniuk" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn ghost magnetic cv-link" href="cv/Nikita_Sokotniuk_CV_EN.pdf" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span data-i18n="c.cv">Download CV</span></a>
   </div>
 </section>
 <footer>© 2026 Nikita Sokotniuk</footer>
@@ -563,7 +768,17 @@ import * as THREE from 'three';
 /* ================= translations ================= */
 const I18N={
   en:{
-    'nav.projects':'Projects','nav.stack':'Skills','nav.open':'Open to work','nav.contact':'Contact',
+    'nav.about':'About',
+    'about.title':'about me','about.side':'A short version of who I am, before the projects.',
+    'about.lead':'I’m Nikita, a second-year Intelligent Systems student at TUKE who wants to work as an *AI engineer.* I started with Python, pandas and NumPy, then trained my first ML model: one that sorts spending into categories. Now I love *building AI agents, training models and making beautiful interfaces.* My proudest moment so far is the *MAGNA hackathon, where we built a whole project in 24 hours.* Before any AI project I first map it out in Figma: the pipeline, the services and the team’s plan. I’m *punctual, goal-driven and hard-working,* and ready for any work with *Python, ML or LLMs.* Away from code I do sport and travel. I’m from Kryvyi Rih, Ukraine, and I built my power-outage Telegram bot for my parents.',
+    'about.plan.t':'I plan every AI project in Figma first.','about.plan.s':'See an example board ↗',
+    'about.k.status':'Status','about.avail':'Available now · part-time','about.hours':'Up to 4 h on study days, full 8-hour days at weekends.',
+    'about.k.study':'Studying','about.study':'Intelligent Systems, 2nd year, since 2025',
+    'about.k.based':'Based in','about.city':'Košice, Slovakia','about.where':'remote or on site',
+    'about.k.lang':'Languages','l.uk':'Ukrainian','l.ru':'Russian','l.sk':'Slovak','l.en':'English','l.native':'native',
+    'about.k.me':'What I’m like','t.punct':'punctual','t.goal':'goal-driven','t.hard':'hard-working',
+    'as.1':'hackathon: AI agent, integration and frontend','as.2':'recall of my heart-disease ML model on unseen patients','as.3':'power operators my Telegram bot works with','as.4':'score for my Arduino coursework',
+    'nav.projects':'Projects','nav.stack':'Skills','nav.open':'Open to work','nav.contact':'Contact','c.cv':'Download CV',
     'hero.edu':'2nd-year student at TUKE · Intelligent Systems (INTS)',
     'chip.open':'open to freelance &amp; internships',
     'projects.title':'my projects',
@@ -573,6 +788,8 @@ const I18N={
     'p2.text':'A maze with menus, level select, HUD and timer, plus a text adventure with game logic and state management.',
     'p3.meta':'1 repository · coursework 100/100','p3.title':'Hardware',
     'p3.text':'Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.',
+    'p6.meta':'My first ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.',
+    'p5.meta':'Coursework · Artificial Intelligence · maximum score','p5.title':'Heart disease ML','p5.text':'A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.',
     'p4.meta':'1 repository · Python · Telegram','p4.title':'Electricity bot',
     'p4.text':'A Telegram bot for power outage schedules: pick your queue, get today\'s and tomorrow\'s schedule and a warning before the lights go out.',
     'stack.title':'what i can do',
@@ -594,7 +811,17 @@ const I18N={
     'c.label':'Contact','c.mail':'Send an email','toast':'Email copied','open.hint':'open project'
   },
   sk:{
-    'nav.projects':'Projekty','nav.stack':'Zručnosti','nav.open':'Spolupráca','nav.contact':'Kontakt',
+    'nav.about':'O mne',
+    'about.title':'o mne','about.side':'Krátko o tom, kto som, ešte pred projektmi.',
+    'about.lead':'Som Nikita, študent 2. ročníka odboru Inteligentné systémy na TUKE a chcem pracovať ako *AI inžinier.* Začal som s Pythonom, pandas a NumPy, potom som natrénoval svoj prvý ML model, ktorý triedi výdavky do kategórií. Najradšej *staviam AI agentov, trénujem modely a robím pekné rozhrania.* Najviac som hrdý na *hackathon MAGNA, kde sme celý projekt postavili za 24 hodín.* Každý AI projekt si najprv rozkreslím vo Figme: pipeline, služby aj plán tímu. Som *dochvíľny, cieľavedomý a pracovitý* a pripravený na akúkoľvek prácu s *Pythonom, ML alebo LLM.* Mimo kódu športujem a cestujem. Pochádzam z Kryvého Rihu na Ukrajine a svoj Telegram bot na odstávky elektriny som vytvoril pre rodičov.',
+    'about.plan.t':'Každý AI projekt si najprv naplánujem vo Figme.','about.plan.s':'Pozri ukážku tabule ↗',
+    'about.k.status':'Stav','about.avail':'K dispozícii ihneď · čiastočný úväzok','about.hours':'Do 4 h v dňoch s výučbou, celé 8-hodinové dni cez víkend.',
+    'about.k.study':'Štúdium','about.study':'Inteligentné systémy, 2. ročník, od 2025',
+    'about.k.based':'Lokalita','about.city':'Košice, Slovensko','about.where':'na diaľku alebo na mieste',
+    'about.k.lang':'Jazyky','l.uk':'ukrajinčina','l.ru':'ruština','l.sk':'slovenčina','l.en':'angličtina','l.native':'materinský',
+    'about.k.me':'Aký som','t.punct':'dochvíľny','t.goal':'cieľavedomý','t.hard':'pracovitý',
+    'as.1':'hackathon: AI agent, integrácia a frontend','as.2':'recall môjho ML modelu srdcových chorôb na nových pacientoch','as.3':'distribútorov, s ktorými pracuje môj Telegram bot','as.4':'hodnotenie mojej práce na Arduine',
+    'nav.projects':'Projekty','nav.stack':'Zručnosti','nav.open':'Spolupráca','nav.contact':'Kontakt','c.cv':'Stiahnuť životopis',
     'hero.edu':'Študent 2. ročníka TUKE · odbor Inteligentné systémy (INTS)',
     'chip.open':'otvorený freelancu a stážam',
     'projects.title':'moje projekty',
@@ -604,6 +831,8 @@ const I18N={
     'p2.text':'Bludisko s menu, výberom úrovne, HUD a časovačom a textová adventúra s hernou logikou a stavmi.',
     'p3.meta':'1 repozitár · semestrálna práca 100/100','p3.title':'Hardvér',
     'p3.text':'Budík na Arduino Uno: hodiny reálneho času, displej, joystick, farebné režimy, teplota a vlhkosť.',
+    'p6.meta':'Môj prvý ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'Aplikácia na výdavky s mojím vlastným ML modelom, ktorý ich triedi do 24 kategórií. Napíš výdavok bežnými slovami a uvidíš, kam idú peniaze podľa kategórií aj týždňov.',
+    'p5.meta':'Zadanie · Umelá inteligencia · maximálne hodnotenie','p5.title':'ML srdcových chorôb','p5.text':'Model strojového učenia, ktorý predpovedá srdcové ochorenie u 918 pacientov a prehliadne len 4 zo 127 chorých. Maximálne hodnotenie za projekt aj za jeho písomnú obhajobu.',
     'p4.meta':'1 repozitár · Python · Telegram','p4.title':'Electricity bot',
     'p4.text':'Telegram bot s rozpisom odstávok elektriny: vyberieš si skupinu, dostaneš rozpis na dnes a zajtra a upozornenie pred vypnutím prúdu.',
     'stack.title':'čo viem',
@@ -651,6 +880,7 @@ function setLang(lang,animate){
       } else el.innerHTML=v;
     });
     document.documentElement.lang=lang;
+    document.querySelectorAll('.cv-link').forEach(a=>a.href='cv/Nikita_Sokotniuk_CV_'+lang.toUpperCase()+'.pdf');
     document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
     try{localStorage.setItem('lang',lang);}catch(e){}
     document.dispatchEvent(new CustomEvent('langchange',{detail:lang}));
@@ -672,6 +902,52 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 /* ================= reveal on scroll ================= */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
 document.querySelectorAll('.reveal,[data-split]').forEach(el=>{ if(!el.closest('.hero')) io.observe(el); });
+
+/* ---------- about: words light up while scrolling, counters ---------- */
+(function(){
+  const lead=document.getElementById('aboutLead'); if(!lead) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let words=[];
+  function render(lang){
+    const txt=(I18N[lang]||I18N.en)['about.lead']; let hl=false; lead.innerHTML='';
+    txt.split(/(\*)/).forEach(part=>{
+      if(part==='*'){hl=!hl;return;}
+      part.split(/(\s+)/).forEach(w=>{
+        if(!w) return;
+        if(/^\s+$/.test(w)){lead.appendChild(document.createTextNode(' '));return;}
+        const sp=document.createElement('span'); sp.className='w'+(hl?' hl':''); sp.textContent=w; lead.appendChild(sp);
+      });
+    });
+    words=[...lead.querySelectorAll('.w')]; update();
+  }
+  function update(){
+    if(reduce){words.forEach(w=>w.classList.add('on'));return;}
+    const r=lead.getBoundingClientRect(), vh=innerHeight;
+    const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
+    const n=Math.round(p*words.length*1.15);
+    words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update);
+  document.addEventListener('langchange',e=>render(e.detail));
+  render(document.documentElement.lang||'en');
+
+  const facts=document.getElementById('facts');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){facts.classList.add('in');o.disconnect();}}),{threshold:.3}).observe(facts);
+
+  const stats=document.getElementById('aboutStats');
+  const fmt=(v,d)=>{const s=v.toFixed(d);return document.documentElement.lang==='sk'?s.replace('.',','):s;};
+  function show(b,v){b.textContent=fmt(v,+(b.dataset.dec||0))+(b.dataset.suf||'');}
+  function run(){
+    stats.querySelectorAll('b').forEach((b,i)=>{
+      const to=+b.dataset.to; if(reduce){show(b,to);return;}
+      const t0=performance.now()+i*120, dur=1600;
+      const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)); show(b,to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick);};
+      requestAnimationFrame(tick);
+    });
+  }
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){run();o.disconnect();}}),{threshold:.4}).observe(stats);
+  document.addEventListener('langchange',()=>stats.querySelectorAll('b').forEach(b=>{ if(b.textContent!=='0') show(b,+b.dataset.to); }));
+})();
 
 /* ================= smooth scroll ================= */
 let lenis=null;
@@ -713,12 +989,59 @@ document.getElementById('mail').addEventListener('click',()=>{
 
 /* ================= project details ================= */
 const PROJ={
+  p6:{acc:'#3ddc97',repos:[],
+    stack:['Python','scikit-learn','Flask','pandas','React Native · Expo','JavaScript','pytest'],
+    en:{meta:'Personal project · my first ML model · Python · React Native',title:'Expense Analyzer',
+      lead:'My first machine-learning project: an app that logs expenses and sorts them into 24 categories with my own model, Skynet. Write “spent 20 euros on coffee” in Russian, Slovak or English, and the app pulls out the amount, date and category, then shows where the money goes by category and by week.',
+      stats:[[24,'','categories'],[1084,'','labelled examples'],[312,'','merchant aliases'],[12,'','model setups compared']],
+      features:['Own text classifier Skynet: character n-gram TF-IDF with a linear SVM or logistic regression and calibrated probabilities',
+        'Honest evaluation: grouped train, validation and test splits, so one shop never appears on both sides; macro-F1 and a bootstrap confidence interval',
+        'Knows when it is unsure: a confidence threshold chosen on validation data sends doubtful cases to “not sure” instead of guessing',
+        'Free-text entry in Russian, Slovak or English: rules pull out the amount, currency and date, the model picks the category',
+        'Users’ corrections come back through the API and are merged into the training data',
+        'Expo app for Android and the web: pie chart by category, weekly bar chart, history; works offline on the device'],
+      how:'The mobile and web apps keep expenses on the device and categorise them offline. An optional Flask API runs Skynet and can analyse a bank statement, parse a free-text expense and take feedback. The trainer compares 12 model setups on grouped validation folds, keeps the best by macro-F1, chooses the “not sure” threshold, and only then evaluates once on the held-out test set.'},
+    sk:{meta:'Vlastný projekt · môj prvý ML model · Python · React Native',title:'Expense Analyzer',
+      lead:'Môj prvý projekt strojového učenia: aplikácia, ktorá zapisuje výdavky a triedi ich do 24 kategórií mojím vlastným modelom Skynet. Napíšeš „minul som 20 eur na kávu“ po rusky, slovensky alebo anglicky a aplikácia vytiahne sumu, dátum aj kategóriu a ukáže, kam idú peniaze podľa kategórií a týždňov.',
+      stats:[[24,'','kategórií'],[1084,'','označených príkladov'],[312,'','aliasov obchodníkov'],[12,'','porovnaných nastavení modelu']],
+      features:['Vlastný textový klasifikátor Skynet: TF-IDF zo znakových n-gramov s lineárnym SVM alebo logistickou regresiou a kalibrovanými pravdepodobnosťami',
+        'Poctivé vyhodnotenie: skupinové delenie na trénovaciu, validačnú a testovaciu časť, aby jeden obchod nebol na oboch stranách; macro-F1 a bootstrap interval spoľahlivosti',
+        'Vie, kedy si nie je istý: prah istoty zvolený na validačných dátach pošle sporné prípady do „nie som si istý“ namiesto hádania',
+        'Zadávanie bežným textom po rusky, slovensky alebo anglicky: pravidlá vytiahnu sumu, menu a dátum, model vyberie kategóriu',
+        'Opravy od používateľov sa vracajú cez API a pridávajú sa do trénovacích dát',
+        'Aplikácia v Expo pre Android aj web: koláčový graf podľa kategórií, týždenný stĺpcový graf, história; funguje offline v zariadení'],
+      how:'Mobilná aj webová aplikácia drží výdavky v zariadení a kategorizuje ich offline. Voliteľné Flask API spúšťa Skynet a vie analyzovať bankový výpis, rozobrať výdavok zadaný textom a prijať spätnú väzbu. Tréner porovná 12 nastavení modelu na skupinových validačných častiach, ponechá najlepšie podľa macro-F1, zvolí prah „nie som si istý“ a až potom model raz vyhodnotí na odloženej testovacej časti.'},
+  },
+  p5:{acc:'#ff6b8a',repos:[],
+    stack:['Python','pandas','NumPy','scikit-learn','matplotlib','seaborn','Jupyter'],
+    en:{meta:'Coursework · Artificial Intelligence, TUKE · maximum score',title:'Heart disease ML',
+      lead:'A complete machine-learning project from my Artificial Intelligence course: from raw data on 918 patients to a model that misses as few sick patients as possible. It got the maximum score, and so did my written defence of it.',
+      stats:[[918,'','patients'],[0.969,'','recall on unseen patients',3],[0.923,'','ROC AUC',3],[4,'','sick patients missed out of 127']],
+      features:['Found hidden missing values: cholesterol = 0 in 172 patients and blood pressure = 0 in one, impossible for a living person',
+        'Explored the data on the training set only; the test set stayed untouched until the final evaluation',
+        'scikit-learn Pipeline: median imputation with a missing-value flag, one-hot encoding, scaling for k-NN',
+        'Compared k-NN, a decision tree and a random forest with stratified 5-fold cross-validation and grid search',
+        'Chose the decision threshold by the cost of errors: a missed sick patient costs as much as 5 false alarms, so the threshold dropped to 0.25',
+        'Unsupervised part: k-means and Ward clustering of all patients with silhouette analysis'],
+      how:'All preprocessing lives in one Pipeline, so cross-validation never leaks information from the validation folds. Every model was tuned by ROC AUC and the random forest won (CV AUC 0.933). Its threshold was picked from out-of-fold predictions on the training set, and only then was the model evaluated once on 230 unseen patients: recall 0.969, precision 0.774, ROC AUC 0.923. The project and its written defence both got the maximum score.'},
+    sk:{meta:'Zadanie · Umelá inteligencia, TUKE · maximálne hodnotenie',title:'ML srdcových chorôb',
+      lead:'Celý projekt strojového učenia z predmetu Umelá inteligencia: od surových dát o 918 pacientoch po model, ktorý prehliadne čo najmenej chorých. Dostal maximálne hodnotenie a rovnako aj moja písomná obhajoba.',
+      stats:[[918,'','pacientov'],[0.969,'','recall na nových pacientoch',3],[0.923,'','ROC AUC',3],[4,'','prehliadnutí chorí zo 127']],
+      features:['Odhalil som skryté chýbajúce hodnoty: cholesterol = 0 u 172 pacientov a tlak = 0 u jedného, čo je u živého človeka nemožné',
+        'Dáta som skúmal len na trénovacej množine; testovacia zostala nedotknutá až do záverečného vyhodnotenia',
+        'scikit-learn Pipeline: dopĺňanie mediánom s indikátorom chýbania, one-hot kódovanie, štandardizácia pre k-NN',
+        'Porovnal som k-NN, rozhodovací strom a náhodný les so stratifikovanou 5-násobnou krížovou validáciou a grid search',
+        'Prah som zvolil podľa nákladov chýb: prehliadnutý chorý stojí toľko ako 5 falošných poplachov, preto prah klesol na 0,25',
+        'Učenie bez učiteľa: zhlukovanie všetkých pacientov metódami k-means a Ward s analýzou siluety'],
+      how:'Celé predspracovanie je v jednej Pipeline, takže krížová validácia nikdy nepustí informácie z validačných častí. Každý model som ladil podľa ROC AUC a vyhral náhodný les (CV AUC 0,933). Jeho prah som zvolil z predikcií mimo trénovacích častí a až potom som model raz vyhodnotil na 230 nových pacientoch: recall 0,969, precision 0,774, ROC AUC 0,923. Projekt aj jeho písomná obhajoba dostali maximálne hodnotenie.'},
+  },
   p1:{acc:'#5b8cff',repos:['magna-trace','trace-demo-db'],
     stack:['Python 3.12','FastAPI','React + TypeScript','Oracle','LLM tool-calling','Docker','pytest'],
     en:{meta:'MAGNA Hackathon Košice 2026 · built in 24 hours · team Codex’sFanClub',title:'MAGNA TRACE',
       lead:'An evidence-driven diagnostic assistant for production test and maintenance technicians. A technician asks in plain words, and gets facts straight from Oracle, where every number carries an evidence ID.',
       stats:[[24,'h','to build it'],[355,'','tests passing'],[6,'','stations, one incident'],[1524,'','rows of demo data']],
-      features:['Facts straight from Oracle: value, limits and deviation, computed with exact Decimal arithmetic and shown unchanged',
+      features:['<b>My part in the team of 4:</b> the LLM agent with tool calling and the MCP server, integrating everyone’s code into one app, and the React frontend. After the event I built the demo database at home',
+        'Facts straight from Oracle: value, limits and deviation, computed with exact Decimal arithmetic and shown unchanged',
         'An evidence ID for every number: click it to see the source row and the calculation rule',
         'Cross-station analysis: finds the same error on several stations, detects waves and points to a shared cause',
         'One clarifying question at a time; the technician’s answer is stored as separate evidence',
@@ -727,7 +1050,8 @@ const PROJ={
     sk:{meta:'MAGNA Hackathon Košice 2026 · za 24 hodín · tím Codex’sFanClub',title:'MAGNA TRACE',
       lead:'Diagnostický asistent pre technikov testovania a údržby vo výrobe. Technik sa pýta bežnými slovami a dostane fakty priamo z Oracle, pričom každé číslo má ID dôkazu.',
       stats:[[24,'h','na vývoj'],[355,'','úspešných testov'],[6,'','staníc, jeden incident'],[1524,'','riadkov demo dát']],
-      features:['Fakty priamo z Oracle: hodnota, limity a odchýlka, vypočítané presnou aritmetikou Decimal a zobrazené bez zmeny',
+      features:['<b>Moja časť v tíme 4 ľudí:</b> LLM agent s tool callingom a MCP server, spojenie kódu všetkých do jednej aplikácie a frontend v Reacte. Po podujatí som doma vytvoril demo databázu',
+        'Fakty priamo z Oracle: hodnota, limity a odchýlka, vypočítané presnou aritmetikou Decimal a zobrazené bez zmeny',
         'ID dôkazu pri každom čísle: po kliknutí uvidíš zdrojový riadok a pravidlo výpočtu',
         'Analýza naprieč stanicami: nájde rovnakú chybu na viacerých staniciach, odhalí vlny a ukáže spoločnú príčinu',
         'Vždy len jedna doplňujúca otázka; odpoveď technika sa uloží ako samostatný dôkaz',
@@ -801,7 +1125,7 @@ const PROJ={
       how:'Úloha na pozadí sa pýta každého používaného distribútora v jeho povolenom intervale, ukladá rozpisy do SQLite a každú minútu kontroluje upozornenia, pričom žiadne nepošle dvakrát. Asistent beží na bezplatnom API kompatibilnom s OpenAI s limitom na používateľa.'}}
 };
 const UI={en:{f:'What it does',h:'How it works',s:'Stack',c:'Code'},sk:{f:'Čo robí',h:'Ako to funguje',s:'Technológie',c:'Kód'}};
-const ORDER=Object.keys(PROJ);
+const ORDER=[...document.querySelectorAll('.card[data-proj]')].map(c=>c.dataset.proj);
 const pm=document.getElementById('pm'), panel=pm.querySelector('.pm-panel'), stage=document.getElementById('pmStage'),
       pmBody=document.getElementById('pmBody'), pmScroll=pm.querySelector('.pm-scroll'), pmCount=document.getElementById('pmCount');
 const curLang=()=>document.documentElement.lang==='sk'?'sk':'en';
@@ -813,20 +1137,21 @@ function renderBody(id){
     <div class="pm-meta">${t.meta}</div>
     <h2 class="pm-title chrome" id="pmTitle">${t.title}</h2>
     <p class="pm-lead">${t.lead}</p>
-    <div class="pm-stats">${t.stats.map(([n,suf,l])=>`<div class="st"><b data-to="${n}">0</b><i>${suf}</i><span>${l}</span></div>`).join('')}</div>
+    <div class="pm-stats">${t.stats.map(([n,suf,l,dec])=>`<div class="st"><b data-to="${n}" data-dec="${dec||0}">0</b><i>${suf}</i><span>${l}</span></div>`).join('')}</div>
     <div class="pm-cols">
       <div><h4>${u.f}</h4><ul class="pm-list">${t.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
       <div><h4>${u.h}</h4><p class="pm-how">${t.how}</p>
         <h4>${u.s}</h4><div class="pm-tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
-        <h4>${u.c}</h4><div class="pm-links">${p.repos.map(r=>`<a class="btn" href="https://github.com/Sokotniuk/${r}" target="_blank" rel="noopener">${r} ↗</a>`).join('')}</div></div>
+        ${p.repos.length?`<h4>${u.c}</h4><div class="pm-links">${p.repos.map(r=>`<a class="btn" href="https://github.com/Sokotniuk/${r}" target="_blank" rel="noopener">${r} ↗</a>`).join('')}</div>`:''}</div>
     </div>`;
   pmCount.textContent=`0${ORDER.indexOf(id)+1} / 0${ORDER.length}`;
   panel.style.setProperty('--acc',p.acc);
 }
 function countUp(){
   pmBody.querySelectorAll('[data-to]').forEach(b=>{
-    const to=+b.dataset.to, t0=performance.now(), d=1400;
-    const step=now=>{const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); b.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(step);};
+    const to=+b.dataset.to, dec=+(b.dataset.dec||0), t0=performance.now(), d=1400;
+    const fmt=v=>{const x=v.toFixed(dec); return curLang()==='sk'?x.replace('.',','):x;};
+    const step=now=>{const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); b.textContent=fmt(to*e); if(k<1) requestAnimationFrame(step);};
     requestAnimationFrame(step);
   });
 }
@@ -1010,6 +1335,78 @@ const SCENES={
       m++; await wait(shared.alarm?300:1500,tok);
     });
     return Promise.all([sens,clock,modes]);
+  },
+  /* Expense Analyzer: free-text entry parsed by rules + the Skynet model, a donut by category, weekly bars */
+  p6:(a,b,c,tok)=>{
+    a.classList.add('ex'); b.classList.add('ex'); c.classList.add('ex');
+    const entry=loop(tok,async()=>{
+      for(const [txt,amt,day,cat] of [['minul som 15€ na taxi včera','15.00 EUR','včera','Doprava'],['spent 42 eur at Lidl today','42.00 EUR','today','Potraviny'],['заправка Shell 60 евро','60.00 EUR','сегодня','Benzin']]){
+        a.innerHTML='<div class="hwlab" style="margin:0 0 10px;color:#9cc9b4">NEW EXPENSE · FREE TEXT</div><div class="exi"></div><div class="exf"></div>';
+        const inp=a.querySelector('.exi'), out=a.querySelector('.exf');
+        await typeIn(inp,txt,tok,45); await wait(500,tok);
+        for(const [k,v,ml] of [['amount',amt],['date',day],['category',cat,1]]){
+          out.appendChild(el('div','exl'+(ml?' ml':''),`<span>${k}</span><b>${v}</b>${ml?'<em>Skynet ML</em>':''}`)); await wait(450,tok); }
+        await wait(2200,tok);
+      }
+    });
+    const CATS=[['Potraviny',38,'#3ddc97'],['Doprava',24,'#5b8cff'],['Benzin',18,'#ffb020'],['Reštaurácie',12,'#ff6b8a'],['Iné',8,'#9aa0ad']];
+    const donut=loop(tok,async()=>{
+      b.innerHTML=`<div class="hwlab" style="margin:0;color:#9cc9b4">THIS MONTH · BY CATEGORY</div><svg class="exd" viewBox="0 0 42 42"><circle r="15.9" cx="21" cy="21" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/></svg><div class="exlg"></div>`;
+      const svg=b.querySelector('svg'), lg=b.querySelector('.exlg'); let off=25;
+      for(const [n,p,col] of CATS){
+        const ci=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        Object.entries({r:15.9,cx:21,cy:21,fill:'none',stroke:col,'stroke-width':5,'stroke-dasharray':`0 100`,'stroke-dashoffset':off}).forEach(([k,v])=>ci.setAttribute(k,v));
+        svg.appendChild(ci); await wait(30,tok); ci.style.transition='stroke-dasharray .8s ease'; ci.setAttribute('stroke-dasharray',`${p} ${100-p}`); off-=p;
+        lg.appendChild(el('div','',`<i style="background:${col}"></i>${n}<b>${p} %</b>`)); await wait(500,tok);
+      }
+      await wait(6000,tok);
+    });
+    const bars=loop(tok,async()=>{
+      c.innerHTML='<div class="hwlab" style="margin:0;color:#9cc9b4">SPENDING BY WEEK · EUR</div><div class="exb"></div>';
+      const box=c.querySelector('.exb');
+      const W=[['W1',96],['W2',148],['W3',71],['W4',182],['W5',123]];
+      W.forEach(([w,v])=>box.appendChild(el('div','',`<b>0</b><i></i><span>${w}</span>`)));
+      await wait(300,tok);
+      [...box.children].forEach((d,i)=>{ d.querySelector('i').style.height=(W[i][1]/182*100)+'%'; d.querySelector('b').textContent=W[i][1]; });
+      await wait(8000,tok);
+    });
+    return Promise.all([entry,donut,bars]);
+  },
+  /* Heart disease ML: a notebook run, the ROC curve with the cost-based threshold, the confusion matrix on the test set */
+  p5:(a,b,c,tok)=>{
+    a.classList.add('nb'); b.classList.add('nb'); c.classList.add('nb');
+    const nb=loop(tok,async()=>{
+      a.innerHTML='<div class="hwlab" style="margin:0 0 10px;color:#c9a5b1">JUPYTER · heart.csv</div>';
+      for(const [n,code,out] of [[1,"df = pd.read_csv('heart.csv')",''],[2,'df.shape','(918, 12)'],[3,'(df.Cholesterol == 0).sum()','172  ← hidden missing values'],
+          [4,'pipe = Pipeline([impute, onehot, forest])',''],[5,'GridSearchCV(pipe, cv=StratifiedKFold(5))','best CV ROC AUC 0.933'],[6,'threshold = 0.25  # FN costs 5 × FP','']]){
+        const cell=el('div','nbc',`<div class="in"><b>[${n}]</b> <span></span></div><div class="out"></div>`); a.appendChild(cell);
+        await typeIn(cell.querySelector('span'),code,tok,22); await wait(250,tok);
+        if(out){ cell.querySelector('.out').textContent=out; await wait(500,tok); }
+      }
+      await wait(5000,tok);
+    });
+    const roc=loop(tok,async()=>{
+      b.innerHTML=`<div class="roct"><span>ROC · random forest · test</span></div><div class="rocauc">AUC 0.923</div>
+        <div class="rocw"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ax" d="M0 0 L0 100 L100 100"/><path class="dg" d="M0 100 L100 0"/>
+        <path class="cv" pathLength="1" d="M0 100 C 3 45, 16 12, 40 5 S 85 1, 100 0"/><circle class="pt" r="2.4" cx="16" cy="12"/></svg></div>
+        <div class="thr"><span id="thl">threshold 0.50</span><div class="bar"><i style="left:50%"></i></div></div>`;
+      await wait(300,tok); b.querySelector('.cv').classList.add('on'); await wait(2600,tok);
+      const pt=b.querySelector('.pt'), knob=b.querySelector('.thr i'), lab=b.querySelector('#thl');
+      pt.setAttribute('cx','35'); pt.setAttribute('cy','3'); knob.style.left='25%';
+      lab.textContent='threshold 0.25 · missed patient = 5 × false alarm'; await wait(6000,tok);
+    });
+    const cm=loop(tok,async()=>{
+      c.innerHTML=`<div class="hwlab" style="margin:0;color:#c9a5b1">CONFUSION MATRIX · 230 UNSEEN PATIENTS</div>
+        <div class="cmx"><span></span><span style="text-align:center">pred. healthy</span><span style="text-align:center">pred. sick</span>
+        <span>healthy</span><b data-v="67">0</b><b data-v="36">0</b><span>sick</span><b data-v="4">0</b><b data-v="123" class="ok">0</b></div><div class="cmn"></div>`;
+      await wait(600,tok);
+      const cells=[...c.querySelectorAll('.cmx b')];
+      for(let k=1;k<=24;k++){ cells.forEach(x=>x.textContent=Math.round(+x.dataset.v*k/24)); await wait(45,tok); }
+      await wait(800,tok); cells[2].classList.add('hot');
+      c.querySelector('.cmn').innerHTML='only <b style="color:#ff6b8a">4 of 127</b> sick patients missed · recall 0.969';
+      await wait(6000,tok);
+    });
+    return Promise.all([nb,roc,cm]);
   },
   /* Electricity bot: today's schedule with a moving "now", the Telegram chat, the AI tool calls */
   p4:(a,b,c,tok)=>{
