@@ -722,9 +722,9 @@
           <div class="shot"><div class="scr kv" style="background:url(krakow/fig/rynek-vecer.jpg) center 30%/cover"></div></div>
           <div class="shot"><div class="scr kv" style="background:url(krakow/fig/marianska-hmla.jpg) center/cover"></div></div>
         </div>
-        <div class="meta" data-i18n="p7.meta">AWT course · 40/40 · JavaScript SPA</div>
+        <div class="meta" data-i18n="p7.meta">My first website · AWT course · 40/40</div>
         <h3 data-i18n="p7.title">Kraków vlog</h3>
-        <p data-i18n="p7.text">A single-page blog in plain JavaScript: my own router, articles and comments over a REST API, roles, SK/EN and themes. Now a vlog of our birthday trip to Kraków.</p>
+        <p data-i18n="p7.text">My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is a vlog of our birthday trip to Kraków.</p>
         <div class="repos"><a href="krakow/" target="_blank" rel="noopener" data-i18n="p7.live">Open live demo ↗</a></div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
@@ -893,7 +893,7 @@ const I18N={
     'p2.text':'A maze with menus, level select, HUD and timer, plus a text adventure with game logic and state management.',
     'p3.meta':'1 repository · coursework 100/100','p3.title':'Hardware',
     'p3.text':'Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.',
-    'p7.meta':'AWT course · 40/40 · JavaScript SPA','p7.title':'Kraków vlog','p7.text':'A single-page blog in plain JavaScript: my own router, articles and comments over a REST API, roles, SK/EN and themes. Now a vlog of our birthday trip to Kraków.','p7.live':'Open live demo ↗',
+    'p7.meta':'My first website · AWT course · 40/40','p7.title':'Kraków vlog','p7.text':'My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is a vlog of our birthday trip to Kraków.','p7.live':'Open live demo ↗',
     'p6.meta':'My first ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.',
     'p5.meta':'Coursework · Artificial Intelligence · maximum score','p5.title':'Heart disease ML','p5.text':'A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.',
     'p4.meta':'1 repository · Python · Telegram','p4.title':'Electricity bot',
@@ -938,7 +938,7 @@ const I18N={
     'p2.text':'Bludisko s menu, výberom úrovne, HUD a časovačom a textová adventúra s hernou logikou a stavmi.',
     'p3.meta':'1 repozitár · semestrálna práca 100/100','p3.title':'Hardvér',
     'p3.text':'Budík na Arduino Uno: hodiny reálneho času, displej, joystick, farebné režimy, teplota a vlhkosť.',
-    'p7.meta':'Predmet AWT · 40/40 · JavaScript SPA','p7.title':'Vlog z Krakova','p7.text':'Jednostránkový blog v čistom JavaScripte: vlastný router, články a komentáre cez REST API, roly, SK/EN a témy. Teraz vlog z našej narodeninovej cesty do Krakova.','p7.live':'Otvoriť živé demo ↗',
+    'p7.meta':'Moja prvá webstránka · predmet AWT · 40/40','p7.title':'Vlog z Krakova','p7.text':'Moja prvá webstránka, vytvorená na predmet AWT a hodnotená 40/40: jednostránkový blog v čistom JavaScripte s vlastným routerom, článkami a komentármi cez REST API. Práve z nej vznikol nápad na toto portfólio. Teraz je to vlog z našej narodeninovej cesty do Krakova.','p7.live':'Otvoriť živé demo ↗',
     'p6.meta':'Môj prvý ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'Aplikácia na výdavky s mojím vlastným ML modelom, ktorý ich triedi do 24 kategórií. Napíš výdavok bežnými slovami a uvidíš, kam idú peniaze podľa kategórií aj týždňov.',
     'p5.meta':'Zadanie · Umelá inteligencia · maximálne hodnotenie','p5.title':'ML srdcových chorôb','p5.text':'Model strojového učenia, ktorý predpovedá srdcové ochorenie u 918 pacientov a prehliadne len 4 zo 127 chorých. Maximálne hodnotenie za projekt aj za jeho písomnú obhajobu.',
     'p4.meta':'1 repozitár · Python · Telegram','p4.title':'Electricity bot',
@@ -1099,8 +1099,8 @@ document.getElementById('mail').addEventListener('click',()=>{
 const PROJ={
   p7:{acc:'#a593d4',repos:[],live:'krakow/',
     stack:['JavaScript (ES modules)','XMLHttpRequest','REST API','Mustache','localStorage','HTML / CSS'],
-    en:{meta:'University course AWT · TUKE · 40/40 points',title:'Kraków vlog',
-      lead:'A single-page web app in plain JavaScript, without a framework, that I built for the AWT course and got the full 40/40 points for. Now it is a vlog of the trip to Kraków where my friends and I celebrated our birthdays.',
+    en:{meta:'My first website · AWT course · TUKE · 40/40 points',title:'Kraków vlog',
+      lead:'My very first website. I built it for the AWT course as a single-page app in plain JavaScript, without a framework, and got the full 40/40 points. This project is where the idea for this portfolio site was born. Now it is a vlog of the trip to Kraków where my friends and I celebrated our birthdays.',
       stats:[[40,'/40','points for the assignment'],[8,'','routes in my own hash router'],[8,'','REST API calls: CRUD, comments, upload'],[2,'','languages: Slovak and English']],
       features:['My own hash router with parameters, like #article/7/0/8, and templates rendered with Mustache',
         'Articles with pagination: list, detail, add, edit and delete through a REST API with XMLHttpRequest, plus image upload',
@@ -1109,8 +1109,8 @@ const PROJ={
         'Roles guest, user and admin; the original used Google Sign-In and recognised the admin by a SHA-256 hash of the e-mail',
         'Slovak and English, dark theme, parallax background, print stylesheet; article HTML is cleaned against XSS'],
       how:'The original talked to the faculty REST API, which works only inside the TUKE network. For this public demo I wrote a small fake server in the browser: it replaces XMLHttpRequest, answers the same endpoints and keeps the data in localStorage, so the original router, forms and comments run unchanged. Google sign-in is replaced by demo buttons.'},
-    sk:{meta:'Predmet AWT · TUKE · 40/40 bodov',title:'Vlog z Krakova',
-      lead:'Jednostránková webová aplikácia v čistom JavaScripte bez frameworku, ktorú som vytvoril na predmet AWT a dostal za ňu plných 40/40 bodov. Teraz je z nej vlog z výletu do Krakova, kde sme s kamarátmi oslávili narodeniny.',
+    sk:{meta:'Moja prvá webstránka · predmet AWT · TUKE · 40/40 bodov',title:'Vlog z Krakova',
+      lead:'Moja úplne prvá webstránka. Vytvoril som ju na predmet AWT ako jednostránkovú aplikáciu v čistom JavaScripte bez frameworku a dostal som za ňu plných 40/40 bodov. Práve z tohto projektu sa zrodil nápad na toto portfólio. Teraz je z nej vlog z výletu do Krakova, kde sme s kamarátmi oslávili narodeniny.',
       stats:[[40,'/40','bodov za zadanie'],[8,'','ciest vo vlastnom hash routeri'],[8,'','volaní REST API: CRUD, komentáre, upload'],[2,'','jazyky: slovenčina a angličtina']],
       features:['Vlastný hash router s parametrami, napríklad #article/7/0/8, a šablóny cez Mustache',
         'Články so stránkovaním: zoznam, detail, pridanie, úprava a mazanie cez REST API s XMLHttpRequest, aj nahrávanie obrázkov',
