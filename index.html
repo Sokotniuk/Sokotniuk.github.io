@@ -1687,9 +1687,9 @@ requestAnimationFrame(frame);
   const API='https://ask-nikita.pavlushenko8585.workers.dev/chat';
   const T={
     en:{ph:'Ask anything about Nikita…',sugs:['What has Nikita built?','What did he do at the MAGNA hackathon?','How many hours a week can he work?','Which languages does he speak?'],
-        err:'Something went wrong. Please try again in a moment.',limit:'Too many questions at once. Please wait a minute.'},
+        err:'Something went wrong. Please try again in a moment.',limit:'Too many questions at once. Please wait a minute.',busy:'The AI has answered a lot of questions today and is resting. Please try later or email Nikita: pavlushenko8585@gmail.com'},
     sk:{ph:'Opýtaj sa čokoľvek o Nikitovi…',sugs:['Čo Nikita vytvoril?','Čo robil na hackatóne MAGNA?','Koľko hodín týždenne môže pracovať?','Akými jazykmi hovorí?'],
-        err:'Niečo sa pokazilo. Skús to o chvíľu znova.',limit:'Priveľa otázok naraz. Počkaj minútu.'}
+        err:'Niečo sa pokazilo. Skús to o chvíľu znova.',limit:'Priveľa otázok naraz. Počkaj minútu.',busy:'AI dnes odpovedala na veľa otázok a oddychuje. Skús to neskôr alebo napíš Nikitovi: pavlushenko8585@gmail.com'}
   };
   const ai=document.getElementById('ai'), log=document.getElementById('aiLog'), col=document.getElementById('aiCol'),
         hello=document.getElementById('aiHello'), sugs=document.getElementById('aiSugs'), form=document.getElementById('aiForm'),
@@ -1735,7 +1735,7 @@ requestAnimationFrame(frame);
       const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-10)})});
       const data=await r.json().catch(()=>({}));
       dots.remove();
-      if(!r.ok||!data.answer){ history.pop(); bubble('a err', r.status===429?L().limit:L().err); }
+      if(!r.ok||!data.answer){ history.pop(); bubble('a err', r.status===429?L().limit:r.status===503?L().busy:L().err); }
       else { history.push({role:'assistant',content:data.answer}); reveal(data.answer); }
     }catch(e){ dots.remove(); history.pop(); bubble('a err',L().err); }
     busy=false; send.disabled=false; ai.classList.remove('busy'); input.focus();
