@@ -1,0 +1,40 @@
+/* печать: белый фон, чёрный текст */
+body {
+    background: none;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+}
+
+/* при печати скрываем меню и картинки */
+nav, svg {
+    display: none !important;
+}
+
+/* убираем тени и фон */
+article, section, table, ul, ol {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: #000000;
+    text-decoration: none;
+}
+
+/* таблица с рамками */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #000000;
+    padding: 4pt;
+}

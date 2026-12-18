@@ -324,6 +324,18 @@
   .sx.hw{background:linear-gradient(160deg,#0b1b1d,#060c0e)}
   .sx.tg{background:linear-gradient(170deg,#17212b,#0e1621);font-family:Manrope,sans-serif}
   .sx.nb{background:linear-gradient(160deg,#1c0d14,#0d0709);color:#f1d6de}
+  .scr.kv{border:0}
+  .sx.kv{background:linear-gradient(160deg,#1a1630,#0c0a16);color:#e6e0ff;font-family:Manrope,sans-serif}
+  .kvbar{display:flex;gap:2px;align-items:center;background:rgba(255,255,255,.08);border-radius:20px;padding:8px 14px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .kvbar span{color:#8f86b5}.kvbar b{font-weight:600;color:#fff}
+  .kvpage{margin-top:16px;font-size:clamp(15px,1.6vw,22px);font-weight:700}
+  .kvpage.kvin{animation:exin .45s ease}
+  .kvph{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 2.6s ease}
+  .kvph.on{opacity:1;transform:none}
+  .kvlog{display:grid;gap:6px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px}
+  .kvl{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;animation:exin .35s ease}
+  .kvl i{font-style:normal;font-weight:700;color:#7ee2d0}.kvl .m-POST{color:#ffd166}.kvl .m-PUT{color:#8fb3ff}.kvl .m-DELETE{color:#ff6b8a}
+  .kvl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cfc8ee}.kvl b{color:#3ddc97}
   .sx.ex{background:linear-gradient(160deg,#0b1d16,#07100c);color:#d6f5e6;font-family:Manrope,sans-serif}
   .exi{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:14px;min-height:2.6em}
   .exf{margin-top:12px;display:grid;gap:7px}
@@ -704,6 +716,19 @@
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
+      <article class="card wide reveal" data-proj="p7" tabindex="0">
+        <div class="fan">
+          <div class="shot"><div class="scr kv" style="background:url(krakow/fig/sukiennice.jpg) center/cover"></div></div>
+          <div class="shot"><div class="scr kv" style="background:url(krakow/fig/rynek-vecer.jpg) center 30%/cover"></div></div>
+          <div class="shot"><div class="scr kv" style="background:url(krakow/fig/marianska-hmla.jpg) center/cover"></div></div>
+        </div>
+        <div class="meta" data-i18n="p7.meta">AWT course · 40/40 · JavaScript SPA</div>
+        <h3 data-i18n="p7.title">Kraków vlog</h3>
+        <p data-i18n="p7.text">A single-page blog in plain JavaScript: my own router, articles and comments over a REST API, roles, SK/EN and themes. Now a vlog of our birthday trip to Kraków.</p>
+        <div class="repos"><a href="krakow/" target="_blank" rel="noopener" data-i18n="p7.live">Open live demo ↗</a></div>
+        <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
       <article class="card reveal" data-proj="p2" tabindex="0" style="--d:0s">
         <div class="fan">
           <div class="shot"><div class="scr c">
@@ -868,6 +893,7 @@ const I18N={
     'p2.text':'A maze with menus, level select, HUD and timer, plus a text adventure with game logic and state management.',
     'p3.meta':'1 repository · coursework 100/100','p3.title':'Hardware',
     'p3.text':'Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.',
+    'p7.meta':'AWT course · 40/40 · JavaScript SPA','p7.title':'Kraków vlog','p7.text':'A single-page blog in plain JavaScript: my own router, articles and comments over a REST API, roles, SK/EN and themes. Now a vlog of our birthday trip to Kraków.','p7.live':'Open live demo ↗',
     'p6.meta':'My first ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.',
     'p5.meta':'Coursework · Artificial Intelligence · maximum score','p5.title':'Heart disease ML','p5.text':'A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.',
     'p4.meta':'1 repository · Python · Telegram','p4.title':'Electricity bot',
@@ -912,6 +938,7 @@ const I18N={
     'p2.text':'Bludisko s menu, výberom úrovne, HUD a časovačom a textová adventúra s hernou logikou a stavmi.',
     'p3.meta':'1 repozitár · semestrálna práca 100/100','p3.title':'Hardvér',
     'p3.text':'Budík na Arduino Uno: hodiny reálneho času, displej, joystick, farebné režimy, teplota a vlhkosť.',
+    'p7.meta':'Predmet AWT · 40/40 · JavaScript SPA','p7.title':'Vlog z Krakova','p7.text':'Jednostránkový blog v čistom JavaScripte: vlastný router, články a komentáre cez REST API, roly, SK/EN a témy. Teraz vlog z našej narodeninovej cesty do Krakova.','p7.live':'Otvoriť živé demo ↗',
     'p6.meta':'Môj prvý ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'Aplikácia na výdavky s mojím vlastným ML modelom, ktorý ich triedi do 24 kategórií. Napíš výdavok bežnými slovami a uvidíš, kam idú peniaze podľa kategórií aj týždňov.',
     'p5.meta':'Zadanie · Umelá inteligencia · maximálne hodnotenie','p5.title':'ML srdcových chorôb','p5.text':'Model strojového učenia, ktorý predpovedá srdcové ochorenie u 918 pacientov a prehliadne len 4 zo 127 chorých. Maximálne hodnotenie za projekt aj za jeho písomnú obhajobu.',
     'p4.meta':'1 repozitár · Python · Telegram','p4.title':'Electricity bot',
@@ -1070,6 +1097,29 @@ document.getElementById('mail').addEventListener('click',()=>{
 
 /* ================= project details ================= */
 const PROJ={
+  p7:{acc:'#a593d4',repos:[],live:'krakow/',
+    stack:['JavaScript (ES modules)','XMLHttpRequest','REST API','Mustache','localStorage','HTML / CSS'],
+    en:{meta:'University course AWT · TUKE · 40/40 points',title:'Kraków vlog',
+      lead:'A single-page web app in plain JavaScript, without a framework, that I built for the AWT course and got the full 40/40 points for. Now it is a vlog of the trip to Kraków where my friends and I celebrated our birthdays.',
+      stats:[[40,'/40','points for the assignment'],[8,'','routes in my own hash router'],[8,'','REST API calls: CRUD, comments, upload'],[2,'','languages: Slovak and English']],
+      features:['My own hash router with parameters, like #article/7/0/8, and templates rendered with Mustache',
+        'Articles with pagination: list, detail, add, edit and delete through a REST API with XMLHttpRequest, plus image upload',
+        'Comments under every article with their own pagination',
+        'Visitor opinions form saved in localStorage',
+        'Roles guest, user and admin; the original used Google Sign-In and recognised the admin by a SHA-256 hash of the e-mail',
+        'Slovak and English, dark theme, parallax background, print stylesheet; article HTML is cleaned against XSS'],
+      how:'The original talked to the faculty REST API, which works only inside the TUKE network. For this public demo I wrote a small fake server in the browser: it replaces XMLHttpRequest, answers the same endpoints and keeps the data in localStorage, so the original router, forms and comments run unchanged. Google sign-in is replaced by demo buttons.'},
+    sk:{meta:'Predmet AWT · TUKE · 40/40 bodov',title:'Vlog z Krakova',
+      lead:'Jednostránková webová aplikácia v čistom JavaScripte bez frameworku, ktorú som vytvoril na predmet AWT a dostal za ňu plných 40/40 bodov. Teraz je z nej vlog z výletu do Krakova, kde sme s kamarátmi oslávili narodeniny.',
+      stats:[[40,'/40','bodov za zadanie'],[8,'','ciest vo vlastnom hash routeri'],[8,'','volaní REST API: CRUD, komentáre, upload'],[2,'','jazyky: slovenčina a angličtina']],
+      features:['Vlastný hash router s parametrami, napríklad #article/7/0/8, a šablóny cez Mustache',
+        'Články so stránkovaním: zoznam, detail, pridanie, úprava a mazanie cez REST API s XMLHttpRequest, aj nahrávanie obrázkov',
+        'Komentáre pod každým článkom s vlastným stránkovaním',
+        'Formulár názorov návštevníkov uložený v localStorage',
+        'Roly hosť, používateľ a admin; originál používal Google Sign-In a admina spoznal podľa SHA-256 hashu e-mailu',
+        'Slovenčina a angličtina, tmavá téma, paralaxové pozadie, štýl pre tlač; HTML článkov sa čistí proti XSS'],
+      how:'Originál komunikoval s REST API fakulty, ktoré funguje len v sieti TUKE. Pre toto verejné demo som napísal malý falošný server v prehliadači: nahrádza XMLHttpRequest, odpovedá na rovnaké endpointy a dáta drží v localStorage, takže pôvodný router, formuláre a komentáre bežia bez zmien. Prihlásenie cez Google nahradili demo tlačidlá.'},
+  },
   p6:{acc:'#3ddc97',repos:[],
     stack:['Python','scikit-learn','Flask','pandas','React Native · Expo','JavaScript','pytest'],
     en:{meta:'Personal project · my first ML model · Python · React Native',title:'Expense Analyzer',
@@ -1205,7 +1255,7 @@ const PROJ={
         'Rozumie ukrajinsky aj rusky'],
       how:'Úloha na pozadí sa pýta každého používaného distribútora v jeho povolenom intervale, ukladá rozpisy do SQLite a každú minútu kontroluje upozornenia, pričom žiadne nepošle dvakrát. Asistent beží na bezplatnom API kompatibilnom s OpenAI s limitom na používateľa.'}}
 };
-const UI={en:{f:'What it does',h:'How it works',s:'Stack',c:'Code'},sk:{f:'Čo robí',h:'Ako to funguje',s:'Technológie',c:'Kód'}};
+const UI={en:{f:'What it does',h:'How it works',s:'Stack',c:'Code',l:'Open live demo'},sk:{f:'Čo robí',h:'Ako to funguje',s:'Technológie',c:'Kód',l:'Otvoriť živé demo'}};
 const ORDER=[...document.querySelectorAll('.card[data-proj]')].map(c=>c.dataset.proj);
 const pm=document.getElementById('pm'), panel=pm.querySelector('.pm-panel'), stage=document.getElementById('pmStage'),
       pmBody=document.getElementById('pmBody'), pmScroll=pm.querySelector('.pm-scroll'), pmCount=document.getElementById('pmCount');
@@ -1223,6 +1273,7 @@ function renderBody(id){
       <div><h4>${u.f}</h4><ul class="pm-list">${t.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
       <div><h4>${u.h}</h4><p class="pm-how">${t.how}</p>
         <h4>${u.s}</h4><div class="pm-tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
+        ${p.live?`<div class="pm-links" style="margin-top:22px"><a class="btn" href="${p.live}" target="_blank" rel="noopener">${u.l} ↗</a></div>`:''}
         ${p.repos.length?`<h4>${u.c}</h4><div class="pm-links">${p.repos.map(r=>`<a class="btn" href="https://github.com/Sokotniuk/${r}" target="_blank" rel="noopener">${r} ↗</a>`).join('')}</div>`:''}</div>
     </div>`;
   pmCount.textContent=`0${ORDER.indexOf(id)+1} / 0${ORDER.length}`;
@@ -1416,6 +1467,36 @@ const SCENES={
       m++; await wait(shared.alarm?300:1500,tok);
     });
     return Promise.all([sens,clock,modes]);
+  },
+  /* Kraków vlog: hash router in the address bar, photos, fake REST API log */
+  p7:(a,b,c,tok)=>{
+    a.classList.add('kv'); b.classList.add('kv'); c.classList.add('kv');
+    const ROUTES=[['#welcome','Vitajte'],['#articles','Články · strana 1 z 1'],['#article/3/0/8','Mariánsky kostol v hmle'],['#artEdit/3/0/8','Úprava článku'],['#opinions','Názory návštevníkov']];
+    const router=loop(tok,async()=>{
+      a.innerHTML='<div class="hwlab" style="margin:0 0 10px;color:#b9addf">HASH ROUTER</div><div class="kvbar"><span>krakow/</span><b></b></div><div class="kvpage"></div>';
+      const bar=a.querySelector('.kvbar b'), page=a.querySelector('.kvpage');
+      for(const [h,t] of ROUTES){ bar.textContent=''; await typeIn(bar,h,tok,40); page.textContent=t; page.classList.remove('kvin'); void page.offsetWidth; page.classList.add('kvin'); await wait(1300,tok); }
+    });
+    const PH=['rynek-vecer','sukiennice','marianska-hmla','motokary','sushi','divadlo'];
+    const photos=loop(tok,async()=>{
+      for(const n of PH){
+        const im=el('div','kvph'); im.style.backgroundImage=`url(krakow/fig/${n}.jpg)`; b.appendChild(im);
+        await wait(40,tok); im.classList.add('on'); await wait(1800,tok);
+        [...b.querySelectorAll('.kvph')].slice(0,-1).forEach(x=>x.remove());
+      }
+    });
+    const REQ=[['GET','/article?tag=krakowVlog-ns&max=20',200],['GET','/article/3',200],['GET','/article/3/comment?offset=0&max=10',200],['POST','/article/3/comment',201],['PUT','/article/3',200],['POST','/fileUpload',200],['DELETE','/article/9',204]];
+    const net=loop(tok,async()=>{
+      c.innerHTML='<div class="hwlab" style="margin:0 0 8px;color:#b9addf">FAKE REST API · localStorage</div><div class="kvlog"></div>';
+      const log=c.querySelector('.kvlog');
+      for(const [m,u,st] of REQ){
+        log.appendChild(el('div','kvl',`<i class="m-${m}">${m}</i><span>${u}</span><b>${st}</b>`));
+        if(log.children.length>6) log.firstChild.remove();
+        await wait(900,tok);
+      }
+      await wait(1500,tok);
+    });
+    return Promise.all([router,photos,net]);
   },
   /* Expense Analyzer: free-text entry parsed by rules + the Skynet model, a donut by category, weekly bars */
   p6:(a,b,c,tok)=>{
