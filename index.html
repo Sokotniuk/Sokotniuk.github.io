@@ -448,6 +448,61 @@
   @media (prefers-reduced-motion:reduce){
     .split .ch,.reveal{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
   }
+
+  /* ================= ask AI chat ================= */
+  .ai{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s linear .6s}
+  .ai.open{visibility:visible;transition:none}
+  .ai-back{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .5s ease}
+  .ai.open .ai-back{opacity:1}
+  .ai-panel{position:absolute;inset:clamp(10px,3vh,30px) clamp(10px,3vw,46px);border-radius:28px;background:var(--panel);border:1px solid var(--line-strong);overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 60px 140px rgba(0,0,0,.45);opacity:0;transform:translateY(40px) scale(.96);transition:transform .7s var(--ease),opacity .45s ease}
+  .ai.open .ai-panel{opacity:1;transform:none}
+  .ai-panel::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;pointer-events:none;
+    background:radial-gradient(45% 60% at 50% 0%,color-mix(in srgb,#8a7dff 22%,transparent),transparent 70%);animation:aiGlow 9s ease-in-out infinite alternate}
+  @keyframes aiGlow{to{transform:translateX(6%) scale(1.08)}}
+  .ai-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 18px 16px 26px;border-bottom:1px solid var(--line)}
+  .ai-id{display:flex;align-items:center;gap:14px;min-width:0}
+  .ai-id h2{font-size:clamp(17px,1.6vw,21px);font-weight:700;letter-spacing:-.01em}
+  .ai-id p{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .ai-orb{flex:none;width:38px;height:38px;border-radius:50%;background:conic-gradient(from 0deg,#8a7dff,#3ddc97,#ffb020,#ff6b8a,#8a7dff);
+    animation:aiSpin 6s linear infinite;box-shadow:0 0 24px color-mix(in srgb,#8a7dff 55%,transparent);-webkit-mask:radial-gradient(circle,transparent 7px,#000 8px);mask:radial-gradient(circle,transparent 7px,#000 8px)}
+  .ai.busy .ai-orb{animation-duration:1.2s}
+  @keyframes aiSpin{to{transform:rotate(360deg)}}
+  .ai-acts{display:flex;align-items:center;gap:10px}
+  .ai-x{position:static}
+  .ai-clear{font-size:12.5px;color:var(--muted);padding:9px 14px;border-radius:999px;border:1px solid var(--line);transition:color .3s,border-color .3s}
+  .ai-clear:hover{color:var(--ink);border-color:var(--line-strong)}
+  .ai-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .ai-col{max-width:780px;margin:0 auto;padding:30px clamp(16px,3vw,28px) 20px;display:flex;flex-direction:column;gap:18px;min-height:100%}
+  .ai-hello{margin:auto 0;padding:4vh 0;text-align:center}
+  .ai-big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(28px,4.2vw,54px);line-height:1.02;letter-spacing:-.02em;
+    background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ai-sugs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+  .ai-sugs button{font-size:13.5px;padding:11px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--pill);color:var(--ink);
+    transition:transform .35s var(--ease),background .3s,color .3s;opacity:0;animation:aiUp .6s var(--ease) forwards}
+  .ai-sugs button:hover{background:var(--btn);color:var(--btn-ink);transform:translateY(-2px)}
+  .msg{max-width:88%;font-size:15.5px;line-height:1.6;white-space:pre-line;animation:aiUp .5s var(--ease)}
+  .msg.u{align-self:flex-end;background:var(--btn);color:var(--btn-ink);padding:11px 16px;border-radius:20px 20px 6px 20px}
+  .msg.a{align-self:flex-start;color:var(--sub);padding-left:16px;border-left:2px solid color-mix(in srgb,#8a7dff 60%,transparent)}
+  .msg.a .w{opacity:0;animation:aiW .35s ease forwards}
+  .msg.err{color:#ff6b8a;border-left-color:#ff6b8a}
+  .typing{align-self:flex-start;display:flex;gap:5px;padding:12px 16px;border-left:2px solid color-mix(in srgb,#8a7dff 60%,transparent)}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:aiDot 1.1s ease-in-out infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes aiDot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+  @keyframes aiUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes aiW{to{opacity:1}}
+  .ai-form{position:relative;padding:14px clamp(14px,3vw,28px) 20px}
+  .ai-box{max-width:780px;margin:0 auto;display:flex;align-items:flex-end;gap:10px;padding:8px 8px 8px 20px;border-radius:26px;
+    border:1px solid var(--line-strong);background:var(--card);transition:border-color .3s,box-shadow .3s}
+  .ai-box:focus-within{border-color:color-mix(in srgb,#8a7dff 70%,var(--line-strong));box-shadow:0 0 0 4px color-mix(in srgb,#8a7dff 16%,transparent)}
+  .ai-box textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;line-height:1.5;padding:8px 0;max-height:140px}
+  .ai-box textarea::placeholder{color:var(--dim)}
+  .ai-send{flex:none;width:40px;height:40px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;transition:transform .3s var(--ease),opacity .3s}
+  .ai-send:hover{transform:scale(1.08)}
+  .ai-send:disabled{opacity:.35;transform:none}
+  @media (max-width:560px){header .btn.ai-open{display:inline-flex;padding:10px 12px}header .btn.ai-open span{display:none}
+    .ai-panel{inset:0;border-radius:0}.ai-id p{display:none}.ai-clear{display:none}.msg{max-width:100%}}
 </style>
 </head>
 <body>
@@ -472,6 +527,7 @@
         <button data-theme-btn="pink" aria-label="Pink"><i style="background:#ff9ec0"></i></button>
       </div>
     </div>
+    <button class="btn ghost magnetic ai-open" type="button" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z" opacity=".7"/></svg><span data-i18n="ai.btn">Ask AI</span></button>
     <a href="cv/Nikita_Sokotniuk_CV_EN.pdf" class="btn ghost magnetic cv-link" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span>CV</span></a>
     <a href="#contact" class="btn magnetic" data-scroll data-i18n="nav.contact">Contact</a>
   </nav>
@@ -760,6 +816,29 @@
   </div>
 </div>
 
+<div class="ai" id="ai" aria-hidden="true">
+  <div class="ai-back" data-ai-close></div>
+  <div class="ai-panel" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <div class="ai-top">
+      <div class="ai-id"><span class="ai-orb"></span><div><h2 id="aiTitle" data-i18n="ai.title">Ask AI about Nikita</h2><p data-i18n="ai.sub">Answers only from facts about Nikita. AI can make mistakes.</p></div></div>
+      <div class="ai-acts"><button class="ai-clear" type="button" data-i18n="ai.clear">New chat</button>
+      <button class="pm-close ai-x" type="button" data-ai-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    </div>
+    <div class="ai-log" id="aiLog" data-lenis-prevent>
+      <div class="ai-col" id="aiCol">
+        <div class="ai-hello" id="aiHello">
+          <div class="ai-big chrome" data-i18n="ai.hello">Hi! What would you like to know about Nikita?</div>
+          <div class="ai-sugs" id="aiSugs"></div>
+        </div>
+      </div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <div class="ai-box"><textarea id="aiIn" rows="1" maxlength="500" placeholder="Ask anything…"></textarea>
+      <button class="ai-send" type="submit" aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+    </form>
+  </div>
+</div>
+
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -779,6 +858,7 @@ const I18N={
     'about.k.me':'What I’m like','t.punct':'punctual','t.goal':'goal-driven','t.hard':'hard-working',
     'as.1':'hackathon: AI agent, integration and frontend','as.2':'recall of my heart-disease ML model on unseen patients','as.3':'power operators my Telegram bot works with','as.4':'score for my Arduino coursework',
     'nav.projects':'Projects','nav.stack':'Skills','nav.open':'Open to work','nav.contact':'Contact','c.cv':'Download CV',
+    'ai.btn':'Ask AI','ai.title':'Ask AI about Nikita','ai.sub':'Answers only from facts about Nikita. AI can make mistakes.','ai.clear':'New chat','ai.hello':'Hi! What would you like to know about Nikita?',
     'hero.edu':'2nd-year student at TUKE · Intelligent Systems (INTS)',
     'chip.open':'open to freelance &amp; internships',
     'projects.title':'my projects',
@@ -822,6 +902,7 @@ const I18N={
     'about.k.me':'Aký som','t.punct':'dochvíľny','t.goal':'cieľavedomý','t.hard':'pracovitý',
     'as.1':'hackathon: AI agent, integrácia a frontend','as.2':'recall môjho ML modelu srdcových chorôb na nových pacientoch','as.3':'distribútorov, s ktorými pracuje môj Telegram bot','as.4':'hodnotenie mojej práce na Arduine',
     'nav.projects':'Projekty','nav.stack':'Zručnosti','nav.open':'Spolupráca','nav.contact':'Kontakt','c.cv':'Stiahnuť životopis',
+    'ai.btn':'Opýtaj sa AI','ai.title':'Opýtaj sa AI o Nikitovi','ai.sub':'Odpovedá len z faktov o Nikitovi. AI sa môže mýliť.','ai.clear':'Nový chat','ai.hello':'Ahoj! Čo by si chcel vedieť o Nikitovi?',
     'hero.edu':'Študent 2. ročníka TUKE · odbor Inteligentné systémy (INTS)',
     'chip.open':'otvorený freelancu a stážam',
     'projects.title':'moje projekty',
@@ -1600,6 +1681,71 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+/* ================= ask AI chat ================= */
+(()=>{
+  const API='https://ask-nikita.pavlushenko8585.workers.dev/chat';
+  const T={
+    en:{ph:'Ask anything about Nikita…',sugs:['What has Nikita built?','What did he do at the MAGNA hackathon?','How many hours a week can he work?','Which languages does he speak?'],
+        err:'Something went wrong. Please try again in a moment.',limit:'Too many questions at once. Please wait a minute.'},
+    sk:{ph:'Opýtaj sa čokoľvek o Nikitovi…',sugs:['Čo Nikita vytvoril?','Čo robil na hackatóne MAGNA?','Koľko hodín týždenne môže pracovať?','Akými jazykmi hovorí?'],
+        err:'Niečo sa pokazilo. Skús to o chvíľu znova.',limit:'Priveľa otázok naraz. Počkaj minútu.'}
+  };
+  const ai=document.getElementById('ai'), log=document.getElementById('aiLog'), col=document.getElementById('aiCol'),
+        hello=document.getElementById('aiHello'), sugs=document.getElementById('aiSugs'), form=document.getElementById('aiForm'),
+        input=document.getElementById('aiIn'), send=form.querySelector('.ai-send');
+  const L=()=>T[document.documentElement.lang]||T.en;
+  let history=[], busy=false, lastFocus=null;
+
+  function renderLang(){
+    input.placeholder=L().ph;
+    sugs.innerHTML='';
+    L().sugs.forEach((q,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=q; b.style.animationDelay=(.15+i*.08)+'s';
+      b.onclick=()=>ask(q); sugs.appendChild(b); });
+  }
+  renderLang(); document.addEventListener('langchange',renderLang);
+
+  function open(){ lastFocus=document.activeElement; ai.classList.add('open'); ai.setAttribute('aria-hidden','false');
+    lenis?.stop(); document.documentElement.style.overflow='hidden'; setTimeout(()=>input.focus(),300); }
+  function close(){ ai.classList.remove('open'); ai.setAttribute('aria-hidden','true');
+    lenis?.start(); document.documentElement.style.overflow=''; lastFocus?.focus?.({preventScroll:true}); }
+  document.querySelectorAll('.ai-open').forEach(b=>b.addEventListener('click',open));
+  ai.querySelectorAll('[data-ai-close]').forEach(b=>b.addEventListener('click',close));
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&ai.classList.contains('open')) close(); });
+  ai.querySelector('.ai-clear').onclick=()=>{ if(busy) return; history=[]; col.querySelectorAll('.msg,.typing').forEach(n=>n.remove()); hello.hidden=false; input.focus(); };
+
+  const toBottom=()=>log.scrollTo({top:log.scrollHeight,behavior:'smooth'});
+  function bubble(cls,text){ const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text; col.appendChild(d); toBottom(); return d; }
+  function reveal(text){ // ответ появляется по словам; textContent, чтобы модель не могла вставить HTML
+    const d=document.createElement('div'); d.className='msg a'; col.appendChild(d);
+    text.replace(/\*\*/g,'').split(/(\s+)/).forEach((part,i)=>{
+      if(/^\s+$/.test(part)){ d.appendChild(document.createTextNode(part)); return; }
+      const w=document.createElement('span'); w.className='w'; w.textContent=part; w.style.animationDelay=Math.min(i*.012,2.5)+'s'; d.appendChild(w);
+    });
+    toBottom();
+  }
+
+  async function ask(q){
+    q=q.trim().slice(0,500); if(!q||busy) return;
+    busy=true; send.disabled=true; ai.classList.add('busy'); hello.hidden=true;
+    bubble('u',q); history.push({role:'user',content:q});
+    input.value=''; grow();
+    const dots=document.createElement('div'); dots.className='typing'; dots.innerHTML='<i></i><i></i><i></i>'; col.appendChild(dots); toBottom();
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-10)})});
+      const data=await r.json().catch(()=>({}));
+      dots.remove();
+      if(!r.ok||!data.answer){ history.pop(); bubble('a err', r.status===429?L().limit:L().err); }
+      else { history.push({role:'assistant',content:data.answer}); reveal(data.answer); }
+    }catch(e){ dots.remove(); history.pop(); bubble('a err',L().err); }
+    busy=false; send.disabled=false; ai.classList.remove('busy'); input.focus();
+  }
+
+  function grow(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,140)+'px'; }
+  input.addEventListener('input',grow);
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask(input.value); } });
+  form.addEventListener('submit',e=>{ e.preventDefault(); ask(input.value); });
+})();
 </script>
 </body>
 </html>
