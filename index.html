@@ -686,6 +686,7 @@
         <div class="meta" data-i18n="p5.meta">Coursework · Artificial Intelligence · maximum score</div>
         <h3 data-i18n="p5.title">Heart disease ML</h3>
         <p data-i18n="p5.text">A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.</p>
+        <div class="repos"><a href="https://github.com/Sokotniuk/heart-disease-ml" target="_blank" rel="noopener">heart-disease-ml ↗</a></div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
@@ -713,6 +714,7 @@
         <div class="meta" data-i18n="p6.meta">My first ML model · Python · React Native</div>
         <h3 data-i18n="p6.title">Expense Analyzer</h3>
         <p data-i18n="p6.text">An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.</p>
+        <div class="repos"><a href="https://github.com/Sokotniuk/expense-analyzer" target="_blank" rel="noopener">expense-analyzer ↗</a></div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
@@ -1120,7 +1122,7 @@ const PROJ={
         'Slovenčina a angličtina, tmavá téma, paralaxové pozadie, štýl pre tlač; HTML článkov sa čistí proti XSS'],
       how:'Originál komunikoval s REST API fakulty, ktoré funguje len v sieti TUKE. Pre toto verejné demo som napísal malý falošný server v prehliadači: nahrádza XMLHttpRequest, odpovedá na rovnaké endpointy a dáta drží v localStorage, takže pôvodný router, formuláre a komentáre bežia bez zmien. Prihlásenie cez Google nahradili demo tlačidlá.'},
   },
-  p6:{acc:'#3ddc97',repos:[],
+  p6:{acc:'#3ddc97',repos:['expense-analyzer'],
     stack:['Python','scikit-learn','Flask','pandas','React Native · Expo','JavaScript','pytest'],
     en:{meta:'Personal project · my first ML model · Python · React Native',title:'Expense Analyzer',
       lead:'My first machine-learning project: an app that logs expenses and sorts them into 24 categories with my own model, Skynet. Write “spent 20 euros on coffee” in Russian, Slovak or English, and the app pulls out the amount, date and category, then shows where the money goes by category and by week.',
@@ -1143,7 +1145,7 @@ const PROJ={
         'Aplikácia v Expo pre Android aj web: koláčový graf podľa kategórií, týždenný stĺpcový graf, história; funguje offline v zariadení'],
       how:'Mobilná aj webová aplikácia drží výdavky v zariadení a kategorizuje ich offline. Voliteľné Flask API spúšťa Skynet a vie analyzovať bankový výpis, rozobrať výdavok zadaný textom a prijať spätnú väzbu. Tréner porovná 12 nastavení modelu na skupinových validačných častiach, ponechá najlepšie podľa macro-F1, zvolí prah „nie som si istý“ a až potom model raz vyhodnotí na odloženej testovacej časti.'},
   },
-  p5:{acc:'#ff6b8a',repos:[],
+  p5:{acc:'#ff6b8a',repos:['heart-disease-ml'],
     stack:['Python','pandas','NumPy','scikit-learn','matplotlib','seaborn','Jupyter'],
     en:{meta:'Coursework · Artificial Intelligence, TUKE · maximum score',title:'Heart disease ML',
       lead:'A complete machine-learning project from my Artificial Intelligence course: from raw data on 918 patients to a model that misses as few sick patients as possible. It got the maximum score, and so did my written defence of it.',
