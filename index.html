@@ -515,6 +515,10 @@
   .msg.a{align-self:flex-start;color:var(--sub);padding-left:16px;border-left:2px solid color-mix(in srgb,#8a7dff 60%,transparent)}
   .msg.a .w{opacity:0;animation:aiW .35s ease forwards}
   .msg.err{color:#ff6b8a;border-left-color:#ff6b8a}
+  .ai-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12px;white-space:normal;opacity:0;animation:aiUp .5s var(--ease) forwards}
+  .ai-src b{font-weight:500;color:var(--muted);margin-right:2px}
+  .ai-src a,.ai-src span{padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);text-decoration:none}
+  .ai-src a:hover{color:var(--ink);border-color:var(--ink)}
   .typing{align-self:flex-start;display:flex;gap:5px;padding:12px 16px;border-left:2px solid color-mix(in srgb,#8a7dff 60%,transparent)}
   .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:aiDot 1.1s ease-in-out infinite}
   .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -865,7 +869,7 @@
   <div class="ai-back" data-ai-close></div>
   <div class="ai-panel" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
     <div class="ai-top">
-      <div class="ai-id"><span class="ai-orb"></span><div><h2 id="aiTitle" data-i18n="ai.title">Ask AI about Nikita</h2><p data-i18n="ai.sub">Answers only from facts about Nikita. AI can make mistakes.</p></div></div>
+      <div class="ai-id"><span class="ai-orb"></span><div><h2 id="aiTitle" data-i18n="ai.title">Ask AI about Nikita</h2><p data-i18n="ai.sub">Facts about Nikita come with their sources. AI can make mistakes.</p></div></div>
       <div class="ai-acts"><button class="ai-clear" type="button" data-i18n="ai.clear">New chat</button>
       <button class="pm-close ai-x" type="button" data-ai-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     </div>
@@ -903,7 +907,7 @@ const I18N={
     'about.k.me':'What I’m like','t.punct':'punctual','t.goal':'goal-driven','t.hard':'hard-working',
     'as.1':'hackathon: AI agent, integration and frontend','as.2':'recall of my heart-disease ML model on unseen patients','as.3':'power operators my Telegram bot works with','as.4':'score for my Arduino coursework',
     'nav.projects':'Projects','nav.stack':'Skills','nav.open':'Open to work','nav.contact':'Contact','c.cv':'Download CV',
-    'ai.btn':'Ask AI','ai.title':'Ask AI about Nikita','ai.sub':'Answers only from facts about Nikita. AI can make mistakes.','ai.clear':'New chat','ai.hello':'Hi! What would you like to know about Nikita?',
+    'ai.btn':'Ask AI','ai.title':'Ask AI about Nikita','ai.sub':'Facts about Nikita come with their sources. AI can make mistakes.','ai.clear':'New chat','ai.hello':'Hi! What would you like to know about Nikita?',
     'hero.edu':'2nd-year student at TUKE · Intelligent Systems (INTS)',
     'chip.open':'open to freelance &amp; internships',
     'projects.title':'my projects',
@@ -952,7 +956,7 @@ const I18N={
     'about.k.me':'Aký som','t.punct':'dochvíľny','t.goal':'cieľavedomý','t.hard':'pracovitý',
     'as.1':'hackathon: AI agent, integrácia a frontend','as.2':'recall môjho ML modelu srdcových chorôb na nových pacientoch','as.3':'distribútorov, s ktorými pracuje môj Telegram bot','as.4':'hodnotenie mojej práce na Arduine',
     'nav.projects':'Projekty','nav.stack':'Zručnosti','nav.open':'Spolupráca','nav.contact':'Kontakt','c.cv':'Stiahnuť životopis',
-    'ai.btn':'Opýtaj sa AI','ai.title':'Opýtaj sa AI o Nikitovi','ai.sub':'Odpovedá len z faktov o Nikitovi. AI sa môže mýliť.','ai.clear':'Nový chat','ai.hello':'Ahoj! Čo by si chcel vedieť o Nikitovi?',
+    'ai.btn':'Opýtaj sa AI','ai.title':'Opýtaj sa AI o Nikitovi','ai.sub':'Fakty o Nikitovi uvádza so zdrojmi. AI sa môže mýliť.','ai.clear':'Nový chat','ai.hello':'Ahoj! Čo by si chcel vedieť o Nikitovi?',
     'hero.edu':'Študent 2. ročníka TUKE · odbor Inteligentné systémy (INTS)',
     'chip.open':'otvorený freelancu a stážam',
     'projects.title':'moje projekty',
@@ -1847,12 +1851,13 @@ requestAnimationFrame(frame);
 
 /* ================= ask AI chat ================= */
 (()=>{
-  const API='https://ask-nikita.pavlushenko8585.workers.dev/chat';
+  // ?api=local — проверка с локальным Worker'ом (wrangler dev), иначе боевой адрес
+  const API=new URLSearchParams(location.search).get('api')==='local'?'http://127.0.0.1:8787/chat':'https://ask-nikita.pavlushenko8585.workers.dev/chat';
   const T={
-    en:{ph:'Ask anything about Nikita…',sugs:['What has Nikita built?','What did he do at the MAGNA hackathon?','How many hours a week can he work?','Which languages does he speak?'],
-        err:'Something went wrong. Please try again in a moment.',limit:'Too many questions at once. Please wait a minute.',busy:'The AI has answered a lot of questions today and is resting. Please try later or email Nikita: pavlushenko8585@gmail.com'},
-    sk:{ph:'Opýtaj sa čokoľvek o Nikitovi…',sugs:['Čo Nikita vytvoril?','Čo robil na hackatóne MAGNA?','Koľko hodín týždenne môže pracovať?','Akými jazykmi hovorí?'],
-        err:'Niečo sa pokazilo. Skús to o chvíľu znova.',limit:'Priveľa otázok naraz. Počkaj minútu.',busy:'AI dnes odpovedala na veľa otázok a oddychuje. Skús to neskôr alebo napíš Nikitovi: pavlushenko8585@gmail.com'}
+    en:{ph:'Ask about Nikita, or just say hi…',sugs:['Hi! What can you do?','What has Nikita built?','What did he do at the MAGNA hackathon?','How many hours a week can he work?','Which languages does he speak?'],
+        err:'Something went wrong. Please try again in a moment.',limit:'Too many questions at once. Please wait a minute.',day:'That is enough questions for today from you. Write to Nikita directly: pavlushenko8585@gmail.com',src:'Sources',busy:'The AI has answered a lot of questions today and is resting. Please try later or email Nikita: pavlushenko8585@gmail.com'},
+    sk:{ph:'Opýtaj sa na Nikitu alebo len pozdrav…',sugs:['Ahoj! Čo vieš?','Čo Nikita vytvoril?','Čo robil na hackatóne MAGNA?','Koľko hodín týždenne môže pracovať?','Akými jazykmi hovorí?'],
+        err:'Niečo sa pokazilo. Skús to o chvíľu znova.',limit:'Priveľa otázok naraz. Počkaj minútu.',day:'Na dnes je to od teba dosť otázok. Napíš Nikitovi priamo: pavlushenko8585@gmail.com',src:'Zdroje',busy:'AI dnes odpovedala na veľa otázok a oddychuje. Skús to neskôr alebo napíš Nikitovi: pavlushenko8585@gmail.com'}
   };
   const ai=document.getElementById('ai'), log=document.getElementById('aiLog'), col=document.getElementById('aiCol'),
         hello=document.getElementById('aiHello'), sugs=document.getElementById('aiSugs'), form=document.getElementById('aiForm'),
@@ -1879,12 +1884,24 @@ requestAnimationFrame(frame);
 
   const toBottom=()=>log.scrollTo({top:log.scrollHeight,behavior:'smooth'});
   function bubble(cls,text){ const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text; col.appendChild(d); toBottom(); return d; }
-  function reveal(text){ // ответ появляется по словам; textContent, чтобы модель не могла вставить HTML
+  function sourcesRow(sources){ // источники приходят от Worker'а: только известные метки, текст ставим через textContent
+    if(!Array.isArray(sources)||!sources.length) return null;
+    const row=document.createElement('div'); row.className='ai-src';
+    const b=document.createElement('b'); b.textContent=L().src+':'; row.appendChild(b);
+    const lang=document.documentElement.lang==='sk'?'sk':'en';
+    sources.forEach(s=>{ const label=s[lang]||s.en; if(!label) return;
+      const ok=typeof s.url==='string'&&/^https:\/\/(github\.com\/Sokotniuk\/|sokotniuk\.github\.io\/)/.test(s.url);
+      const el=document.createElement(ok?'a':'span'); el.textContent=label;
+      if(ok){ el.href=s.url; el.target='_blank'; el.rel='noopener'; } row.appendChild(el); });
+    return row;
+  }
+  function reveal(text,sources){ // ответ появляется по словам; textContent, чтобы модель не могла вставить HTML
     const d=document.createElement('div'); d.className='msg a'; col.appendChild(d);
     text.replace(/\*\*/g,'').split(/(\s+)/).forEach((part,i)=>{
       if(/^\s+$/.test(part)){ d.appendChild(document.createTextNode(part)); return; }
       const w=document.createElement('span'); w.className='w'; w.textContent=part; w.style.animationDelay=Math.min(i*.012,2.5)+'s'; d.appendChild(w);
     });
+    const row=sourcesRow(sources); if(row){ row.style.animationDelay=Math.min(text.split(/\s+/).length*.024,2.6)+'s'; d.appendChild(row); }
     toBottom();
   }
 
@@ -1898,8 +1915,8 @@ requestAnimationFrame(frame);
       const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-10)})});
       const data=await r.json().catch(()=>({}));
       dots.remove();
-      if(!r.ok||!data.answer){ history.pop(); bubble('a err', r.status===429?L().limit:r.status===503?L().busy:L().err); }
-      else { history.push({role:'assistant',content:data.answer}); reveal(data.answer); }
+      if(!r.ok||!data.answer){ history.pop(); bubble('a err', r.status===429?(data.limit==='day'?L().day:L().limit):r.status===503?L().busy:L().err); }
+      else { history.push({role:'assistant',content:data.answer}); reveal(data.answer,data.sources); }
     }catch(e){ dots.remove(); history.pop(); bubble('a err',L().err); }
     busy=false; send.disabled=false; ai.classList.remove('busy'); input.focus();
   }
