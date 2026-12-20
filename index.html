@@ -454,6 +454,23 @@
   .pm-tags{display:flex;flex-wrap:wrap;gap:6px}
   .pm-tags span{font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--pill)}
   .pm-links{display:flex;flex-wrap:wrap;gap:8px}
+  .pm-res{margin-top:52px;padding-top:34px;border-top:1px solid var(--line)}
+  .pm-res h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  .pm-res h5{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .pm-res > h5{margin-top:34px}
+  .res-top{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+  .res-metric{padding:22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+  .res-metric b{display:block;font-family:Unbounded,sans-serif;font-size:clamp(30px,3.4vw,44px);color:var(--acc);line-height:1.05}
+  .res-metric span{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:var(--soft)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .node{padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--pill)}
+  .node b{display:block;font-size:13px;font-weight:700;color:var(--ink,inherit)}
+  .node i{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+  .arr{color:var(--acc);font-weight:700}
+  .arr.down{display:block;margin:6px 0 6px 18px}
+  .flow-cap{font-size:12px;color:var(--acc);font-weight:600;margin:0 0 8px}
+  .flow+.flow-cap{margin-top:18px}
+  @media (max-width:860px){.res-top{grid-template-columns:1fr}}
   @media (max-width:860px){.pm-stats{grid-template-columns:1fr 1fr}.pm-cols{grid-template-columns:1fr}}
   @media (max-width:760px){.sx.l,.sx.r{display:none}.sx{width:88vw;aspect-ratio:4/5;font-size:11.5px}.pm-stage{height:60vh;min-height:340px}.pm-count{display:none}}
 
@@ -1264,6 +1281,60 @@ const pm=document.getElementById('pm'), panel=pm.querySelector('.pm-panel'), sta
 const curLang=()=>document.documentElement.lang==='sk'?'sk':'en';
 let cur=null, srcCard=null, liveScene=null, busy=false;
 
+/* Results: headline metric, architecture flow, what I would do differently */
+const RES={
+  p1:{metric:['24 h','from idea to a working agent, team of 4'],
+    arch:{en:[[["Question","technician, plain words"],["LLM agent","tool calling"],["MCP server","tools for the agent"],["FastAPI","backend"],["Oracle","read-only"]],[["Answer","every number has an evidence ID"],["React UI","TypeScript"]]],
+          sk:[[["Otázka","technik, bežné slová"],["LLM agent","tool calling"],["MCP server","nástroje pre agenta"],["FastAPI","backend"],["Oracle","len čítanie"]],[["Odpoveď","každé číslo má evidence ID"],["React UI","TypeScript"]]]},
+    en:['Agree at the start on the backend API and on who owns it. The backend changed hands in the middle of the 24 hours, and picking it up and fixing it cost us the most time.',
+        'Add evals: 30–50 questions with expected answers and evidence IDs, run after every change. We finished right before the presentation and checked only five questions by hand.',
+        'Build the demo database on day one, so the project never depends on the organiser’s databases.'],
+    sk:['Hneď na začiatku sa dohodnúť na API backendu a na tom, kto ho vlastní. Backend v polovici 24 hodín zmenil majiteľa a jeho prevzatie a opravy nás stáli najviac času.',
+        'Pridať evals: 30–50 otázok s očakávanými odpoveďami a evidence ID, spustiť po každej zmene. Dokončili sme tesne pred prezentáciou a ručne overili len päť otázok.',
+        'Postaviť demo databázu hneď v prvý deň, aby projekt nikdy nezávisel od databáz organizátora.']},
+  p5:{metric:['0.969','recall on the test set: 4 of 127 sick patients missed'],
+    arch:{en:[[["heart.csv","918 patients"],["Cleaning","0 → missing value"],["Pipeline","impute, one-hot, scale"],["5 models","5-fold CV"]],[["Random forest","best ROC AUC"],["Threshold 0.25","cost of errors 5 : 1"],["Test set","used once"]]],
+          sk:[[["heart.csv","918 pacientov"],["Čistenie","0 → chýbajúca hodnota"],["Pipeline","doplnenie, one-hot, škálovanie"],["5 modelov","5-násobná CV"]],[["Náhodný les","najlepšie ROC AUC"],["Prah 0,25","náklady chýb 5 : 1"],["Test","použitý raz"]]]},
+    en:['Try gradient boosting (LightGBM or XGBoost) next to the random forest.',
+        'Get more data. With 918 patients the test set has only 230, so the accuracy estimate is wide (± 0.049). More patients would make both the model and its evaluation more reliable.'],
+    sk:['Vyskúšať gradient boosting (LightGBM alebo XGBoost) popri náhodnom lese.',
+        'Získať viac dát. Pri 918 pacientoch má test len 230, takže odhad presnosti je široký (± 0,049). Viac pacientov by spresnilo model aj jeho vyhodnotenie.']},
+  p6:{metric:['24','categories learned from 1 084 examples'],
+    arch:{en:[[["Free text","“minul som 15 € na taxi”"],["Rules","amount, currency, date"],["TF-IDF","character n-grams"],["Linear model","calibrated"]],[["Confident?","threshold from validation"],["Category","or “not sure”"],["Expo app","Android and web"]]],
+          sk:[[["Voľný text","„minul som 15 € na taxi“"],["Pravidlá","suma, mena, dátum"],["TF-IDF","znakové n-gramy"],["Lineárny model","kalibrovaný"]],[["Istota?","prah z validácie"],["Kategória","alebo „neviem“"],["Aplikácia Expo","Android a web"]]]},
+    en:['Collect more training data, including real bank statements, instead of only examples I wrote myself.',
+        'Check platform limits before building. I wanted the model inside the phone app, but Apple and Google developer limits stopped that, so the model moved to a Flask server and the app got a simpler offline analyzer.',
+        'Set up the evaluation before tuning the model. Learning to train and test honestly, with grouped splits and a validation set, was the hardest part of my first ML project.'],
+    sk:['Zozbierať viac trénovacích dát vrátane skutočných bankových výpisov, nie len príklady, ktoré som napísal sám.',
+        'Pred vývojom overiť obmedzenia platforiem. Chcel som model priamo v aplikácii v telefóne, ale obmedzenia vývojárskych účtov Apple a Google to nedovolili, preto model beží na serveri vo Flasku a aplikácia má jednoduchší offline analyzátor.',
+        'Najprv pripraviť vyhodnotenie a až potom ladiť model. Naučiť sa poctivo trénovať a testovať, so skupinovým delením a validačnou množinou, bolo na mojom prvom ML projekte najťažšie.']},
+  p4:{metric:['20+','power operators across Ukraine'],caps:{en:['Outage warnings','AI address search'],sk:['Upozornenia na odstávky','Hľadanie adresy cez AI']},
+    arch:{en:[[["Operator sites","20+ sources"],["Parsers","every few minutes"],["SQLite","schedules, users"],["Scheduler","5–60 min before"],["Telegram","warning"]],[["City or address","Ukrainian or Russian"],["LLM agent","tool calling"],["Outage queue","found by tools"],["Button","user confirms"]]],
+          sk:[[["Weby distribútorov","20+ zdrojov"],["Parsery","každých pár minút"],["SQLite","rozpisy, používatelia"],["Plánovač","5–60 min vopred"],["Telegram","upozornenie"]],[["Mesto alebo adresa","po ukrajinsky alebo rusky"],["LLM agent","tool calling"],["Skupina odstávok","nájdená nástrojmi"],["Tlačidlo","používateľ potvrdí"]]]},
+    en:['Move it to a server. It runs on my own PC and has already gone down once; a free server did not work out, so this is the next step.',
+        'Give the bot and the chat on this site their own models, so they stop sharing Groq’s free daily limit.',
+        'Make the parsers sturdier. Operator sites change and every one uses its own format, so each parser needs tests on saved pages and an alert when it breaks.'],
+    sk:['Presunúť ho na server. Beží na mojom počítači a už raz vypadol; bezplatný server nevyšiel, takže je to ďalší krok.',
+        'Dať botovi a chatu na tomto webe vlastné modely, aby sa nedelili o denný bezplatný limit Groq.',
+        'Spevniť parsery. Weby distribútorov sa menia a každý má iný formát, preto každý parser potrebuje testy na uložených stránkach a upozornenie, keď sa pokazí.']},
+  p7:{metric:['40/40','points for the AWT assignment'],
+    arch:{en:[[["Hash router","#article/7/0/8"],["Mustache","templates"],["XMLHttpRequest","REST calls"],["Mock REST API","in the browser"],["localStorage","data"]]],
+          sk:[[["Hash router","#article/7/0/8"],["Mustache","šablóny"],["XMLHttpRequest","volania REST"],["Simulované REST API","v prehliadači"],["localStorage","dáta"]]]}},
+};
+const RES_UI={en:{r:'Results',a:'Architecture',d:'What I would do differently'},sk:{r:'Výsledky',a:'Architektúra',d:'Čo by som urobil inak'}};
+const RES_SK_METRIC={p1:'od nápadu po funkčného agenta, tím 4 ľudí',p5:'recall na teste: prehliadnutí 4 zo 127 chorých',p6:'kategórií naučených z 1 084 príkladov',p4:'distribútorov elektriny na celej Ukrajine',p7:'bodov za zadanie z AWT'};
+function resHtml(id){
+  const r=RES[id]; if(!r) return '';
+  const L=curLang(), u=RES_UI[L], diff=r[L];
+  const label=L==='sk'?RES_SK_METRIC[id]:r.metric[1];
+  const caps=r.caps&&r.caps[L];
+  const rows=r.arch[L].map((row,i)=>`${caps?`<div class="flow-cap">${caps[i]}</div>`:''}<div class="flow">${row.map(([t,s])=>`<div class="node"><b>${t}</b><i>${s}</i></div>`).join('<span class="arr" aria-hidden="true">→</span>')}</div>`).join(caps?'':'<span class="arr down" aria-hidden="true">↓</span>');
+  return `<section class="pm-res"><h4>${u.r}</h4>
+    <div class="res-top"><div class="res-metric"><b>${r.metric[0]}</b><span>${label}</span></div>
+      <div class="res-arch"><h5>${u.a}</h5>${rows}</div></div>
+    ${diff?`<h5>${u.d}</h5><ul class="pm-list">${diff.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`;
+}
+
 function renderBody(id){
   const p=PROJ[id], t=p[curLang()], u=UI[curLang()];
   pmBody.innerHTML=`
@@ -1277,7 +1348,7 @@ function renderBody(id){
         <h4>${u.s}</h4><div class="pm-tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
         ${p.live?`<div class="pm-links" style="margin-top:22px"><a class="btn" href="${p.live}" target="_blank" rel="noopener">${u.l} ↗</a></div>`:''}
         ${p.repos.length?`<h4>${u.c}</h4><div class="pm-links">${p.repos.map(r=>`<a class="btn" href="https://github.com/Sokotniuk/${r}" target="_blank" rel="noopener">${r} ↗</a>`).join('')}</div>`:''}</div>
-    </div>`;
+    </div>${resHtml(id)}`;
   pmCount.textContent=`0${ORDER.indexOf(id)+1} / 0${ORDER.length}`;
   panel.style.setProperty('--acc',p.acc);
 }
