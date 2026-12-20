@@ -1916,7 +1916,7 @@ requestAnimationFrame(frame);
       const data=await r.json().catch(()=>({}));
       dots.remove();
       if(!r.ok||!data.answer){ history.pop(); bubble('a err', r.status===429?(data.limit==='day'?L().day:L().limit):r.status===503?L().busy:L().err); }
-      else { history.push({role:'assistant',content:data.answer}); reveal(data.answer,data.sources); }
+      else { history.push({role:'assistant',content:data.answer,sig:data.sig}); reveal(data.answer,data.sources); } // sig: подпись Worker'а, без неё он не примет этот ответ в истории
     }catch(e){ dots.remove(); history.pop(); bubble('a err',L().err); }
     busy=false; send.disabled=false; ai.classList.remove('busy'); input.focus();
   }
