@@ -731,7 +731,7 @@
         <div class="meta" data-i18n="p6.meta">My first ML model · Python · React Native</div>
         <h3 data-i18n="p6.title">Expense Analyzer</h3>
         <p data-i18n="p6.text">An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.</p>
-        <div class="repos"><a href="https://github.com/Sokotniuk/expense-analyzer" target="_blank" rel="noopener">expense-analyzer ↗</a></div>
+        <div class="repos"><a href="https://sokotniuk.github.io/expense-analyzer/" target="_blank" rel="noopener" data-i18n="p6.live">Try the demo ↗</a><a href="https://github.com/Sokotniuk/expense-analyzer" target="_blank" rel="noopener">expense-analyzer ↗</a></div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
@@ -912,6 +912,7 @@ const I18N={
     'p2.text':'A maze with menus, level select, HUD and timer, plus a text adventure with game logic and state management.',
     'p3.meta':'1 repository · coursework 100/100','p3.title':'Hardware',
     'p3.text':'Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.',
+    'p6.live':'Try the demo ↗',
     'p7.meta':'My first website · AWT course · 40/40','p7.title':'Kraków vlog','p7.text':'My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is a vlog of our birthday trip to Kraków.','p7.live':'Open live demo ↗',
     'p6.meta':'My first ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.',
     'p5.meta':'Coursework · Artificial Intelligence · maximum score','p5.title':'Heart disease ML','p5.text':'A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.',
@@ -957,6 +958,7 @@ const I18N={
     'p2.text':'Bludisko s menu, výberom úrovne, HUD a časovačom a textová adventúra s hernou logikou a stavmi.',
     'p3.meta':'1 repozitár · semestrálna práca 100/100','p3.title':'Hardvér',
     'p3.text':'Budík na Arduino Uno: hodiny reálneho času, displej, joystick, farebné režimy, teplota a vlhkosť.',
+    'p6.live':'Vyskúšať demo ↗',
     'p7.meta':'Moja prvá webstránka · predmet AWT · 40/40','p7.title':'Vlog z Krakova','p7.text':'Moja prvá webstránka, vytvorená na predmet AWT a hodnotená 40/40: jednostránkový blog v čistom JavaScripte s vlastným routerom, článkami a komentármi cez REST API. Práve z nej vznikol nápad na toto portfólio. Teraz je to vlog z našej narodeninovej cesty do Krakova.','p7.live':'Otvoriť živé demo ↗',
     'p6.meta':'Môj prvý ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'Aplikácia na výdavky s mojím vlastným ML modelom, ktorý ich triedi do 24 kategórií. Napíš výdavok bežnými slovami a uvidíš, kam idú peniaze podľa kategórií aj týždňov.',
     'p5.meta':'Zadanie · Umelá inteligencia · maximálne hodnotenie','p5.title':'ML srdcových chorôb','p5.text':'Model strojového učenia, ktorý predpovedá srdcové ochorenie u 918 pacientov a prehliadne len 4 zo 127 chorých. Maximálne hodnotenie za projekt aj za jeho písomnú obhajobu.',
@@ -1139,28 +1141,28 @@ const PROJ={
         'Slovenčina a angličtina, tmavá téma, paralaxové pozadie, štýl pre tlač; HTML článkov sa čistí proti XSS'],
       how:'Originál komunikoval s REST API fakulty, ktoré funguje len v sieti TUKE. Pre toto verejné demo som napísal malý falošný server v prehliadači: nahrádza XMLHttpRequest, odpovedá na rovnaké endpointy a dáta drží v localStorage, takže pôvodný router, formuláre a komentáre bežia bez zmien. Prihlásenie cez Google nahradili demo tlačidlá.'},
   },
-  p6:{acc:'#3ddc97',repos:['expense-analyzer'],
+  p6:{acc:'#3ddc97',repos:['expense-analyzer'],live:'https://sokotniuk.github.io/expense-analyzer/',
     stack:['Python','scikit-learn','Flask','pandas','React Native · Expo','JavaScript','pytest'],
     en:{meta:'Personal project · my first ML model · Python · React Native',title:'Expense Analyzer',
       lead:'My first machine-learning project: an app that logs expenses and sorts them into 24 categories with my own model, Skynet. Write “spent 20 euros on coffee” in Russian, Slovak or English, and the app pulls out the amount, date and category, then shows where the money goes by category and by week.',
-      stats:[[24,'','categories'],[1084,'','labelled examples'],[312,'','merchant aliases'],[12,'','model setups compared']],
+      stats:[[24,'','categories'],[921,'','unique labelled examples'],[312,'','merchant aliases'],[10,'','model setups compared']],
       features:['Own text classifier Skynet: character n-gram TF-IDF with a linear SVM or logistic regression and calibrated probabilities',
         'Honest evaluation: grouped train, validation and test splits, so one shop never appears on both sides; macro-F1 and a bootstrap confidence interval',
         'Knows when it is unsure: a confidence threshold chosen on validation data sends doubtful cases to “not sure” instead of guessing',
         'Free-text entry in Russian, Slovak or English: rules pull out the amount, currency and date, the model picks the category',
         'Users’ corrections come back through the API and are merged into the training data',
         'Expo app for Android and the web: pie chart by category, weekly bar chart, history; works offline on the device'],
-      how:'The mobile and web apps keep expenses on the device and categorise them offline. An optional Flask API runs Skynet and can analyse a bank statement, parse a free-text expense and take feedback. The trainer compares 12 model setups on grouped validation folds, keeps the best by macro-F1, chooses the “not sure” threshold, and only then evaluates once on the held-out test set.'},
+      how:'The mobile and web apps keep expenses on the device and categorise them offline. An optional Flask API runs Skynet and can analyse a bank statement, parse a free-text expense and take feedback. The trainer compares 10 model setups on grouped validation folds, keeps the best by macro-F1, chooses the “not sure” threshold, and only then evaluates once on the held-out test set.'},
     sk:{meta:'Vlastný projekt · môj prvý ML model · Python · React Native',title:'Expense Analyzer',
       lead:'Môj prvý projekt strojového učenia: aplikácia, ktorá zapisuje výdavky a triedi ich do 24 kategórií mojím vlastným modelom Skynet. Napíšeš „minul som 20 eur na kávu“ po rusky, slovensky alebo anglicky a aplikácia vytiahne sumu, dátum aj kategóriu a ukáže, kam idú peniaze podľa kategórií a týždňov.',
-      stats:[[24,'','kategórií'],[1084,'','označených príkladov'],[312,'','aliasov obchodníkov'],[12,'','porovnaných nastavení modelu']],
+      stats:[[24,'','kategórií'],[921,'','unikátnych označených príkladov'],[312,'','aliasov obchodníkov'],[10,'','porovnaných nastavení modelu']],
       features:['Vlastný textový klasifikátor Skynet: TF-IDF zo znakových n-gramov s lineárnym SVM alebo logistickou regresiou a kalibrovanými pravdepodobnosťami',
         'Poctivé vyhodnotenie: skupinové delenie na trénovaciu, validačnú a testovaciu časť, aby jeden obchod nebol na oboch stranách; macro-F1 a bootstrap interval spoľahlivosti',
         'Vie, kedy si nie je istý: prah istoty zvolený na validačných dátach pošle sporné prípady do „nie som si istý“ namiesto hádania',
         'Zadávanie bežným textom po rusky, slovensky alebo anglicky: pravidlá vytiahnu sumu, menu a dátum, model vyberie kategóriu',
         'Opravy od používateľov sa vracajú cez API a pridávajú sa do trénovacích dát',
         'Aplikácia v Expo pre Android aj web: koláčový graf podľa kategórií, týždenný stĺpcový graf, história; funguje offline v zariadení'],
-      how:'Mobilná aj webová aplikácia drží výdavky v zariadení a kategorizuje ich offline. Voliteľné Flask API spúšťa Skynet a vie analyzovať bankový výpis, rozobrať výdavok zadaný textom a prijať spätnú väzbu. Tréner porovná 12 nastavení modelu na skupinových validačných častiach, ponechá najlepšie podľa macro-F1, zvolí prah „nie som si istý“ a až potom model raz vyhodnotí na odloženej testovacej časti.'},
+      how:'Mobilná aj webová aplikácia drží výdavky v zariadení a kategorizuje ich offline. Voliteľné Flask API spúšťa Skynet a vie analyzovať bankový výpis, rozobrať výdavok zadaný textom a prijať spätnú väzbu. Tréner porovná 10 nastavení modelu na skupinových validačných častiach, ponechá najlepšie podľa macro-F1, zvolí prah „nie som si istý“ a až potom model raz vyhodnotí na odloženej testovacej časti.'},
   },
   p5:{acc:'#ff6b8a',repos:['heart-disease-ml'],
     stack:['Python','pandas','NumPy','scikit-learn','matplotlib','seaborn','Jupyter'],
@@ -1299,7 +1301,7 @@ const RES={
         'Get more data. With 918 patients the test set has only 230, so the accuracy estimate is wide (± 0.049). More patients would make both the model and its evaluation more reliable.'],
     sk:['Vyskúšať gradient boosting (LightGBM alebo XGBoost) popri náhodnom lese.',
         'Získať viac dát. Pri 918 pacientoch má test len 230, takže odhad presnosti je široký (± 0,049). Viac pacientov by spresnilo model aj jeho vyhodnotenie.']},
-  p6:{metric:['24','categories learned from 1 084 examples'],
+  p6:{metric:['0.43','macro-F1 on shops the model has never seen. When it is confident (23 % of expenses), it is right 86 % of the time.'],
     arch:{en:[[["Free text","“minul som 15 € na taxi”"],["Rules","amount, currency, date"],["TF-IDF","character n-grams"],["Linear model","calibrated"]],[["Confident?","threshold from validation"],["Category","or “not sure”"],["Expo app","Android and web"]]],
           sk:[[["Voľný text","„minul som 15 € na taxi“"],["Pravidlá","suma, mena, dátum"],["TF-IDF","znakové n-gramy"],["Lineárny model","kalibrovaný"]],[["Istota?","prah z validácie"],["Kategória","alebo „neviem“"],["Aplikácia Expo","Android a web"]]]},
     en:['Collect more training data, including real bank statements, instead of only examples I wrote myself.',
@@ -1322,7 +1324,7 @@ const RES={
           sk:[[["Hash router","#article/7/0/8"],["Mustache","šablóny"],["XMLHttpRequest","volania REST"],["Simulované REST API","v prehliadači"],["localStorage","dáta"]]]}},
 };
 const RES_UI={en:{r:'Results',a:'Architecture',d:'What I would do differently'},sk:{r:'Výsledky',a:'Architektúra',d:'Čo by som urobil inak'}};
-const RES_SK_METRIC={p1:'od nápadu po funkčného agenta, tím 4 ľudí',p5:'recall na teste: prehliadnutí 4 zo 127 chorých',p6:'kategórií naučených z 1 084 príkladov',p4:'distribútorov elektriny na celej Ukrajine',p7:'bodov za zadanie z AWT'};
+const RES_SK_METRIC={p1:'od nápadu po funkčného agenta, tím 4 ľudí',p5:'recall na teste: prehliadnutí 4 zo 127 chorých',p6:'macro-F1 na obchodoch, ktoré model nikdy nevidel. Keď si je istý (23 % výdavkov), má pravdu v 86 % prípadov.',p4:'distribútorov elektriny na celej Ukrajine',p7:'bodov za zadanie z AWT'};
 function resHtml(id){
   const r=RES[id]; if(!r) return '';
   const L=curLang(), u=RES_UI[L], diff=r[L];
