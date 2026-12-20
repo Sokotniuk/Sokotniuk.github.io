@@ -650,6 +650,7 @@
         <h3 data-i18n="p1.title">AI &amp; backend</h3>
         <p data-i18n="p1.text">A diagnostic AI assistant for production technicians: every number has an evidence ID, nothing is made up.</p>
         <div class="repos">
+          <a href="/magna-trace/" target="_blank" rel="noopener" data-i18n="p1.live">Try the recorded demo ↗</a>
           <a href="https://github.com/Sokotniuk/magna-trace" target="_blank" rel="noopener">magna-trace ↗</a>
           <a href="https://github.com/Sokotniuk/trace-demo-db" target="_blank" rel="noopener">trace-demo-db ↗</a>
         </div>
@@ -675,7 +676,7 @@
         <div class="meta" data-i18n="p4.meta">1 repository · Python · Telegram</div>
         <h3 data-i18n="p4.title">Electricity bot</h3>
         <p data-i18n="p4.text">A Telegram bot for power outage schedules: pick your queue, get today's and tomorrow's schedule and a warning before the lights go out.</p>
-        <div class="repos">
+        <div class="repos"><a href="https://t.me/elecktrickybot" target="_blank" rel="noopener" data-i18n="p4.live">Open the bot in Telegram ↗</a>
           <a href="https://github.com/Sokotniuk/Electricity_bot" target="_blank" rel="noopener">Electricity_bot ↗</a>
         </div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
@@ -913,9 +914,11 @@ const I18N={
     'p3.meta':'1 repository · coursework 100/100','p3.title':'Hardware',
     'p3.text':'Arduino Uno alarm clock: real-time clock, display, joystick, colour-coded modes, temperature and humidity.',
     'p6.live':'Try the demo ↗',
+    'p1.live':'Try the recorded demo ↗',
     'p7.meta':'My first website · AWT course · 40/40','p7.title':'Kraków vlog','p7.text':'My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is a vlog of our birthday trip to Kraków.','p7.live':'Open live demo ↗',
     'p6.meta':'My first ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.',
     'p5.meta':'Coursework · Artificial Intelligence · maximum score','p5.title':'Heart disease ML','p5.text':'A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.',
+    'p4.live':'Open the bot in Telegram ↗',
     'p4.meta':'1 repository · Python · Telegram','p4.title':'Electricity bot',
     'p4.text':'A Telegram bot for power outage schedules: pick your queue, get today\'s and tomorrow\'s schedule and a warning before the lights go out.',
     'stack.title':'what i can do',
@@ -959,9 +962,11 @@ const I18N={
     'p3.meta':'1 repozitár · semestrálna práca 100/100','p3.title':'Hardvér',
     'p3.text':'Budík na Arduino Uno: hodiny reálneho času, displej, joystick, farebné režimy, teplota a vlhkosť.',
     'p6.live':'Vyskúšať demo ↗',
+    'p1.live':'Vyskúšať nahraté demo ↗',
     'p7.meta':'Moja prvá webstránka · predmet AWT · 40/40','p7.title':'Vlog z Krakova','p7.text':'Moja prvá webstránka, vytvorená na predmet AWT a hodnotená 40/40: jednostránkový blog v čistom JavaScripte s vlastným routerom, článkami a komentármi cez REST API. Práve z nej vznikol nápad na toto portfólio. Teraz je to vlog z našej narodeninovej cesty do Krakova.','p7.live':'Otvoriť živé demo ↗',
     'p6.meta':'Môj prvý ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'Aplikácia na výdavky s mojím vlastným ML modelom, ktorý ich triedi do 24 kategórií. Napíš výdavok bežnými slovami a uvidíš, kam idú peniaze podľa kategórií aj týždňov.',
     'p5.meta':'Zadanie · Umelá inteligencia · maximálne hodnotenie','p5.title':'ML srdcových chorôb','p5.text':'Model strojového učenia, ktorý predpovedá srdcové ochorenie u 918 pacientov a prehliadne len 4 zo 127 chorých. Maximálne hodnotenie za projekt aj za jeho písomnú obhajobu.',
+    'p4.live':'Otvoriť bota v Telegrame ↗',
     'p4.meta':'1 repozitár · Python · Telegram','p4.title':'Electricity bot',
     'p4.text':'Telegram bot s rozpisom odstávok elektriny: vyberieš si skupinu, dostaneš rozpis na dnes a zajtra a upozornenie pred vypnutím prúdu.',
     'stack.title':'čo viem',
@@ -1187,7 +1192,7 @@ const PROJ={
         'Učenie bez učiteľa: zhlukovanie všetkých pacientov metódami k-means a Ward s analýzou siluety'],
       how:'Celé predspracovanie je v jednej Pipeline, takže krížová validácia nikdy nepustí informácie z validačných častí. Každý model som ladil podľa ROC AUC a vyhral náhodný les (CV AUC 0,933). Jeho prah som zvolil z predikcií mimo trénovacích častí a až potom som model raz vyhodnotil na 230 nových pacientoch: recall 0,969, precision 0,774, ROC AUC 0,923. Projekt aj jeho písomná obhajoba dostali maximálne hodnotenie.'},
   },
-  p1:{acc:'#5b8cff',repos:['magna-trace','trace-demo-db'],
+  p1:{acc:'#5b8cff',repos:['magna-trace','trace-demo-db'],live:'/magna-trace/',liveLabel:{en:'Try the recorded demo',sk:'Vyskúšať nahraté demo'},
     stack:['Python 3.12','FastAPI','React + TypeScript','Oracle','LLM tool-calling','Docker','pytest'],
     en:{meta:'MAGNA Hackathon Košice 2026 · built in 24 hours · team Codex’sFanClub',title:'MAGNA TRACE',
       lead:'An evidence-driven diagnostic assistant for production test and maintenance technicians. A technician asks in plain words, and gets facts straight from Oracle, where every number carries an evidence ID.',
@@ -1253,7 +1258,7 @@ const PROJ={
         'Farba RGB LED na prvý pohľad ukazuje aktuálny režim',
         'Vlastné ošetrenie zákmitov pre všetky štyri tlačidlá'],
       how:'Firmvér je stavový automat so šiestimi obrazovkami: hodiny, senzory, nastavenie času, dátumu a budíka a zvonenie. Tlačidlá aj joystick slúžia na pohyb v menu a zmenu hodnôt.'}},
-  p4:{acc:'#ffb020',repos:['Electricity_bot'],
+  p4:{acc:'#ffb020',repos:['Electricity_bot'],live:'https://t.me/elecktrickybot',liveLabel:{en:'Open the bot in Telegram',sk:'Otvoriť bota v Telegrame'},
     stack:['Python 3.13','pyTelegramBotAPI','SQLite','asyncio · aiohttp','LLM tool-calling','Groq API','pytest'],
     en:{meta:'Python · Telegram · AI',title:'Electricity bot',
       lead:'A Telegram bot for power outage schedules in every region of Ukraine. Write your city or address: an AI assistant finds your queue, then the bot warns you before the lights go out and before they come back.',
@@ -1348,7 +1353,7 @@ function renderBody(id){
       <div><h4>${u.f}</h4><ul class="pm-list">${t.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>
       <div><h4>${u.h}</h4><p class="pm-how">${t.how}</p>
         <h4>${u.s}</h4><div class="pm-tags">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
-        ${p.live?`<div class="pm-links" style="margin-top:22px"><a class="btn" href="${p.live}" target="_blank" rel="noopener">${u.l} ↗</a></div>`:''}
+        ${p.live?`<div class="pm-links" style="margin-top:22px"><a class="btn" href="${p.live}" target="_blank" rel="noopener">${p.liveLabel?p.liveLabel[curLang()]:u.l} ↗</a></div>`:''}
         ${p.repos.length?`<h4>${u.c}</h4><div class="pm-links">${p.repos.map(r=>`<a class="btn" href="https://github.com/Sokotniuk/${r}" target="_blank" rel="noopener">${r} ↗</a>`).join('')}</div>`:''}</div>
     </div>${resHtml(id)}`;
   pmCount.textContent=`0${ORDER.indexOf(id)+1} / 0${ORDER.length}`;
