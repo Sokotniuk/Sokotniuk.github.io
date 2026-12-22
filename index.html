@@ -742,14 +742,14 @@
       </article>
       <article class="card wide reveal" data-proj="p7" tabindex="0">
         <div class="fan">
-          <div class="shot"><div class="scr kv" style="background:url(krakow/fig/sukiennice.jpg) center/cover"></div></div>
-          <div class="shot"><div class="scr kv" style="background:url(krakow/fig/rynek-vecer.jpg) center 30%/cover"></div></div>
-          <div class="shot"><div class="scr kv" style="background:url(krakow/fig/marianska-hmla.jpg) center/cover"></div></div>
+          <div class="shot"><div class="scr kv" style="background:url(vlog/fig/sukiennice.jpg) center/cover"></div></div>
+          <div class="shot"><div class="scr kv" style="background:url(vlog/fig/rynek-vecer.jpg) center 30%/cover"></div></div>
+          <div class="shot"><div class="scr kv" style="background:url(vlog/fig/marianska-hmla.jpg) center/cover"></div></div>
         </div>
         <div class="meta" data-i18n="p7.meta">My first website · AWT course · 40/40</div>
-        <h3 data-i18n="p7.title">Kraków vlog</h3>
-        <p data-i18n="p7.text">My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is a vlog of our birthday trip to Kraków.</p>
-        <div class="repos"><a href="krakow/" target="_blank" rel="noopener" data-i18n="p7.live">Open live demo ↗</a></div>
+        <h3 data-i18n="p7.title">Personal vlog</h3>
+        <p data-i18n="p7.text">My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is my personal vlog, and its first story is our birthday trip to Kraków.</p>
+        <div class="repos"><a href="vlog/" target="_blank" rel="noopener" data-i18n="p7.live">Open live demo ↗</a></div>
         <span class="hint" data-i18n="open.hint">open project</span><button class="arrow" aria-label="Open project">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
       </article>
@@ -920,7 +920,7 @@ const I18N={
     'p6.live':'Try the demo ↗',
     'p5.live':'Try the demo ↗',
     'p1.live':'Try the recorded demo ↗',
-    'p7.meta':'My first website · AWT course · 40/40','p7.title':'Kraków vlog','p7.text':'My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is a vlog of our birthday trip to Kraków.','p7.live':'Open live demo ↗',
+    'p7.meta':'My first website · AWT course · 40/40','p7.title':'Personal vlog','p7.text':'My first website, built for the AWT course and graded 40/40: a single-page blog in plain JavaScript with my own router, articles and comments over a REST API. This is where the idea for this portfolio came from. Now it is my personal vlog, and its first story is our birthday trip to Kraków.','p7.live':'Open live demo ↗',
     'p6.meta':'My first ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'An expense tracker with my own ML model that sorts spending into 24 categories. Type an expense in plain words and see where your money goes by category and by week.',
     'p5.meta':'Coursework · Artificial Intelligence · maximum score','p5.title':'Heart disease ML','p5.text':'A machine-learning model that predicts heart disease for 918 patients and misses only 4 of 127 sick ones. Maximum score for the project and for its written defence.',
     'p4.live':'Open the bot in Telegram ↗',
@@ -969,7 +969,7 @@ const I18N={
     'p6.live':'Vyskúšať demo ↗',
     'p5.live':'Vyskúšať demo ↗',
     'p1.live':'Vyskúšať nahraté demo ↗',
-    'p7.meta':'Moja prvá webstránka · predmet AWT · 40/40','p7.title':'Vlog z Krakova','p7.text':'Moja prvá webstránka, vytvorená na predmet AWT a hodnotená 40/40: jednostránkový blog v čistom JavaScripte s vlastným routerom, článkami a komentármi cez REST API. Práve z nej vznikol nápad na toto portfólio. Teraz je to vlog z našej narodeninovej cesty do Krakova.','p7.live':'Otvoriť živé demo ↗',
+    'p7.meta':'Moja prvá webstránka · predmet AWT · 40/40','p7.title':'Osobný vlog','p7.text':'Moja prvá webstránka, vytvorená na predmet AWT a hodnotená 40/40: jednostránkový blog v čistom JavaScripte s vlastným routerom, článkami a komentármi cez REST API. Práve z nej vznikol nápad na toto portfólio. Teraz je to môj osobný vlog a jeho prvý príbeh je naša narodeninová cesta do Krakova.','p7.live':'Otvoriť živé demo ↗',
     'p6.meta':'Môj prvý ML model · Python · React Native','p6.title':'Expense Analyzer','p6.text':'Aplikácia na výdavky s mojím vlastným ML modelom, ktorý ich triedi do 24 kategórií. Napíš výdavok bežnými slovami a uvidíš, kam idú peniaze podľa kategórií aj týždňov.',
     'p5.meta':'Zadanie · Umelá inteligencia · maximálne hodnotenie','p5.title':'ML srdcových chorôb','p5.text':'Model strojového učenia, ktorý predpovedá srdcové ochorenie u 918 pacientov a prehliadne len 4 zo 127 chorých. Maximálne hodnotenie za projekt aj za jeho písomnú obhajobu.',
     'p4.live':'Otvoriť bota v Telegrame ↗',
@@ -1129,28 +1129,28 @@ document.getElementById('mail').addEventListener('click',()=>{
 
 /* ================= project details ================= */
 const PROJ={
-  p7:{acc:'#a593d4',repos:[],live:'krakow/',
+  p7:{acc:'#a593d4',repos:[],live:'vlog/',
     stack:['JavaScript (ES modules)','XMLHttpRequest','REST API','Mustache','localStorage','HTML / CSS'],
-    en:{meta:'My first website · AWT course · TUKE · 40/40 points',title:'Kraków vlog',
-      lead:'My very first website. I built it for the AWT course as a single-page app in plain JavaScript, without a framework, and got the full 40/40 points. This project is where the idea for this portfolio site was born. Now it is a vlog of the trip to Kraków where my friends and I celebrated our birthdays.',
-      stats:[[40,'/40','points for the assignment'],[8,'','routes in my own hash router'],[8,'','REST API calls: CRUD, comments, upload'],[2,'','languages: Slovak and English']],
-      features:['My own hash router with parameters, like #article/7/0/8, and templates rendered with Mustache',
+    en:{meta:'My first website · AWT course · TUKE · 40/40 points',title:'Personal vlog',
+      lead:'My very first website. I built it for the AWT course as a single-page app in plain JavaScript, without a framework, and got the full 40/40 points. This project is where the idea for this portfolio site was born. Now it is my personal vlog. Its first story is the trip to Kraków where my friends and I celebrated our birthdays.',
+      stats:[[40,'/40','points for the assignment'],[10,'','routes in my own hash router'],[8,'','REST API calls: CRUD, comments, upload'],[2,'','languages: Slovak and English']],
+      features:['My own hash router with parameters, like #article/7, and templates rendered with Mustache',
         'Articles with pagination: list, detail, add, edit and delete through a REST API with XMLHttpRequest, plus image upload',
         'Comments under every article with their own pagination',
-        'Visitor opinions form saved in localStorage',
+        'Guest book saved in localStorage',
         'Roles guest, user and admin; the original used Google Sign-In and recognised the admin by a SHA-256 hash of the e-mail',
-        'Slovak and English, dark theme, parallax background, print stylesheet; article HTML is cleaned against XSS'],
-      how:'The original talked to the faculty REST API, which works only inside the TUKE network. For this public demo I wrote a small fake server in the browser: it replaces XMLHttpRequest, answers the same endpoints and keeps the data in localStorage, so the original router, forms and comments run unchanged. Google sign-in is replaced by demo buttons.'},
-    sk:{meta:'Moja prvá webstránka · predmet AWT · TUKE · 40/40 bodov',title:'Vlog z Krakova',
-      lead:'Moja úplne prvá webstránka. Vytvoril som ju na predmet AWT ako jednostránkovú aplikáciu v čistom JavaScripte bez frameworku a dostal som za ňu plných 40/40 bodov. Práve z tohto projektu sa zrodil nápad na toto portfólio. Teraz je z nej vlog z výletu do Krakova, kde sme s kamarátmi oslávili narodeniny.',
-      stats:[[40,'/40','bodov za zadanie'],[8,'','ciest vo vlastnom hash routeri'],[8,'','volaní REST API: CRUD, komentáre, upload'],[2,'','jazyky: slovenčina a angličtina']],
-      features:['Vlastný hash router s parametrami, napríklad #article/7/0/8, a šablóny cez Mustache',
+        'Slovak and English, dark theme, print stylesheet; article HTML is cleaned against XSS'],
+      how:'The original talked to the faculty REST API, which works only inside the TUKE network. For this public demo I wrote a small fake server in the browser: it replaces XMLHttpRequest, answers the same endpoints and keeps the data in localStorage, so the router, forms and comments from the assignment keep working. Google sign-in is replaced by demo buttons.'},
+    sk:{meta:'Moja prvá webstránka · predmet AWT · TUKE · 40/40 bodov',title:'Osobný vlog',
+      lead:'Moja úplne prvá webstránka. Vytvoril som ju na predmet AWT ako jednostránkovú aplikáciu v čistom JavaScripte bez frameworku a dostal som za ňu plných 40/40 bodov. Práve z tohto projektu sa zrodil nápad na toto portfólio. Teraz je to môj osobný vlog. Jeho prvý príbeh je výlet do Krakova, kde sme s kamarátmi oslávili narodeniny.',
+      stats:[[40,'/40','bodov za zadanie'],[10,'','ciest vo vlastnom hash routeri'],[8,'','volaní REST API: CRUD, komentáre, upload'],[2,'','jazyky: slovenčina a angličtina']],
+      features:['Vlastný hash router s parametrami, napríklad #article/7, a šablóny cez Mustache',
         'Články so stránkovaním: zoznam, detail, pridanie, úprava a mazanie cez REST API s XMLHttpRequest, aj nahrávanie obrázkov',
         'Komentáre pod každým článkom s vlastným stránkovaním',
-        'Formulár názorov návštevníkov uložený v localStorage',
+        'Návštevná kniha uložená v localStorage',
         'Roly hosť, používateľ a admin; originál používal Google Sign-In a admina spoznal podľa SHA-256 hashu e-mailu',
-        'Slovenčina a angličtina, tmavá téma, paralaxové pozadie, štýl pre tlač; HTML článkov sa čistí proti XSS'],
-      how:'Originál komunikoval s REST API fakulty, ktoré funguje len v sieti TUKE. Pre toto verejné demo som napísal malý falošný server v prehliadači: nahrádza XMLHttpRequest, odpovedá na rovnaké endpointy a dáta drží v localStorage, takže pôvodný router, formuláre a komentáre bežia bez zmien. Prihlásenie cez Google nahradili demo tlačidlá.'},
+        'Slovenčina a angličtina, tmavá téma, štýl pre tlač; HTML článkov sa čistí proti XSS'],
+      how:'Originál komunikoval s REST API fakulty, ktoré funguje len v sieti TUKE. Pre toto verejné demo som napísal malý falošný server v prehliadači: nahrádza XMLHttpRequest, odpovedá na rovnaké endpointy a dáta drží v localStorage, takže router, formuláre a komentáre zo zadania fungujú ďalej. Prihlásenie cez Google nahradili demo tlačidlá.'},
   },
   p6:{acc:'#3ddc97',repos:['expense-analyzer'],live:'https://sokotniuk.github.io/expense-analyzer/',
     stack:['Python','scikit-learn','Flask','pandas','React Native · Expo','JavaScript','pytest'],
@@ -1554,24 +1554,24 @@ const SCENES={
     });
     return Promise.all([sens,clock,modes]);
   },
-  /* Kraków vlog: hash router in the address bar, photos, fake REST API log */
+  /* Personal vlog: hash router in the address bar, photos, fake REST API log */
   p7:(a,b,c,tok)=>{
     a.classList.add('kv'); b.classList.add('kv'); c.classList.add('kv');
-    const ROUTES=[['#welcome','Vitajte'],['#articles','Články · strana 1 z 1'],['#article/3/0/8','Mariánsky kostol v hmle'],['#artEdit/3/0/8','Úprava článku'],['#opinions','Názory návštevníkov']];
+    const ROUTES=[['#welcome','Ahoj, som Nikita.'],['#trip/krakov-2026','Krakov'],['#article/3','Mariánsky kostol v hmle'],['#artEdit/3','Úprava príbehu'],['#opinions','Návštevná kniha']];
     const router=loop(tok,async()=>{
-      a.innerHTML='<div class="hwlab" style="margin:0 0 10px;color:#b9addf">HASH ROUTER</div><div class="kvbar"><span>krakow/</span><b></b></div><div class="kvpage"></div>';
+      a.innerHTML='<div class="hwlab" style="margin:0 0 10px;color:#b9addf">HASH ROUTER</div><div class="kvbar"><span>vlog/</span><b></b></div><div class="kvpage"></div>';
       const bar=a.querySelector('.kvbar b'), page=a.querySelector('.kvpage');
       for(const [h,t] of ROUTES){ bar.textContent=''; await typeIn(bar,h,tok,40); page.textContent=t; page.classList.remove('kvin'); void page.offsetWidth; page.classList.add('kvin'); await wait(1300,tok); }
     });
     const PH=['rynek-vecer','sukiennice','marianska-hmla','motokary','sushi','divadlo'];
     const photos=loop(tok,async()=>{
       for(const n of PH){
-        const im=el('div','kvph'); im.style.backgroundImage=`url(krakow/fig/${n}.jpg)`; b.appendChild(im);
+        const im=el('div','kvph'); im.style.backgroundImage=`url(vlog/fig/${n}.jpg)`; b.appendChild(im);
         await wait(40,tok); im.classList.add('on'); await wait(1800,tok);
         [...b.querySelectorAll('.kvph')].slice(0,-1).forEach(x=>x.remove());
       }
     });
-    const REQ=[['GET','/article?tag=krakowVlog-ns&max=20',200],['GET','/article/3',200],['GET','/article/3/comment?offset=0&max=10',200],['POST','/article/3/comment',201],['PUT','/article/3',200],['POST','/fileUpload',200],['DELETE','/article/9',204]];
+    const REQ=[['GET','/article?tag=vlog-ns&max=20',200],['GET','/article/3',200],['GET','/article/3/comment?offset=0&max=10',200],['POST','/article/3/comment',201],['PUT','/article/3',200],['POST','/fileUpload',200],['DELETE','/article/9',204]];
     const net=loop(tok,async()=>{
       c.innerHTML='<div class="hwlab" style="margin:0 0 8px;color:#b9addf">FAKE REST API · localStorage</div><div class="kvlog"></div>';
       const log=c.querySelector('.kvlog');

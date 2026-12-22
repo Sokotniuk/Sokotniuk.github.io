@@ -1,0 +1,209 @@
+/* Цвета взяты с ночных фото Кракова: холодный туман, кирпич костёла, жёлтые фонари. */
+:root {
+    --bg: #e4e9ed;
+    --surface: #f3f6f8;
+    --ink: #16202a;
+    --muted: #51606d;
+    --line: #bfcad2;
+    --accent: #96381e;
+    --on-accent: #ffffff;
+    --danger: #b3261e;
+    color-scheme: light;
+}
+body.dark {
+    --bg: #10171e;
+    --surface: #1a242e;
+    --ink: #e8edf0;
+    --muted: #a2b1bd;
+    --line: #33424f;
+    --accent: #f0b557;
+    --on-accent: #1b1406;
+    --danger: #ff8a7a;
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "Bricolage Grotesque", "Segoe UI", sans-serif;
+}
+
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 750; letter-spacing: -0.03em; }
+h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: 1.05rem; }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+img, video { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+[hidden], .hiddenElm { display: none !important; }
+
+.topbar, main > *, footer { padding-inline: clamp(1rem, 4vw, 3.5rem); }
+
+/* ---------- верх ---------- */
+.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 2rem;
+    padding-block: 0.8rem;
+}
+.brand { color: var(--ink); font-weight: 750; font-size: 1.2rem; letter-spacing: -0.02em; text-decoration: none; }
+#mainNav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+#mainNav a { color: var(--muted); text-decoration: none; padding: 0.5rem 0; }
+#mainNav a:hover { color: var(--ink); }
+#mainNav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+#pageSettings { display: flex; gap: 0.25rem; margin-left: auto; }
+#pageSettings button {
+    min-width: 2.75rem; min-height: 2.75rem;
+    border: 0; border-radius: 6px; background: none;
+    color: var(--ink); font: inherit; cursor: pointer;
+}
+#pageSettings button:hover { background: var(--surface); }
+
+/* ---------- обложка: небо с фото продолжается вверх под текст ---------- */
+main > .hero { padding: 0; background: #0b0a10; color: #f4f1ea; overflow: hidden; }
+.heroText { padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 4vw, 3.5rem) 0; position: relative; z-index: 1; }
+.heroText h1 { font-size: clamp(2.8rem, 9.5vw, 7.5rem); letter-spacing: -0.04em; }
+.heroText p { max-width: 34rem; margin: 1.2rem 0 0; font-size: 1.2rem; line-height: 1.5; color: #d9d5cf; }
+.heroPhoto { display: block; margin-top: clamp(-3rem, -3vw, -0.5rem); }
+.heroPhoto img {
+    width: 100%;
+    max-height: 85vh;
+    object-fit: cover;
+    object-position: 50% 75%;
+    mask-image: linear-gradient(transparent, #000 30%);
+}
+
+/* ---------- поездка по дням ---------- */
+.trip { padding-block: clamp(3rem, 7vw, 6rem) 0; }
+.tripPage { padding-top: clamp(2rem, 5vw, 4rem); }
+.tripHead { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0.4rem 1.5rem; margin-bottom: 2.5rem; }
+.tripHead h1, .tripHead h2 { font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 750; letter-spacing: -0.035em; }
+.tripHead h2 a { color: inherit; text-decoration: none; }
+.tripHead h2 a:hover { color: var(--accent); }
+.tripRange { margin: 0; color: var(--accent); font-size: 1.15rem; font-weight: 600; }
+.tripIntro { grid-column: 1 / -1; margin: 0; max-width: 38rem; font-size: 1.15rem; }
+
+.day { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.dayDate { margin: 0; display: flex; flex-direction: column; color: var(--muted); line-height: 1.35; }
+.dayDate b { font-size: 4.5rem; line-height: 0.85; margin-bottom: 0.7rem; font-weight: 750; letter-spacing: -0.05em; color: var(--ink); }
+.dayPosts { display: flex; flex-wrap: wrap; gap: 1.75rem 1.25rem; min-width: 0; }
+/* ширина карточки = ширина фото, само фото не обрезается */
+.shot { width: min-content; color: var(--ink); text-decoration: none; }
+.shot img { height: 18rem; width: auto; max-width: none; border-radius: 4px; background: var(--surface); }
+.shot strong { display: block; margin-top: 0.6rem; font-weight: 600; line-height: 1.3; }
+.shot:hover strong { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+.shotText { width: 11rem; align-self: flex-start; }
+.shotText strong { margin-top: 0; font-size: 1.25rem; }
+
+/* ---------- записи без поездки ---------- */
+.others { padding-top: clamp(3rem, 6vw, 5rem); }
+.others h2 { margin-bottom: 1rem; }
+.otherPost {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 2rem;
+    padding: 1rem 0; border-top: 1px solid var(--line);
+    color: var(--ink); text-decoration: none; font-size: 1.15rem;
+}
+.otherPost:last-child { border-bottom: 1px solid var(--line); }
+.otherPost > span { color: var(--muted); font-size: 1rem; }
+.otherPost:hover strong { color: var(--accent); }
+
+/* ---------- обычные страницы ---------- */
+main > .page { padding-block: clamp(2rem, 5vw, 4rem) 0; }
+.page > p, .articleContent > p { max-width: 40rem; }
+.page > h1 { margin-bottom: 1.5rem; }
+.about > p { font-size: 1.2rem; }
+.aboutLinks { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+.meta { color: var(--muted); margin: 0.35rem 0 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-bottom: 1rem; }
+.filters a { padding: 0.5rem 0; color: var(--muted); text-decoration: none; }
+.filters a:hover { color: var(--ink); }
+.filters a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+
+.story { display: grid; grid-template-columns: 15rem minmax(0, 40rem); gap: 1.75rem; padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.storyPhoto img { max-height: 13rem; width: auto; border-radius: 4px; }
+.story h2 a { color: var(--ink); text-decoration: none; }
+.story h2 a:hover { color: var(--accent); }
+.story p:last-child { margin-bottom: 0; }
+
+/* ---------- запись ---------- */
+.post > .meta { margin: 0 0 0.6rem; }
+.post > h1 { max-width: 18ch; }
+/* фото целиком: вертикальные не шире, чем нужно, и помещаются на экран */
+.postCover, .articleContent img, .articleContent video {
+    width: auto; max-width: 100%; max-height: min(80vh, 46rem);
+    border-radius: 4px; margin: 1.75rem 0;
+}
+.articleContent { font-size: 1.15rem; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 0 1rem; color: var(--muted); }
+.articleButtons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+
+main > .neighbours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-top: 2.5rem; }
+.neighbours a { color: var(--ink); text-decoration: none; max-width: 20rem; }
+.neighbours .next { margin-left: auto; text-align: right; }
+.neighbours span { display: block; color: var(--muted); }
+.neighbours a:hover strong { color: var(--accent); }
+
+.comment, .opinion { max-width: 40rem; padding: 1rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.comment h3 i { font-style: normal; font-weight: 400; color: var(--muted); }
+.comment p { margin: 0.3rem 0 0; }
+.opinion img { max-height: 16rem; margin: 0.8rem 0; }
+#commentsContainer h2 { margin-bottom: 1rem; }
+.pagination { display: flex; gap: 1.5rem; padding-top: 1.5rem; }
+
+/* ---------- кнопки и формы ---------- */
+.linkAsButton {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem;
+    border: 0; border-radius: 6px;
+    background: var(--accent); color: var(--on-accent);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.linkAsButton:hover { filter: brightness(1.12); }
+.linkAsButton:disabled { opacity: 0.5; cursor: wait; }
+.quiet { background: var(--surface); color: var(--ink); }
+.linkDanger { background: none; color: var(--danger); box-shadow: inset 0 0 0 1px currentColor; }
+.textButton { border: 0; padding: 0.6rem 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+
+.articleForm { max-width: 40rem; }
+.articleForm label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.articleForm input:not([type="radio"]):not([type="file"]), .articleForm textarea, .articleForm select {
+    width: 100%; padding: 0.6rem 0.75rem;
+    border: 1px solid var(--muted); border-radius: 6px;
+    background: var(--surface); color: var(--ink); font: inherit;
+}
+.articleForm :user-invalid { border-color: var(--danger); }
+.articleForm fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+.favChoice { display: flex; gap: 0.6rem; align-items: baseline; }
+.articleForm .favChoice label { font-weight: 400; padding: 0.35rem 0; margin: 0; }
+.formStatus { color: var(--danger); font-weight: 600; }
+.formStatus:empty { display: none; }
+
+/* роли из задания */
+body:not([data-role="admin"]) .adminOnly,
+body[data-role="guest"] .signedInOnly,
+body:not([data-role="guest"]) .guestOnly { display: none !important; }
+
+/* ---------- низ ---------- */
+footer { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); }
+footer > p { margin: 0 0 0.5rem; }
+#demoPanel { max-width: 40rem; color: var(--muted); }
+#demoPanel summary { cursor: pointer; padding: 0.5rem 0; }
+#SignInButton { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+@media (max-width: 760px) {
+    .topbar { gap: 0 1rem; }
+    #mainNav { order: 3; width: 100%; gap: 0 0.85rem; font-size: 0.97rem; }
+    .day { grid-template-columns: 1fr; gap: 1rem; }
+    .dayDate { flex-direction: row; align-items: baseline; gap: 0.6rem; }
+    .dayDate b { font-size: 3rem; margin: 0; }
+    /* две колонки, фото целиком */
+    .dayPosts { display: block; columns: 2; column-gap: 0.9rem; }
+    .shot { display: block; width: auto; break-inside: avoid; margin-bottom: 1.2rem; }
+    .shot img { width: 100%; height: auto; }
+    .story { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+    .story h2 { font-size: 1.2rem; }
+}

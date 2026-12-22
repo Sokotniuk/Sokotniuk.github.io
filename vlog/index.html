@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikitov vlog</title>
+    <meta name="description" content="Osobný vlog Nikitu Sokotniuka: cesty, projekty a dni, ktoré stoja za zapamätanie.">
+    <meta property="og:title" content="Nikitov vlog">
+    <meta property="og:description" content="Cesty, projekty a dni, ktoré stoja za zapamätanie.">
+    <meta property="og:image" content="https://sokotniuk.github.io/vlog/fig/sukiennice.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+    <!-- записи и демо-сервер вместо API факультета: грузятся раньше остальных скриптов -->
+    <script src="js/posts.js"></script>
+    <script src="js/mockApi.js"></script>
+    <link rel="stylesheet" href="screenStyle.css" media="screen">
+    <link rel="stylesheet" href="printStyle.css" media="print">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="#welcome" class="brand">Nikitov vlog</a>
+        <nav id="mainNav">
+            <a href="#welcome">Domov</a>
+            <a href="#articles">Príbehy</a>
+            <a href="#about">O mne</a>
+            <a href="#opinions">Návštevná kniha</a>
+            <a href="#artInsert" class="adminOnly">Pridať príbeh</a>
+        </nav>
+        <div id="pageSettings">
+            <button type="button" id="btLang" aria-label="Slovenčina / English">EN</button>
+            <button type="button" id="btTheme" aria-label="Tmavý režim">&#9790;</button>
+        </div>
+    </header>
+
+    <!-- сюда роутер вставляет страницы -->
+    <main id="router-view"></main>
+
+    <footer>
+        <p><a href="https://sokotniuk.github.io">Nikita Sokotniuk – portfólio</a></p>
+        <!-- демо-режим из задания AWT: роли и редактирование -->
+        <details id="demoPanel">
+            <summary>Demo režim</summary>
+            <p>Stránka vznikla ako zadanie z predmetu AWT (40/40). Môžete si vyskúšať písanie príbehov a komentárov. Zmeny uvidíte len vy, ukladajú sa vo vašom prehliadači.</p>
+            <div id="SignInButton">
+                <button type="button" class="linkAsButton" onclick="demoSignIn('admin')">Prihlásiť sa ako autor</button>
+                <button type="button" class="linkAsButton" onclick="demoSignIn('user')">Prihlásiť sa ako čitateľ</button>
+            </div>
+            <div id="SignedIn" class="hiddenElm">
+                <span>Ste prihlásený ako</span> <strong id="userName"></strong> (<span id="userRole"></span>)
+                <button type="button" class="linkAsButton" onclick="signOut()">Odhlásiť sa</button>
+            </div>
+            <button type="button" class="textButton" onclick="resetDemo()">Obnoviť demo</button>
+        </details>
+    </footer>
+
+    <!-- шаблон: главная -->
+    <script id="template-welcome" type="text/template">
+        <section class="hero">
+            <div class="heroText">
+                <h1>Ahoj, som Nikita.</h1>
+                <p>Študujem v Košiciach, staviam AI projekty a rád cestujem. Sem si ukladám dni, na ktoré nechcem zabudnúť.</p>
+            </div>
+            <a href="#trip/{{cover.id}}" class="heroPhoto"><img src="{{cover.cover}}" alt=""></a>
+        </section>
+
+        {{#trips}}
+        <section class="trip">
+            <header class="tripHead">
+                <h2><a href="{{link}}">{{title}}</a></h2>
+                <p class="tripRange">{{range}}</p>
+                <p class="tripIntro">{{intro}}</p>
+            </header>
+            {{> days}}
+        </section>
+        {{/trips}}
+
+        {{#hasOthers}}
+        <section class="others">
+            <h2>Mimo ciest</h2>
+            {{#others}}
+            <a href="{{link}}" class="otherPost"><strong>{{title}}</strong><span><span>{{category}}</span>, {{date}}</span></a>
+            {{/others}}
+        </section>
+        {{/hasOthers}}
+    </script>
+
+    <!-- часть шаблона: дни поездки с фото (фото целиком, без обрезки) -->
+    <script id="template-days" type="text/template">
+        {{#days}}
+        <div class="day">
+            <p class="dayDate"><b>{{number}}</b><span>{{month}}</span><span>{{name}}</span></p>
+            <div class="dayPosts">
+                {{#posts}}
+                <a href="{{link}}" class="shot{{^imageLink}} shotText{{/imageLink}}">
+                    {{#imageLink}}<img src="{{imageLink}}" alt="">{{/imageLink}}
+                    <strong>{{title}}</strong>
+                </a>
+                {{/posts}}
+            </div>
+        </div>
+        {{/days}}
+    </script>
+
+    <!-- шаблон: страница поездки -->
+    <script id="template-trip" type="text/template">
+        <section class="trip tripPage">
+            <header class="tripHead">
+                <h1>{{title}}</h1>
+                <p class="tripRange">{{range}}</p>
+                <p class="tripIntro">{{intro}}</p>
+            </header>
+            {{> days}}
+        </section>
+    </script>
+
+    <!-- шаблон: соседние записи поездки -->
+    <script id="template-neighbours" type="text/template">
+        {{#prev}}<a href="{{link}}" class="prev"><span>Predtým</span><strong>{{title}}</strong></a>{{/prev}}
+        {{#next}}<a href="{{link}}" class="next"><span>Potom</span><strong>{{title}}</strong></a>{{/next}}
+    </script>
+
+    <!-- шаблон: обо мне -->
+    <script id="template-about" type="text/template">
+        <section class="page about">
+            <h1>O mne</h1>
+            <p>Volám sa Nikita Sokotniuk. Pochádzam z Kryvého Rihu na Ukrajine a žijem v Košiciach, kde na TUKE študujem Inteligentné systémy.</p>
+            <p>Najradšej staviam AI agentov, trénujem modely a robím pekné rozhrania. Mimo kódu mám rád šport a cestovanie.</p>
+            <p>Tento vlog je o tom druhom: o cestách, ľuďoch a dňoch, ktoré stoja za zapamätanie. O práci a projektoch píšem v portfóliu.</p>
+            <p class="aboutLinks">
+                <a href="https://sokotniuk.github.io" class="linkAsButton">Portfólio</a>
+                <a href="https://t.me/neki905" class="linkAsButton">Telegram</a>
+                <a href="https://github.com/Sokotniuk" class="linkAsButton">GitHub</a>
+            </p>
+        </section>
+    </script>
+
+    <script id="template-loading" type="text/template">
+        <section class="page">
+            <p class="loading">Načítavam…</p>
+        </section>
+    </script>
+
+    <!-- шаблон: список записей -->
+    <script id="template-articles" type="text/template">
+        <section class="page">
+            <h1>Príbehy</h1>
+
+            {{^scopeAll}}
+            <nav class="filters" aria-label="Rubriky">
+                {{#filters}}<a href="{{link}}"{{#current}} aria-current="page"{{/current}}>{{name}}</a>{{/filters}}
+            </nav>
+            {{/scopeAll}}
+
+            <div class="storyList">
+                {{#articles}}
+                <article class="story">
+                    <a href="{{detailLink}}" class="storyPhoto" tabindex="-1" aria-hidden="true">{{#imageLink}}<img src="{{imageLink}}" alt="">{{/imageLink}}</a>
+                    <div>
+                        <h2><a href="{{detailLink}}">{{title}}</a></h2>
+                        <p class="meta"><span>{{category}}</span>, {{dateCreated}}</p>
+                        <p>{{excerpt}}</p>
+                    </div>
+                </article>
+                {{/articles}}
+            </div>
+
+            {{^articles}}
+            <p>V tejto rubrike zatiaľ nič nie je.</p>
+            {{/articles}}
+
+            {{#hasPages}}
+            <nav class="pagination">
+                {{#prevLink}}<a href="{{prevLink}}">&laquo; Novšie</a>{{/prevLink}}
+                <span><span>Strana</span> {{currPage}} <span>z</span> {{pageCount}}</span>
+                {{#nextLink}}<a href="{{nextLink}}">Staršie &raquo;</a>{{/nextLink}}
+            </nav>
+            {{/hasPages}}
+        </section>
+    </script>
+
+    <!-- шаблон: одна запись -->
+    <script id="template-article" type="text/template">
+        <article class="page post">
+            <p class="meta">{{#tripLink}}<a href="{{tripLink}}">{{tripTitle}}</a>{{/tripLink}}{{^tripLink}}<span>{{category}}</span>{{/tripLink}}, {{dateCreated}}</p>
+            <h1>{{title}}</h1>
+            {{#imageLink}}<img class="postCover" src="{{imageLink}}" alt="{{title}}">{{/imageLink}}
+            <div class="articleContent">{{{contentHtml}}}</div>
+            <p class="tags">{{#tags}}<span>{{.}}</span> {{/tags}}</p>
+
+            <p class="articleButtons adminOnly">
+                {{#isOwn}}
+                <a href="{{editLink}}" class="linkAsButton">Upraviť</a>
+                <button type="button" id="btCopyCode" class="linkAsButton">Kopírovať kód pre posts.js</button>
+                <a href="{{deleteLink}}" class="linkAsButton linkDanger">Vymazať príbeh</a>
+                {{/isOwn}}
+            </p>
+        </article>
+        <nav id="neighbours" class="neighbours" aria-label="Ďalšie príbehy z cesty"></nav>
+
+        <!-- сюда грузятся комментарии -->
+        <section id="commentsContainer" class="page">
+            <p>Načítavam komentáre…</p>
+        </section>
+    </script>
+
+    <script id="template-comments" type="text/template">
+        <h2><span>Komentáre</span> ({{totalCount}})</h2>
+
+        {{#comments}}
+        <article class="comment">
+            <h3>{{author}} <i>({{dateCreated}})</i></h3>
+            <p>{{text}}</p>
+        </article>
+        {{/comments}}
+
+        {{^comments}}
+        <p>K tomuto článku zatiaľ nie sú žiadne komentáre.</p>
+        {{/comments}}
+
+        {{#hasPages}}
+        <nav class="pagination">
+            {{#prevLink}}<a href="{{prevLink}}">&laquo; Predchádzajúce</a>{{/prevLink}}
+            <span><span>Komentáre – strana</span> {{currPage}} <span>z</span> {{pageCount}}</span>
+            {{#nextLink}}<a href="{{nextLink}}">Ďalšie &raquo;</a>{{/nextLink}}
+        </nav>
+        {{/hasPages}}
+
+        <p class="signedInOnly"><button type="button" id="btShowCommentForm" class="linkAsButton">Pridať komentár</button></p>
+        <p class="guestOnly">Komentovať sa dá v demo režime, nájdete ho v pätičke stránky.</p>
+
+        <!-- форма комментария (скрыта до Add Comment) -->
+        <form id="commentForm" class="articleForm" hidden>
+            <p>
+                <label for="commentAuthor">Vaše meno:</label>
+                <input type="text" id="commentAuthor" name="commentAuthor" maxlength="100" placeholder="napr. Jana">
+            </p>
+            <p>
+                <label for="commentText">Komentár:</label><br>
+                <textarea id="commentText" name="commentText" rows="4" cols="50" required></textarea>
+            </p>
+            <p class="formStatus"></p>
+            <p>
+                <button type="submit" class="linkAsButton">Odoslať komentár</button>
+                <button type="button" id="btCancelComment" class="linkAsButton">Zrušiť</button>
+            </p>
+        </form>
+    </script>
+
+    <script id="template-article-form" type="text/template">
+        <section class="page">
+            <h1>{{formTitle}}</h1>
+
+            <form id="articleForm" class="articleForm">
+                <p>
+                    <label for="title">Názov:</label>
+                    <input type="text" id="title" name="title" value="{{title}}" maxlength="100" required>
+                </p>
+                <p>
+                    <label for="author">Autor:</label>
+                    <input type="text" id="author" name="author" value="{{author}}" maxlength="100" placeholder="napr. Nikita Sokotniuk">
+                </p>
+                <p>
+                    <label for="category">Rubrika:</label>
+                    <select id="category" name="category">
+                        <option value="cesty"{{#is_cesty}} selected{{/is_cesty}}>Cesty</option>
+                        <option value="projekty"{{#is_projekty}} selected{{/is_projekty}}>Projekty</option>
+                        <option value="zapisky"{{#is_zapisky}} selected{{/is_zapisky}}>Zápisky</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="imageLink">URL obrázka:</label>
+                    <input type="text" id="imageLink" name="imageLink" value="{{imageLink}}" placeholder="fig/foto.jpg">
+                </p>
+                <p>
+                    <button type="button" id="btShowFileUpload" class="linkAsButton">Nahrať obrázok</button>
+                </p>
+
+                <!-- загрузка картинки на сервер -->
+                <fieldset class="hiddenElm" id="fsetFileUpload">
+                    <legend>Nahranie obrázka</legend>
+                    <input type="file" id="flElm" name="file" accept="image/jpeg, image/png">
+                    <button type="button" id="btFileUpload" class="linkAsButton">Odoslať obrázok na server</button>
+                    <button type="button" id="btCancelFileUpload" class="linkAsButton">Zrušiť nahrávanie</button>
+                </fieldset>
+
+                <p>
+                    <label for="content">Obsah článku (text alebo HTML):</label><br>
+                    <textarea id="content" name="content" rows="12" cols="60" required>{{content}}</textarea>
+                </p>
+                <p>
+                    <label for="tags">Kľúčové slová (oddelené čiarkou):</label>
+                    <input type="text" id="tags" name="tags" value="{{tagsText}}" placeholder="napr. hory, zima">
+                </p>
+                <p>
+                    <button type="submit" class="linkAsButton">{{submitBtTitle}}</button>
+                    <button type="reset" class="linkAsButton">Vymazať formulár</button>
+                    <a href="{{backLink}}" class="linkAsButton">Zrušiť</a>
+                </p>
+            </form>
+        </section>
+    </script>
+
+    <script id="template-favArticles" type="text/template">
+        <legend>Ktorý príbeh sa vám páčil najviac?</legend>
+        {{#articles}}
+        <div class="favChoice" style="--i: {{index}}">
+            <input type="radio" id="favArt{{id}}" name="favArticle" value="{{id}}">
+            <label for="favArt{{id}}">{{title}}</label>
+        </div>
+        {{/articles}}
+        {{^articles}}
+        <p>Na blogu zatiaľ nie sú žiadne články.</p>
+        {{/articles}}
+    </script>
+
+    <script id="template-noAccess" type="text/template">
+        <section class="page">
+            <h1>Prístup zamietnutý</h1>
+            <p>Táto časť je iba pre autora. Prihláste sa ako autor v demo režime v pätičke.</p>
+            <p><a href="#articles" class="linkAsButton">Späť na príbehy</a></p>
+        </section>
+    </script>
+
+    <script id="template-articles-error" type="text/template">
+        <section class="page">
+            <h1>Príbehy sa nepodarilo načítať</h1>
+            <p>{{errMessage}}</p>
+        </section>
+    </script>
+
+    <!-- шаблон: гостевая книга -->
+    <script id="template-opinions" type="text/template">
+        <section class="page">
+            <h1>Návštevná kniha</h1>
+            <p>Odkazy z tejto knihy zostávajú len vo vašom prehliadači. Ak chcete, aby som si správu prečítal, napíšte mi na <a href="https://t.me/neki905">Telegram</a>.</p>
+            <p><a href="#addOpinion" class="linkAsButton">Zapísať sa</a></p>
+
+            {{#.}}
+            <article class="opinion">
+                <h2>{{name}}</h2>
+                <p class="meta">{{createdDate}}</p>
+                {{#img}}<img src="{{img}}" alt="">{{/img}}
+                <p>{{comment}}</p>
+                {{#favArticleTitle}}<p class="meta"><span>Najobľúbenejší príbeh:</span> {{favArticleTitle}}</p>{{/favArticleTitle}}
+            </article>
+            {{/.}}
+
+            {{^.}}
+            <p>Zatiaľ tu nie je žiadny zápis.</p>
+            {{/.}}
+        </section>
+    </script>
+
+    <!-- шаблон: форма записи в гостевую книгу -->
+    <script id="template-addOpinion" type="text/template">
+        <section class="page">
+            <h1>Zapísať sa do knihy</h1>
+            <form id="opnFrm" class="articleForm">
+                <p>
+                    <label for="nameElm">Vaše meno:</label>
+                    <input type="text" id="nameElm" name="name" required>
+                </p>
+                <p>
+                    <label for="opnElm">Odkaz:</label>
+                    <textarea id="opnElm" name="opinion" rows="5" required></textarea>
+                </p>
+                <p>
+                    <label for="imgElm">URL obrázka (nepovinné):</label>
+                    <input type="url" id="imgElm" name="url" placeholder="https://...">
+                </p>
+                <p>
+                    <button type="button" id="btShowFavArticles" class="textButton" aria-expanded="false" aria-controls="favArticleChoices">Vybrať najobľúbenejší príbeh</button>
+                </p>
+                <fieldset id="favArticleChoices" class="favChoices hiddenElm">
+                    <legend>Ktorý príbeh sa vám páčil najviac?</legend>
+                    <p class="loading">Načítavam príbehy…</p>
+                </fieldset>
+                <p class="articleButtons">
+                    <button type="submit" class="linkAsButton">Zapísať</button>
+                    <a href="#opinions" class="linkAsButton quiet">Zrušiť</a>
+                </p>
+            </form>
+        </section>
+    </script>
+
+    <script type="module" src="js/routerInit.js"></script>
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/i18n.js"></script>
+    <!-- демо-вход вместо Google -->
+    <script src="js/demoSignIn.js"></script>
+
+</body>
+</html>

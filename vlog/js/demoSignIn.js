@@ -22,7 +22,7 @@ function updateRole() {
 
     document.body.dataset.role = newRole;
     document.getElementById("userRole").textContent =
-        newRole === "admin" ? "administrátor" : "používateľ";
+        newRole === "admin" ? "autor" : "čitateľ";
 
     if (newRole !== userRole) {
         userRole = newRole;

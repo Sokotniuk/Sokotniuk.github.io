@@ -38,3 +38,8 @@ th, td {
     border: 1px solid #000000;
     padding: 4pt;
 }
+
+/* влог: при печати только текст записи и её фото */
+.topbar, footer, #commentsContainer form, .linkAsButton { display: none !important; }
+img { max-width: 60%; height: auto; }
+video { display: none; }

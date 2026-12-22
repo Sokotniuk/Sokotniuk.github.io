@@ -15,9 +15,20 @@ export default [
 
         target: "router-view",
 
-        getTemplate: (targetElm) =>
-            document.getElementById(targetElm).innerHTML =
-                document.getElementById("template-welcome").innerHTML
+        getTemplate: showHome
+    },
+    {
+        // страница поездки: #trip/krakov-2026
+        hash: "trip",
+        target: "router-view",
+        getTemplate: showTrip
+    },
+    {
+        // обо мне
+        hash: "about",
+        target: "router-view",
+        getTemplate: targetElm =>
+            document.getElementById(targetElm).innerHTML = document.getElementById("template-about").innerHTML
     },
     {
 
@@ -78,28 +89,113 @@ const urlBase = "https://wt.kpi.fei.tuke.sk/api";
 const articlesPerPage = 20;
 
 // скрытый тег блога (фильтр своих статей)
-const blogTag = "krakowVlog-ns";
+const blogTag = "vlog-ns";
+
+// ---------- язык и даты ----------
+function lang() {
+    try { return localStorage.lang === "en" ? "en" : "sk"; } catch (e) { return "sk"; }
+}
+const locale = () => lang() === "en" ? "en-GB" : "sk-SK";
+
+// запись на текущем языке (если перевода нет, остаётся словацкая)
+function localized(article) {
+    return lang() === "en" && article.en ? { ...article, ...article.en } : article;
+}
+
+const categoryNames = { cesty: "Cesty", projekty: "Projekty", zapisky: "Zápisky" };
+
+// "8. – 10. novembra 2026" / "8–10 November 2026"
+function formatRange(from, to) {
+    return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" })
+        .formatRange(new Date(from + "T12:00"), new Date(to + "T12:00"));
+}
+
+// первые предложения текста для карточки
+function excerpt(html, max = 150) {
+    const doc = new DOMParser().parseFromString(html || "", "text/html");
+    const p = doc.querySelector("p");
+    const text = (p ? p.textContent : doc.body.textContent).trim();
+    return text.length <= max ? text : text.slice(0, text.lastIndexOf(" ", max)).replace(/[,.:;–-]+$/, "") + "…";
+}
+
+// GET к API → Promise
+function getJson(path) {
+    return new Promise((resolve, reject) => {
+        const ajax = new XMLHttpRequest();
+        ajax.addEventListener("load", function () {
+            if (this.status == 200) resolve(JSON.parse(this.responseText));
+            else reject(new Error(`Server odpovedal ${this.status}: ${this.statusText}.`));
+        });
+        ajax.addEventListener("error", () => reject(new Error("Server je nedostupný.")));
+        ajax.open("GET", urlBase + path, true);
+        ajax.send();
+    });
+}
+
+const allPosts = async () =>
+    (await getJson(`/article?tag=${encodeURIComponent(blogTag)}&max=1000`)).articles;
+
+// записи поездки по дням, в порядке событий
+function tripView(trip, posts) {
+    const own = posts.filter(p => p.trip === trip.id)
+        .sort((a, b) => new Date(a.dateCreated) - new Date(b.dateCreated)).map(localized);
+    const days = [];
+    own.forEach(p => {
+        const date = new Date(p.dateCreated), key = date.toDateString();
+        let day = days.find(d => d.key === key);
+        if (!day) {
+            day = { key, number: date.getDate(),
+                name: date.toLocaleDateString(locale(), { weekday: "long" }),
+                month: date.toLocaleDateString(locale(), { day: "numeric", month: "long" }).replace(/^\d+\.?\s*|\s*\d+$/g, ""),
+                posts: [] };
+            days.push(day);
+        }
+        day.posts.push({ title: p.title, imageLink: p.imageLink, link: `#article/${p.id}`,
+            time: date.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) });
+    });
+    return { ...trip, ...trip[lang()], range: formatRange(trip.from, trip.to), link: `#trip/${trip.id}`, days };
+}
+
+// пока ждали ответ, посетитель мог уйти на другую страницу
+const stillOn = hash => window.location.hash === hash;
+
+// главная: обложка последней поездки, поездки по дням, остальные записи
+async function showHome(targetElm) {
+    const hash = window.location.hash;
+    try {
+        const posts = await allPosts();
+        if (!stillOn(hash)) return;
+        const others = posts.filter(p => !p.trip).slice(0, 3).map(localized).map(p => ({
+            title: p.title, link: `#article/${p.id}`, date: formatDate(p.dateCreated),
+            category: categoryNames[p.category] || categoryNames.zapisky }));
+        document.getElementById(targetElm).innerHTML = Mustache.render(
+            document.getElementById("template-welcome").innerHTML,
+            { cover: window.TRIPS[0], trips: window.TRIPS.map(t => tripView(t, posts)), others, hasOthers: others.length > 0 },
+            { days: document.getElementById("template-days").innerHTML });
+    } catch (e) { renderError(targetElm, e.message); }
+}
+
+async function showTrip(targetElm, tripId) {
+    const hash = window.location.hash;
+    const trip = window.TRIPS.find(t => t.id === tripId);
+    if (!trip) { window.location.hash = "#articles"; return; }
+    try {
+        const posts = await allPosts();
+        if (!stillOn(hash)) return;
+        document.getElementById(targetElm).innerHTML = Mustache.render(
+            document.getElementById("template-trip").innerHTML, tripView(trip, posts),
+            { days: document.getElementById("template-days").innerHTML });
+    } catch (e) { renderError(targetElm, e.message); }
+}
 
 // отзывы: из localStorage → шаблон Mustache
 function createHtml4opinions(targetElm) {
-    // код статьи → название
-    const articleTitles = {
-        places: "Najlepšie miesta na návštevu",
-        cheap: "Ako cestovať lacno",
-        food: "Tradičná slovenská kuchyňa"
-    };
-
     let opinions = [];
 
     if (localStorage.blogOpinions) {
         opinions = JSON.parse(localStorage.blogOpinions);
         opinions.forEach(opinion => {
-            opinion.createdDate = new Date(opinion.created).toLocaleDateString("sk-SK");
-
-            opinion.favArticleTitle = opinion.favArticleTitle || articleTitles[opinion.favArticle] || "";
-            opinion.visitedTatryMessage = opinion.visitedTatry
-                ? "Už som bol(a) v Krakove."
-                : "Krakov ma ešte len čaká.";
+            opinion.createdDate = new Date(opinion.created).toLocaleDateString(locale());
         });
     }
 
@@ -154,9 +250,9 @@ function showLoading(targetElm) {
         document.getElementById("template-loading").innerHTML;
 }
 
-// дата в формате 10. 12. 2026
+// дата в формате 10. decembra 2026
 function formatDate(date) {
-    return new Date(date).toLocaleDateString("sk-SK");
+    return new Date(date).toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" });
 }
 
 // чистка HTML статьи: убираем скрипты и onclick
@@ -179,7 +275,20 @@ function sanitizeHtml(html) {
 }
 
 // трасса articles: список статей (по 20)
-function fetchAndDisplayArticles(targetElm, offsetFromHash, totalCountFromHash) {
+// #articles/0/9/cesty — четвёртый параметр: рубрика
+async function fetchAndDisplayArticles(targetElm, offsetFromHash, totalCountFromHash, category) {
+    if (categoryNames[category] && !showAllArticles()) {
+        const hash = window.location.hash;
+        showLoading(targetElm);
+        try {
+            const articles = (await allPosts()).filter(a => (a.category || "zapisky") === category);
+            if (!stillOn(hash)) return;
+            const view = { articles, meta: { offset: 0, totalCount: articles.length } };
+            addArtDetailLink2ResponseJson(view);
+            addContents2ResponseJson(view, () => { if (stillOn(hash)) renderArticleList(targetElm, view, category); });
+        } catch (e) { renderError(targetElm, e.message); }
+        return;
+    }
 
     const offset = Number(offsetFromHash) || 0;
 
@@ -207,17 +316,9 @@ function fetchAndDisplayArticles(targetElm, offsetFromHash, totalCountFromHash) 
             addArtDetailLink2ResponseJson(responseJSON);
             addPaginationLinks2ResponseJson(responseJSON);
             responseJSON.scopeAll = showAllArticles();
-            responseJSON.listTitle = responseJSON.scopeAll ? "Všetky články zo servera" : "Články";
 
             // дочитываем тексты статей, потом рендер
-            addContents2ResponseJson(responseJSON, () => {
-                document.getElementById(targetElm).innerHTML =
-                    Mustache.render(
-                        document.getElementById("template-articles").innerHTML,
-                        responseJSON
-                    );
-                assignScopeButtons();
-            });
+            addContents2ResponseJson(responseJSON, () => renderArticleList(targetElm, responseJSON, ""));
         } else {
             renderError(targetElm, `Server odpovedal ${this.status}: ${this.statusText}.`);
         }
@@ -231,12 +332,27 @@ function fetchAndDisplayArticles(targetElm, offsetFromHash, totalCountFromHash) 
     ajax.send();
 }
 
+// список + рубрики сверху
+async function renderArticleList(targetElm, view, category) {
+    // рубрики без записей не показываем
+    const hash = window.location.hash;
+    const used = new Set((await allPosts()).map(a => a.category || "zapisky"));
+    if (!stillOn(hash)) return;
+    view.filters = [["", "Všetko"], ...Object.entries(categoryNames).filter(([id]) => used.has(id))].map(([id, name]) => ({
+        name, link: id ? `#articles/0/0/${id}` : "#articles", current: id === category }));
+    view.hasPages = view.pageCount > 1;
+    document.getElementById(targetElm).innerHTML =
+        Mustache.render(document.getElementById("template-articles").innerHTML, view);
+    assignScopeButtons();
+}
+
 // у каждой статьи: дата + ссылка detailLink
 function addArtDetailLink2ResponseJson(responseJSON) {
     responseJSON.articles = responseJSON.articles.map(
         article => (
             {
-                ...article,
+                ...localized(article),
+                category: categoryNames[article.category] || categoryNames.zapisky,
                 dateCreated: formatDate(article.dateCreated),
                 detailLink: `#article/${article.id}/${responseJSON.meta.offset}/${responseJSON.meta.totalCount}`
             }
@@ -286,7 +402,7 @@ function addContents2ResponseJson(responseJSON, done) {
         const ajax = new XMLHttpRequest();
         ajax.addEventListener("load", function () {
             if (this.status == 200) {
-                article.contentHtml = sanitizeHtml(JSON.parse(this.responseText).content);
+                article.excerpt = excerpt(localized(JSON.parse(this.responseText)).content);
             }
             oneFinished();
         });
@@ -340,13 +456,13 @@ function loadFavArticleChoices() {
     ajax.addEventListener("load", function () {
         if (this.status == 200) {
             const articles = JSON.parse(this.responseText).articles
-                .map((article, index) => ({ id: article.id, title: article.title, index: index }));
+                .map((article, index) => ({ id: article.id, title: localized(article).title, index: index }));
             choicesElm.innerHTML = Mustache.render(
                 document.getElementById("template-favArticles").innerHTML,
                 { articles: articles }
             );
         } else {
-            choicesElm.textContent = "Články sa nepodarilo načítať.";
+            choicesElm.textContent = "Príbehy sa nepodarilo načítať.";
         }
     });
     ajax.addEventListener("error", () => { choicesElm.textContent = "Server je nedostupný."; });
@@ -357,6 +473,9 @@ function loadFavArticleChoices() {
 // трасса article
 function fetchAndDisplayArticleDetail(targetElm, artIdFromHash, offsetFromHash, totalCountFromHash, commentOffsetFromHash) {
     const commentOffset = Number(commentOffsetFromHash) || 0;
+    // короткая ссылка #article/3: остальные параметры по умолчанию
+    offsetFromHash = offsetFromHash || 0;
+    totalCountFromHash = totalCountFromHash || 0;
 
     // та же статья, другая страница комментариев
     // → грузим только комментарии
@@ -388,7 +507,7 @@ function fetchAndProcessArticle(targetElm, artIdFromHash, offsetFromHash, totalC
 
     function reqListener() {
         if (this.status == 200) {
-            const responseJSON = JSON.parse(this.responseText);
+            let responseJSON = JSON.parse(this.responseText);
 
             // наша статья = есть скрытый тег
             // чужие нельзя править и удалять
@@ -402,12 +521,14 @@ function fetchAndProcessArticle(targetElm, artIdFromHash, offsetFromHash, totalC
 
             // форма правки
             if (forEdit) {
-                responseJSON.formTitle = "Úprava článku";
-                responseJSON.submitBtTitle = "Uložiť článok";
+                responseJSON.formTitle = "Úprava príbehu";
+                responseJSON.submitBtTitle = "Uložiť príbeh";
                 responseJSON.backLink = `#article/${artIdFromHash}/${offsetFromHash}/${totalCountFromHash}`;
 
                 // теги без скрытого тега
                 responseJSON.tagsText = withoutBlogTag(responseJSON.tags).join(", ");
+
+                responseJSON[`is_${responseJSON.category || "zapisky"}`] = true;
 
                 document.getElementById(targetElm).innerHTML =
                     Mustache.render(
@@ -421,11 +542,17 @@ function fetchAndProcessArticle(targetElm, artIdFromHash, offsetFromHash, totalC
                 window.artFrmHandler.assignFormAndArticle("articleForm", "hiddenElm", artIdFromHash, offsetFromHash, totalCountFromHash);
             } else {
                 // показ статьи
+                const original = responseJSON;
+                responseJSON = { ...localized(responseJSON) };
+                const trip = window.TRIPS.find(t => t.id === responseJSON.trip);
+                responseJSON.tripTitle = trip ? trip[lang()].title : "";
+                responseJSON.tripLink = trip ? `#trip/${trip.id}` : "";
+                responseJSON.category = categoryNames[responseJSON.category] || categoryNames.zapisky;
                 responseJSON.dateCreated = formatDate(responseJSON.dateCreated);
                 responseJSON.contentHtml = sanitizeHtml(responseJSON.content);
                 responseJSON.tags = withoutBlogTag(responseJSON.tags);
                 // ссылки Back / Edit / Delete
-                responseJSON.backLink = `#articles/${offsetFromHash}/${totalCountFromHash}`;
+                responseJSON.backLink = trip ? responseJSON.tripLink : "#articles";
                 responseJSON.editLink =
                     `#artEdit/${responseJSON.id}/${offsetFromHash}/${totalCountFromHash}`;
                 responseJSON.deleteLink =
@@ -436,6 +563,9 @@ function fetchAndProcessArticle(targetElm, artIdFromHash, offsetFromHash, totalC
                         document.getElementById("template-article").innerHTML,
                         responseJSON
                     );
+
+                assignCopyCode(original);
+                if (trip) addNeighbours(original);
 
                 // запоминаем, какая статья показана
                 window.shownArticle = { id: artIdFromHash, offset: offsetFromHash, totalCount: totalCountFromHash };
@@ -459,6 +589,35 @@ function fetchAndProcessArticle(targetElm, artIdFromHash, offsetFromHash, totalC
     ajax.send();
 }
 
+// «предыдущая / следующая» внутри поездки
+async function addNeighbours(article) {
+    const posts = (await allPosts()).filter(p => p.trip === article.trip)
+        .sort((a, b) => new Date(a.dateCreated) - new Date(b.dateCreated)).map(localized);
+    const i = posts.findIndex(p => p.id === article.id);
+    const elm = document.getElementById("neighbours");
+    if (!elm || !window.shownArticle || window.shownArticle.id != article.id) return;
+    const view = p => p && { title: p.title, link: `#article/${p.id}` };
+    elm.innerHTML = Mustache.render(document.getElementById("template-neighbours").innerHTML,
+        { prev: view(posts[i - 1]), next: view(posts[i + 1]) });
+}
+
+// автор: скопировать запись в виде кода для posts.js
+function assignCopyCode(article) {
+    const button = document.getElementById("btCopyCode");
+    if (!button) return;
+    button.addEventListener("click", async () => {
+        const { lastUpdated, ...post } = article;
+        if (post.id >= 1000) post.id = Math.max(...window.SEED_ARTICLES.map(a => a.id)) + 1;
+        // загруженное фото лежит в браузере: в posts.js нужен файл из fig/
+        if ((post.imageLink || "").startsWith("data:")) post.imageLink = "fig/NAZOV-FOTKY.jpg";
+        const code = JSON.stringify(post, null, 4) + ",";
+        try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Skopírované";
+        } catch (e) { window.prompt("Skopírujte kód:", code); }
+    });
+}
+
 // трасса artDelete: подтверждение → DELETE
 function deleteArticle(targetElm, artIdFromHash, offsetFromHash, totalCountFromHash) {
     if (!isAdmin(targetElm)) {
@@ -477,7 +636,7 @@ function deleteArticle(targetElm, artIdFromHash, offsetFromHash, totalCountFromH
             return;
         }
 
-        if (!window.confirm("Naozaj chcete tento článok vymazať?")) {
+        if (!window.confirm("Naozaj chcete tento príbeh vymazať?")) {
 
             window.location.hash = articleLink;
             return;
@@ -486,8 +645,7 @@ function deleteArticle(targetElm, artIdFromHash, offsetFromHash, totalCountFromH
         const ajax = new XMLHttpRequest();
         ajax.addEventListener("load", function () {
             if (this.status >= 200 && this.status < 300) {
-                const totalCount = Math.max(0, Number(totalCountFromHash) - 1);
-                window.location.hash = `#articles/${offsetFromHash}/${totalCount}`;
+                window.location.hash = "#articles";
             } else {
                 renderError(targetElm, `Článok sa nepodarilo vymazať. Server odpovedal ${this.status}: ${this.statusText}.`);
             }
@@ -516,8 +674,9 @@ function insertArticle(targetElm) {
             Mustache.render(
                 document.getElementById("template-article-form").innerHTML,
                 {
-                    formTitle: "Nový článok",
-                    submitBtTitle: "Pridať článok",
+                    formTitle: "Nový príbeh",
+                    submitBtTitle: "Pridať príbeh",
+                    is_zapisky: true,
                     backLink: `#articles/0/${totalCount}`
                 }
             );

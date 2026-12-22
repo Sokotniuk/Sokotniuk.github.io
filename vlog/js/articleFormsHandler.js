@@ -82,6 +82,7 @@ export default class articleFormsHandler {
             content: this.formElements.namedItem("content").value.trim(),
             author: this.formElements.namedItem("author").value.trim(),
             imageLink: this.formElements.namedItem("imageLink").value.trim(),
+            category: this.formElements.namedItem("category").value,
             tags: this.formElements.namedItem("tags").value.trim()
         };
 
@@ -142,7 +143,7 @@ export default class articleFormsHandler {
 
         this.sendArticle("PUT", `${this.serverUrl}/article/${this.articleId}`, articleData,
             () => {
-                window.alert("Upravený článok bol uložený na server.");
+                window.alert("Uložené v tomto prehliadači. Pre zverejnenie skopírujte kód do posts.js.");
                 window.location.hash = `#article/${this.articleId}/${this.offset}/${this.totalCount}`;
             },
             error => window.alert(`Článok sa nepodarilo uložiť. ${error}`));
@@ -160,7 +161,7 @@ export default class articleFormsHandler {
 
         this.sendArticle("POST", `${this.serverUrl}/article`, articleData,
             newArticle => {
-                window.alert("Nový článok bol uložený na server.");
+                window.alert("Uložené v tomto prehliadači. Pre zverejnenie skopírujte kód do posts.js.");
                 const totalCount = Number(this.totalCount) + 1;
                 const lastOffset = Math.floor((totalCount - 1) / this.articlesPerPage) * this.articlesPerPage;
                 window.location.hash = `#article/${newArticle.id}/${lastOffset}/${totalCount}`;

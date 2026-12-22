@@ -11,11 +11,8 @@ export default function processOpnFrmData(event) {
     // собираем данные формы в объект
     const newOpinion = {
         name: document.getElementById("nameElm").value.trim(),
-        email: document.getElementById("emailElm").value.trim(),
         img: document.getElementById("imgElm").value.trim(),
-        keywords: document.getElementById("keywordsElm").value.trim(),
         comment: document.getElementById("opnElm").value.trim(),
-        visitedTatry: document.getElementById("navstivaTatryElm").checked,
         favArticle: favElm ? favElm.value : null,
         favArticleTitle: favLabel ? favLabel.textContent.trim() : "",
         created: new Date()

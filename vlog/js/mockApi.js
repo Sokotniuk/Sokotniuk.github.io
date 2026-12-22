@@ -6,16 +6,33 @@
 // что общается с настоящим сервером.
 (function () {
     const API = "https://wt.kpi.fei.tuke.sk/api";
-    const DB_KEY = "krakowVlogDb-v1";
+    const DB_KEY = "vlogDb-v2";
+    // id записей, созданных посетителем в демо-режиме, начинаются отсюда; меньшие id — из posts.js
+    const USER_ID_START = 1000;
+    // отпечаток posts.js: изменился файл → посетитель получает новые записи
+    const SEED_VERSION = (() => {
+        let h = 0;
+        for (const ch of JSON.stringify(window.SEED_ARTICLES)) h = (h * 31 + ch.codePointAt(0)) | 0;
+        return h;
+    })();
 
     // ---------- "база данных" ----------
     function loadDb() {
         try {
             const db = JSON.parse(localStorage.getItem(DB_KEY));
-            if (db && db.articles) return db;
+            if (db && db.articles) {
+                if (db.seedVersion === SEED_VERSION) return db;
+                // автор опубликовал новое: берём свежие записи, записи и комментарии посетителя сохраняем
+                db.articles = [...JSON.parse(JSON.stringify(window.SEED_ARTICLES)),
+                    ...db.articles.filter(a => a.id >= USER_ID_START)];
+                db.seedVersion = SEED_VERSION;
+                saveDb(db);
+                return db;
+            }
         } catch (e) { /* испорченные данные → начинаем заново */ }
         const fresh = {
-            nextArticleId: Math.max(...window.SEED_ARTICLES.map(a => a.id)) + 1,
+            seedVersion: SEED_VERSION,
+            nextArticleId: USER_ID_START,
             nextCommentId: 1,
             articles: JSON.parse(JSON.stringify(window.SEED_ARTICLES)),
             comments: {}
@@ -40,6 +57,7 @@
     function listItem(a) {
         // список статей возвращает статьи без текста (как настоящий API)
         const { content, ...rest } = a;
+        if (rest.en) rest.en = { title: rest.en.title };
         return rest;
     }
 
@@ -49,6 +67,8 @@
 
         if (path === "/article" && method === "GET") {
             let list = db.articles;
+            // новые сверху
+            list = [...list].sort((x, y) => new Date(y.dateCreated) - new Date(x.dateCreated));
             if (query.get("tag")) list = list.filter(a => (a.tags || []).includes(query.get("tag")));
             const offset = Number(query.get("offset")) || 0;
             const max = Number(query.get("max")) || 20;
@@ -73,6 +93,7 @@
             if (method === "GET") return [200, db.articles[index]];
             if (method === "PUT") {
                 db.articles[index] = { ...db.articles[index], ...body, id: id, lastUpdated: new Date().toISOString() };
+                delete db.articles[index].en;   // перевод устарел: показываем то, что написал автор
                 saveDb(db);
                 return [200, db.articles[index]];
             }

@@ -48,7 +48,7 @@ export default class CommentsHandler {
                 const totalCount = data.meta.totalCount;
 
                 data.comments.forEach(comment => {
-                    comment.dateCreated = new Date(comment.dateCreated).toLocaleDateString("sk-SK");
+                    comment.dateCreated = new Date(comment.dateCreated).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "sk-SK");
                 });
 
                 // данные для шаблона + номер страницы
@@ -58,6 +58,8 @@ export default class CommentsHandler {
                     currPage: Math.floor(this.commentOffset / this.commentsPerPage) + 1,
                     pageCount: Math.max(1, Math.ceil(totalCount / this.commentsPerPage))
                 };
+
+                data4rendering.hasPages = data4rendering.pageCount > 1;
 
                 // ссылки на прошлые / следующие 10 через роутер
                 if (this.commentOffset > 0) {
